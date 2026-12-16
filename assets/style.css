@@ -665,3 +665,20 @@ main > .holder { overflow: hidden; }
 .hc-more { right: 1rem; top: 1rem; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
 .hc.on > a:hover .hc-photo { opacity: .92; }
 @media (max-width: 560px) { .hc-more { position: absolute; right: .9rem; top: .9rem; margin: 0; } }
+/* 종목 카드: 데스크톱 한 줄 7개, 도록 보유자 사진 */
+.hcards { grid-template-columns: repeat(2, 1fr); gap: .55rem; }
+@media (min-width: 640px) { .hcards { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 1000px) { .hcards { grid-template-columns: repeat(7, 1fr); gap: .7rem; } }
+.hc > a, .hc > div { padding: .45rem .45rem .65rem; border-radius: 10px; }
+.hc-photo { background: #fff; border-radius: 7px; margin-bottom: .55rem; object-position: 50% 0; }
+.hc-nophoto { display: grid; place-items: center; aspect-ratio: 1; font: 600 1.05rem/1 var(--serif); color: #8a7a55; background: repeating-linear-gradient(135deg, #f6f0e2 0 6px, #efe6d1 6px 7px); }
+.hc-name { font-size: 1rem; padding: 0 .25rem; }
+:lang(en) .hc-name { font-size: .9rem; }
+.hc-des { font-size: .7rem; margin-top: .3rem; padding: 0 .25rem; }
+.hc-more { right: .7rem; top: .7rem; font-size: .66rem; padding: .12rem .5rem; }
+@media (max-width: 560px) { .hc-more { right: .7rem; top: .7rem; } }
+.paths-3 { grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+@media (max-width: 900px) { .paths-3 { grid-template-columns: 1fr; } }
+.today a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.hc-des { white-space: normal; overflow-wrap: anywhere; }
+.hcards > li { min-width: 0; }
