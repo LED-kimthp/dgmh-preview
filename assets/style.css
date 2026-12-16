@@ -652,3 +652,8 @@ main > .holder { overflow: hidden; }
   .hc-more { position: absolute; right: .55rem; top: .55rem; margin: 0; }
 }
 @media (max-width: 560px) { .hc-more { position: static; align-self: flex-start; margin-top: .45rem; } }
+/* 배경: 전수교육관 건물 사진 (흐림 없이) */
+.mv-bg { filter: none; transform: none; object-position: 30% 50%; }
+.main-visual::after { background: linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,.25) 40%, rgba(0,0,0,.6) 100%); }
+.sub-visual > img { filter: none; transform: none; object-position: 50% 45%; }
+.sub-visual::after { background: rgba(0,0,0,.38); }
