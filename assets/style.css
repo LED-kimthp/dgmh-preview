@@ -589,3 +589,30 @@ main > .holder { overflow: hidden; }
 .path .steps li { display: flex; gap: .9rem; align-items: baseline; border-top: 1px solid #ebe8e0; padding: .7rem 0; }
 .path .steps li:last-child { border-bottom: 1px solid #ebe8e0; }
 .path .steps li::before { font-size: 1.15rem; margin: 0; }
+
+/* 무형유산 20종목 카드 */
+.her-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 2rem; margin-bottom: 1.75rem; }
+.her-head h2 { margin: 0; }
+.her-filter { display: flex; flex-wrap: wrap; gap: .4rem; }
+.her-filter button { font: 500 .9rem/1 var(--sans); padding: .65rem 1.1rem; border-radius: 999px; border: 1px solid #d6d3cb; background: #fff; color: #444; cursor: pointer; }
+.her-filter button:hover { border-color: var(--pine); color: var(--pine); }
+.her-filter button[aria-pressed="true"] { background: var(--pine); border-color: var(--pine); color: #fff; }
+.hcards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13.5rem), 1fr)); gap: 1rem; }
+.hc[hidden] { display: none; }
+.hc > a, .hc > div { position: relative; display: flex; flex-direction: column; min-height: 10.5rem; height: 100%; padding: 1.25rem 1.25rem 1.1rem; border-radius: 14px; background: var(--beige); border: 1px solid #ece6d6; text-decoration: none; color: inherit; overflow: hidden; }
+.hc > a::after, .hc > div::after { content: ""; position: absolute; left: 0; top: 1.25rem; bottom: 1.25rem; width: 4px; border-radius: 0 4px 4px 0; background: var(--gold); }
+.hc-gi > a::after, .hc-gi > div::after { background: var(--pine); }
+.hc-kind { font-size: .8rem; color: #8a8579; }
+.hc-name { font: 700 1.45rem/1.3 var(--serif); margin: .35rem 0 auto; letter-spacing: -.01em; color: #222; }
+:lang(en) .hc-name { font-size: 1.2rem; }
+.hc-des { font-size: .85rem; color: var(--pine); margin-top: 1rem; }
+.hc-more { position: absolute; right: 1.1rem; top: 1.1rem; font-size: .8rem; color: #fff; background: var(--pine); border-radius: 999px; padding: .2rem .7rem; }
+.hc.on > a { background: #fff; border-color: var(--pine); box-shadow: 0 6px 18px rgba(61, 92, 66, .12); }
+.hc.on > a:hover { background: var(--pine); color: #fff; }
+.hc.on > a:hover .hc-name, .hc.on > a:hover .hc-des, .hc.on > a:hover .hc-kind { color: #fff; }
+.hc.on > a:hover .hc-more { background: var(--gold); color: #222; }
+@media (max-width: 560px) { .hcards { grid-template-columns: 1fr 1fr; gap: .6rem; } .hc > a, .hc > div { min-height: 8.5rem; padding: 1rem; } .hc-name { font-size: 1.15rem; } .hc-more { position: static; align-self: flex-start; margin-top: .6rem; } }
+@media (max-width: 560px) {
+  .hc-des { font-size: .75rem; white-space: nowrap; }
+  .her-filter button { padding: .55rem .8rem; font-size: .85rem; }
+}

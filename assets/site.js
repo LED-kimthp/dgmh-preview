@@ -127,3 +127,15 @@
     });
   }
 })();
+
+// 종목 분류 단추
+document.querySelectorAll(".her-filter").forEach((g) => {
+  const cards = document.querySelectorAll(".hcards .hc");
+  g.addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-filter]");
+    if (!b) return;
+    g.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    const f = b.dataset.filter;
+    cards.forEach((c) => { c.hidden = f !== "all" && c.dataset.kind !== f; });
+  });
+});
