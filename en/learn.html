@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classes &amp; experiences | Daegu Intangible Heritage Center</title>
+<meta name="claude:search" content="Prototype website for a Korean intangible heritage training center: a page on Gosan Nongak farmers' band music with an interactive circle of its performance order, and a booking form for classes and experiences, in Korean and English.">
+<meta name="description" content="Book a hands-on experience, join a class or train with a master of Korean intangible heritage in Daegu.">
+<link rel="alternate" hreflang="ko" href="../learn.html">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="sash" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+<header class="site-head">
+  <a class="brand" href="index.html"><b>Daegu Intangible Heritage Center</b><small lang="ko">대구 무형유산 전수교육관</small></a>
+  <button class="nav-toggle" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span></button>
+  <nav id="nav" class="nav" aria-label="Main">
+    <a href="index.html#heritage">Heritage</a>
+    <a href="learn.html" aria-current="page">Classes &amp; experiences</a>
+    <a href="index.html#visit">Visit</a>
+    <a class="lang" href="../learn.html" lang="ko" hreflang="ko">한국어</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="home-hero">
+    <div class="wrap">
+      <h1>Learn from the masters themselves</h1>
+      <p>There are three ways to learn here: a one-time hands-on experience, a term of classes, or long-term training as a master's trainee. Choose a program, send the form below, and our staff will contact you to confirm.</p>
+      <div class="actions"><a class="btn" href="#apply">Fill in the form</a></div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="how-h">
+    <div class="wrap">
+      <h2 id="how-h">How to apply</h2>
+      <ol class="steps">
+        <li>Choose a program from the list below.</li>
+        <li>Send the form with your preferred date and group size.</li>
+        <li>We confirm the date and fee by phone or email.</li>
+        <li>Come to the center on the day.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="list-h">
+    <div class="wrap">
+      <h2 id="list-h">Programs</h2>
+      <h3>Gosan Nongak, farmers' band music</h3>
+      <div class="programs">
+        <article class="program p-exp">
+          <h3>Gosan Nongak experience</h3>
+          <p>Schools, groups, families and international visitors learn a few rhythms and walk a short performance circle together.</p>
+          <dl>
+            <dt>Season</dt><dd class="tbd">To be announced</dd>
+            <dt>Dates</dt><dd class="tbd">To be announced</dd>
+            <dt>Who</dt><dd>Schools, groups, families, international visitors <span class="tbd">/ group size TBA</span></dd>
+            <dt>Length</dt><dd class="tbd">To be announced</dd>
+            <dt>Fee</dt><dd class="tbd">To be announced</dd>
+            <dt>Place</dt><dd>Daegu Intangible Heritage Center</dd>
+            <dt>Bring</dt><dd class="tbd">To be announced</dd>
+            <dt>Language</dt><dd>Korean <span class="tbd">/ English TBA</span></dd>
+          </dl>
+          <a class="btn" href="#apply" data-pick="gosan-exp">Book this experience</a>
+        </article>
+        <article class="program">
+          <h3>Gosan Nongak classes</h3>
+          <p>A term-long course for the public, learning the basic rhythms and plays step by step.</p>
+          <dl>
+            <dt>Season</dt><dd class="tbd">To be announced (spring and autumn terms)</dd>
+            <dt>Dates</dt><dd class="tbd">To be announced</dd>
+            <dt>Who</dt><dd>Anyone <span class="tbd">/ class size TBA</span></dd>
+            <dt>Length</dt><dd class="tbd">To be announced</dd>
+            <dt>Fee</dt><dd class="tbd">To be announced</dd>
+            <dt>Place</dt><dd>Daegu Intangible Heritage Center</dd>
+            <dt>Bring</dt><dd class="tbd">To be announced</dd>
+            <dt>Language</dt><dd>Korean</dd>
+          </dl>
+          <a class="btn" href="#apply" data-pick="gosan-class">Apply for these classes</a>
+        </article>
+        <article class="program p-trans">
+          <h3>Train with the holder</h3>
+          <p>For those who want to carry Gosan Nongak forward as a trainee of the holder. Start by requesting a consultation.</p>
+          <dl>
+            <dt>Who</dt><dd>People ready to learn over the long term</dd>
+            <dt>Steps</dt><dd>Consultation → trainee registration → training</dd>
+            <dt>Contact</dt><dd>+82-53-341-7755</dd>
+          </dl>
+          <a class="btn btn-line" href="#apply" data-pick="gosan-trans">Request a consultation</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="apply" aria-labelledby="apply-h">
+    <div class="wrap">
+      <div class="apply-grid"><div>
+      <h2 id="apply-h">Application form</h2>
+      <form id="apply-form" class="form" novalidate>
+        <div class="field">
+          <label for="program">Program</label>
+          <select id="program" name="program" required aria-describedby="program-err">
+            <option value="">Choose a program</option>
+            <option value="gosan-exp">Gosan Nongak experience</option>
+            <option value="gosan-class">Gosan Nongak classes</option>
+            <option value="gosan-trans">Gosan Nongak training consultation</option>
+          </select>
+          <p class="err" id="program-err"></p>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="name">Name (for groups, the contact person)</label>
+            <input id="name" name="name" autocomplete="name" required aria-describedby="name-err">
+            <p class="err" id="name-err"></p>
+          </div>
+          <div class="field">
+            <label for="tel">Phone</label>
+            <input id="tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="+82 10 0000 0000" required aria-describedby="tel-err">
+            <p class="err" id="tel-err"></p>
+          </div>
+        </div>
+        <div class="field">
+          <label for="email">Email <span class="hint">(optional, but helpful if you don't have a Korean phone number)</span></label>
+          <input id="email" name="email" type="email" autocomplete="email" aria-describedby="email-err">
+          <p class="err" id="email-err"></p>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="date">Preferred date <span class="hint">(optional)</span></label>
+            <input id="date" name="date" type="date">
+          </div>
+          <div class="field">
+            <label for="people">Number of people</label>
+            <input id="people" name="people" type="number" min="1" value="1" inputmode="numeric" required aria-describedby="people-err">
+            <p class="err" id="people-err"></p>
+          </div>
+        </div>
+        <div class="field">
+          <label for="group">School or group name <span class="hint">(optional)</span></label>
+          <input id="group" name="group" autocomplete="organization">
+        </div>
+        <fieldset class="field">
+          <legend>Language for the session</legend>
+          <div class="choices">
+            <label><input type="radio" name="language" value="English" checked> English</label>
+            <label lang="ko"><input type="radio" name="language" value="한국어"> 한국어</label>
+            <label><input type="radio" name="language" value="Other (see message)"> Other</label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="note">Message <span class="hint">(optional)</span></label>
+          <textarea id="note" name="note" rows="4"></textarea>
+        </div>
+        <div class="consent">
+          <p>We use your name, phone number and email only to confirm your booking and send schedule details.</p>
+          <label><input type="checkbox" id="consent" name="consent" required aria-describedby="consent-err"> I agree to the collection and use of my personal information.</label>
+          <p class="err" id="consent-err"></p>
+        </div>
+        <div><button class="btn" type="submit">Send application</button></div>
+      </form>
+
+      <div class="done" id="apply-done" hidden>
+        <h3 tabindex="-1">Application sent</h3>
+        <p>We will contact you to confirm the date and fee.</p>
+        <dl></dl>
+        <button class="btn btn-line" type="button" data-again>Send another application</button>
+      </div>
+      </div>
+      <aside class="apply-aside"><p>Our staff will review your application and confirm the date and fee by phone or email.</p><p>Questions: +82-53-341-7755<br>Weekdays 9:00–18:00 (Korea time)</p></aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <b>Daegu Intangible Heritage Center</b>
+      <p>Dormitory Building E, Daegu Samsung Creative Campus, 51 Hoam-ro, Buk-gu, Daegu</p>
+      <p>+82-53-341-7755</p>
+    </div>
+    <div>
+      <p>Exhibition hall open daily 9:00–18:00, free</p>
+      <p>Closed 1 January, Lunar New Year and Chuseok holidays</p>
+    </div>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>
