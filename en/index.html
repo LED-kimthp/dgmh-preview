@@ -14,7 +14,6 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="sash" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
 <header class="site-head">
   <a class="brand" href="index.html"><b>Daegu Metropolitan City Intangible Heritage Center</b><small lang="ko">대구광역시 무형유산 전수교육관</small></a>
   <button class="nav-toggle" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span></button>
@@ -27,19 +26,15 @@
 </header>
 
 <main id="main">
-  <section class="hero home">
-    <div class="hero-text">
-      <h1>Twenty intangible heritage traditions of Daegu are handed down here</h1>
-      <p class="lede">They include seven craft traditions and thirteen performing arts. In Korea, each is carried by a <i>holder</i>, the person officially recognised for the full art, who passes it on with certified instructors and trainees. Here you can see the exhibition, hear the performances and try them yourself.</p>
-      <div class="actions">
-        <a class="btn" href="learn.html">Book a class or experience</a>
-        <a class="btn btn-line" href="#heritage">See the 20 traditions</a>
+  <section class="main-visual">
+    <img class="mv-bg" src="../assets/img/gosan-holder.jpg" alt="" width="643" height="418">
+    <div class="mv-inner">
+      <h1 class="mv-title">Daegu Metropolitan City<br>Intangible Heritage Center</h1>
+      <p class="mv-sub">Twenty intangible heritage traditions of Daegu are handed down here.</p>
+      <div class="mv-cards">
+        <a class="mv-card" href="learn.html"><h2>Classes and experiences</h2><p>Learn from holders and certified instructors in weekly classes or group experiences.</p><span class="go">Go</span><svg class="mv-ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 8h36v24H20l-8 8v-8H6z"/><path d="M13 17h22M13 24h14"/></svg></a><a class="mv-card" href="learn.html#list-h"><h2>Class schedule</h2><p>See each tradition's classes, times and teacher contacts.</p><span class="go">Go</span><svg class="mv-ic" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="M24 12v12h9"/></svg></a><a class="mv-card" href="#heritage"><h2>The 20 traditions</h2><p>Seven craft traditions and thirteen performing arts are introduced here.</p><span class="go">Go</span><svg class="mv-ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="7" width="14" height="14"/><rect x="27" y="7" width="14" height="14"/><rect x="7" y="27" width="14" height="14"/><rect x="27" y="27" width="14" height="14"/></svg></a><a class="mv-card" href="#way-h"><h2>Getting here</h2><p>51 Hoam-ro, Buk-gu, Daegu, in Dormitory Building E of the Samsung Creative Campus.</p><span class="go">Go</span><svg class="mv-ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 44s14-14 14-25a14 14 0 0 0-28 0c0 11 14 25 14 25z"/><circle cx="24" cy="19" r="5"/></svg></a>
       </div>
     </div>
-    <figure class="hero-figure">
-      <img src="../assets/img/gosan-holder.jpg" width="643" height="418" alt="Hwang Seonu, holder of Gosan Nongak, wearing a feathered hat and playing a small gong">
-      <figcaption>Hwang Seonu, holder of Gosan Nongak</figcaption>
-    </figure>
   </section>
 
 
@@ -62,7 +57,7 @@
         <img src="../assets/img/gosan-holder.jpg" width="643" height="418" alt="">
         <div>
           <h3>Gosan Nongak</h3>
-          <p>Gosan Nongak is Daegu Intangible Cultural Heritage No. 1. It is the farmers' band music of five hamlets in Suseong-gu, played on the way to the village rite each new-year full moon, and you can follow its twelve plays around the circle.</p>
+          <p>Gosan Nongak is Daegu Intangible Cultural Heritage No. 1. It is the farmers' band music of five hamlets in Suseong-gu, played on the way to the village rite each new-year full moon, performed in twelve plays.</p>
           <span class="more">See Gosan Nongak</span>
         </div>
       </a>
@@ -110,12 +105,14 @@
   <section class="section" aria-labelledby="way-h">
     <div class="wrap split">
       <h2 id="way-h">Getting here</h2>
-      <div class="prose">
-        <p>Dormitory Building E inside the Daegu Samsung Creative Campus, 51 Hoam-ro, Buk-gu, Daegu. In Kakao Map or Naver Map, search for <span lang="ko">대구삼성창조캠퍼스</span>.</p>
-        <p>Office: Building E, Room 102 · +82-53-341-7755 (weekdays 9:00–18:00)</p>
-        <p><b>Subway</b> Line 1 Daegu Station, 15 minutes on foot · Line 3 Bukgu Office Station, exit 1, then bus 232</p>
-        <p><b>Bus</b> Samsung Creative Campus stop: 523, 232-1, 232</p>
-      </div>
+      <dl class="info">
+        <div><dt>Address</dt><dd>Dormitory Building E, Daegu Samsung Creative Campus, 51 Hoam-ro, Buk-gu, Daegu</dd></div>
+        <div><dt>Office</dt><dd>Building E, Room 102</dd></div>
+        <div><dt>Phone</dt><dd>+82-53-341-7755 (weekdays 9:00–18:00)</dd></div>
+        <div><dt>Subway</dt><dd>Line 1 Daegu Station, 15 minutes on foot<br>Line 3 Bukgu Office Station, exit 1, then bus 232</dd></div>
+        <div><dt>Bus</dt><dd>Samsung Creative Campus stop: 523, 232-1, 232</dd></div>
+        <div><dt>Map search</dt><dd lang="ko">대구삼성창조캠퍼스</dd></div>
+      </dl>
     </div>
   </section>
 </main>
@@ -129,7 +126,7 @@
     </div>
     <div>
       <p>Exhibition hall open daily 9:00–18:00, free</p>
-      <p>Closed 1 January, Lunar New Year and Chuseok holidays</p>
+      <p>Closed on 1 January and during the Lunar New Year and Chuseok holidays</p>
     </div>
   </div>
 </footer>
