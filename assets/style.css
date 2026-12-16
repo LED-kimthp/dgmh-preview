@@ -369,19 +369,6 @@ fieldset { border: 0; padding: 0; margin: 0; }
 }
 .split > h2 { margin: 0; }
 
-/* 흐르는 띠: 가락·마당 이름 */
-.ticker { overflow: hidden; background: var(--ink); color: #fff; padding: clamp(.9rem, 2vw, 1.4rem) 0; }
-.ticker-track { display: flex; width: max-content; animation: tick 70s linear infinite; }
-.ticker ul { display: flex; list-style: none; margin: 0; padding: 0; }
-.ticker li { font: 700 clamp(1.375rem, 2.6vw, 2.25rem)/1.2 var(--serif); letter-spacing: -.01em; white-space: nowrap; display: flex; align-items: center; }
-.ticker li::after { content: ""; width: .5rem; height: .5rem; border-radius: 50%; margin: 0 clamp(1.25rem, 3vw, 2.25rem); background: var(--red); }
-.ticker li:nth-child(5n+2)::after { background: var(--blue); }
-.ticker li:nth-child(5n+3)::after { background: var(--yellow); }
-.ticker li:nth-child(5n+4)::after { background: #fff; }
-.ticker li:nth-child(5n+5)::after { background: var(--green); }
-.ticker li.u { color: #f3c4c4; }
-@keyframes tick { to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; } }
 
 /* 판 구역: 붉은 바탕 */
 .section.on-red { background: var(--red); color: #fff; border-top: 0; }
