@@ -657,3 +657,11 @@ main > .holder { overflow: hidden; }
 .main-visual::after { background: linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,.25) 40%, rgba(0,0,0,.6) 100%); }
 .sub-visual > img { filter: none; transform: none; object-position: 50% 45%; }
 .sub-visual::after { background: rgba(0,0,0,.38); }
+/* 종목 카드: 보유자 사진 */
+.hc-photo { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: 50% 20%; border-radius: 8px; margin: 0 0 .75rem; background: #e9e2cf; }
+.hc > a, .hc > div { padding: .6rem .6rem .8rem; min-height: 0; }
+.hc > a::after, .hc > div::after { top: auto; bottom: 0; left: 0; right: 0; width: auto; height: 3px; border-radius: 0 0 12px 12px; }
+.hc-name, .hc-des { padding: 0 .35rem; }
+.hc-more { right: 1rem; top: 1rem; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+.hc.on > a:hover .hc-photo { opacity: .92; }
+@media (max-width: 560px) { .hc-more { position: absolute; right: .9rem; top: .9rem; margin: 0; } }
