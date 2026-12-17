@@ -140,34 +140,64 @@ document.querySelectorAll(".her-filter").forEach((g) => {
   });
 });
 
-// 사진: 스크롤보다 조금 천천히, 앞에 놓인 사진·표는 조금 빠르게 움직여 깊이감 (움직임 줄이기 설정이면 멈춤)
+// 스크롤 효과 (움직임 줄이기 설정이면 모두 멈춤)
+// 1) 사진은 스크롤보다 천천히, 그 위 글자·상자는 조금 빠르게 움직여 깊이감
+// 2) 구역과 종목 카드는 화면에 들어올 때 한 번 떠오름
 (() => {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const small = matchMedia("(max-width: 820px)").matches;
-  const set = (sel, kind, amt) => [...document.querySelectorAll(sel)].map((el) => ({ el, kind, amt }));
-  const items = [
-    ...set(".mv-bg, .sub-visual > img, .bld-bg, .holder-photo img", "back", 5),
-    ...set(".hc-photo img", "card", 3.5),
-    ...set(".bld-front", "front", small ? 12 : 26),
-    ...set(".bld-card", "front", small ? 22 : 54),
-  ];
-  if (!items.length) return;
-  items.forEach((i) => i.el.classList.add(i.kind === "front" ? "plx-f" : i.kind === "card" ? "plx-c" : "plx"));
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const all = (sel) => [...document.querySelectorAll(sel)];
+  const items = [];
+  const add = (sel, kind, amt, cls) => all(sel).forEach((el) => { el.classList.add(cls); items.push({ el, kind, amt }); });
+  add(".mv-bg, .sub-visual > img", "top", 34, "plx");          // 맨 위 사진: 스크롤의 3분의 1 속도
+  add(".mv-head", "lift", small ? -26 : -54, "plx-f");          // 그 위 제목 유리판
+  add(".mv-cards", "lift", small ? -8 : -20, "plx-f");
+  add(".sv-title", "sink", small ? 22 : 36, "plx-f");
+  add(".bld-bg, .holder-photo img", "back", 9, "plx");
+  add(".hc-photo img", "card", 5, "plx-c");
+  add(".bld-front", "front", small ? 14 : 40, "plx-f");
+  add(".bld-card", "front", small ? 26 : 84, "plx-f");
+  const sticky = (el) => getComputedStyle(el.parentElement).position === "sticky";
   let raf = 0;
   const move = () => {
     raf = 0;
     const vh = innerHeight;
     for (const { el, kind, amt } of items) {
+      if (kind === "top" || kind === "lift" || kind === "sink") {
+        const box = el.closest(".main-visual, .sub-visual");
+        const r = box.getBoundingClientRect();
+        if (r.bottom < -40) continue;
+        const head = r.top + scrollY;                       // 구역이 문서에서 시작하는 높이
+        const p = clamp((scrollY - Math.max(0, head - vh)) / Math.max(1, Math.min(r.height, vh)), 0, 1.2);
+        const q = clamp(scrollY / Math.max(1, r.height), 0, 1.2);
+        if (kind === "top") {
+          el.style.setProperty("--py", sticky(el) ? "0%" : (q * amt).toFixed(2) + "%");
+          el.style.setProperty("--ps", (1.1 + q * 0.08).toFixed(3));
+        } else {
+          el.style.setProperty("--py", (q * amt).toFixed(1) + "px");
+          if (kind === "sink") el.style.opacity = (1 - q * 1.3).toFixed(2);
+        }
+        continue;
+      }
       const box = kind === "front" ? el.closest(".bld") : el.parentElement;
       const r = box.getBoundingClientRect();
-      if (r.bottom < -120 || r.top > vh + 120) continue;
-      const p = Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / vh));
+      if (r.bottom < -160 || r.top > vh + 160) continue;
+      const p = clamp((r.top + r.height / 2 - vh / 2) / vh, -1, 1);
       el.style.setProperty("--py", kind === "front" ? (p * amt).toFixed(1) + "px" : kind === "card" ? (-amt - p * amt).toFixed(2) + "%" : (p * -amt).toFixed(2) + "%");
     }
   };
   addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(move); }, { passive: true });
   addEventListener("resize", move);
   move();
+
+  // 등장
+  if (!("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px", threshold: 0.06 });
+  const rv = (el, d) => { el.classList.add("rv"); if (d) el.style.setProperty("--d", d + "ms"); io.observe(el); };
+  all("main > section:not(.main-visual):not(.sub-visual)").forEach((el) => rv(el, 0));
+  all(".hcards").forEach((ul) => [...ul.children].forEach((li, i) => rv(li, Math.min(i, 7) * 55)));
+  all(".timeline li, .paths > *").forEach((el, i) => rv(el, (i % 6) * 60));
 })();
 
 // 두 분 사진 카드: 열 때마다 좌우 순서를 바꿈
