@@ -1,12 +1,11 @@
 /* 대구 무형유산 전수교육관 — 새 홈페이지 시범본 */
-@import url("https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@300;400;500;600&display=swap");
 
 :root {
   --paper: #fbfbf9;
   --white: #ffffff;
   --ink: #1d1e22;
   --ink-soft: #5d5f66;
-  --ink-faint: #8b8d93;
+  --ink-faint: #6b6d73;
   --line: #e4e3dd;
   --red: #c42b2b;
   --green: #2e7d46;
@@ -682,3 +681,17 @@ main > .holder { overflow: hidden; }
 .today a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .hc-des { white-space: normal; overflow-wrap: anywhere; }
 .hcards > li { min-width: 0; }
+
+/* 검토 반영 (2026-12-17, impeccable·Web Interface Guidelines) */
+main > .holder { background: var(--char); }
+.hc-kind, .hg-title span { color: #6f6a5f; }
+.hc-nophoto { color: #6f6448; }
+.choices input, .consent input { accent-color: var(--pine); }
+h1, h2, h3 { text-wrap: balance; }
+.timeline time, .info dd, .program dd { font-variant-numeric: tabular-nums; }
+a, button, label, summary { touch-action: manipulation; }
+a, button { -webkit-tap-highlight-color: rgba(61, 92, 66, .15); }
+.mv-card .mv-h { display: block; font: 600 1.25rem/1.4 var(--sans); margin: 0 0 .6rem; }
+.main-visual::after { background: linear-gradient(180deg, rgba(0,0,0,.4) 0%, rgba(0,0,0,.42) 45%, rgba(0,0,0,.62) 100%); }
+.mv-sub { color: #fff; font-weight: 500; text-shadow: 0 1px 3px rgba(0,0,0,.75), 0 0 18px rgba(0,0,0,.55); }
+.mv-title { text-shadow: 0 2px 4px rgba(0,0,0,.45), 0 4px 24px rgba(0,0,0,.4); }
