@@ -139,3 +139,20 @@ document.querySelectorAll(".her-filter").forEach((g) => {
     groups.forEach((c) => { c.hidden = f !== "all" && c.dataset.kind !== f; });
   });
 });
+
+// 건물 사진 띠: 스크롤보다 천천히 움직여 깊이감
+(() => {
+  const bg = document.querySelector(".spa-bg");
+  if (!bg || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const band = bg.parentElement;
+  let raf = 0;
+  const move = () => {
+    raf = 0;
+    const r = band.getBoundingClientRect();
+    const p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
+    bg.style.transform = `translateY(${(p * -14).toFixed(2)}%)`;
+  };
+  addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(move); }, { passive: true });
+  addEventListener("resize", move);
+  move();
+})();
