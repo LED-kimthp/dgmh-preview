@@ -143,7 +143,7 @@ document.querySelectorAll(".her-filter").forEach((g) => {
 // 건물 사진 띠: 스크롤보다 천천히 움직여 깊이감
 (() => {
   const bg = document.querySelector(".spa-bg");
-  if (!bg || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!bg || matchMedia("(prefers-reduced-motion: reduce)").matches || matchMedia("(max-width: 820px)").matches) return;
   const band = bg.parentElement;
   let raf = 0;
   const move = () => {
