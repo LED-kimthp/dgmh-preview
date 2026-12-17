@@ -191,6 +191,16 @@ document.querySelectorAll(".her-filter").forEach((g) => {
   addEventListener("resize", move);
   move();
 
+  // 제목 뒤 큰 글자: 스크롤에 따라 옆으로 흐름
+  const intro = document.querySelector(".page-intro");
+  if (intro) {
+    const h = intro.querySelector("h1");
+    intro.dataset.ghost = (h ? h.textContent : "").trim().split(/\s+/).slice(0, 2).join(" ");
+    const slide = () => intro.style.setProperty("--gx", (-scrollY * 0.28).toFixed(1) + "px");
+    addEventListener("scroll", slide, { passive: true });
+    slide();
+  }
+
   // 등장
   if (!("IntersectionObserver" in window)) return;
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px", threshold: 0.06 });
