@@ -842,3 +842,34 @@ main > section#visit { margin-top: 1.5rem; }
   .mv-title { text-shadow: 0 2px 4px rgba(0,0,0,.45), 0 4px 24px rgba(0,0,0,.4); }
   .mv-sub { text-shadow: 0 1px 3px rgba(0,0,0,.7); }
 }
+
+/* 메뉴: 줄바꿈 없이 한 줄 */
+.nav a { white-space: nowrap; }
+.brand { min-width: 0; }
+@media (max-width: 1100px) { .nav { gap: 1.25rem; font-size: .9375rem; } .brand small { display: none; } }
+
+/* 첫 화면: 폭 641~1100px은 사진이 구역 전체를 덮고(거의 16:9), 휴대폰만 사진을 화면에 머물게 */
+@media (min-width: 761px) and (max-width: 1100px) {
+  /* 데스크톱과 같은 구도: 사진 16:9 그대로, 제목은 오른쪽 위, 바로가기 네 칸은 아래 한 줄 */
+  .main-visual { position: relative; aspect-ratio: 16 / 9; display: flex; overflow: hidden; }
+  .mv-photo { position: absolute; inset: 0; height: auto; top: 0; }
+  .mv-photo .mv-bg { object-position: 50% 50%; }
+  .mv-photo::after { background: linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,.5) 100%); }
+  .mv-inner { margin-top: 0; padding: 3vw 0 2.6vw; width: calc(100% - 5vw); align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; }
+  .mv-head { margin: 0 0 0 auto; text-align: right; padding: 1.6vw 2.2vw; border-radius: 1.6vw; }
+  .mv-title { font-size: 4.6vw; }
+  .mv-head .mv-sub { font-size: 1.55vw; }
+  .mv-cards { grid-template-columns: repeat(4, 1fr); gap: 1.4vw; }
+  .mv-card { min-height: 0; padding: 1.5vw 1.5vw 1.3vw; border-radius: 1.4vw; }
+  .mv-card::before { width: 1.6vw; margin-bottom: .9vw; }
+  .mv-card .mv-h { font-size: 1.75vw; margin-bottom: .5vw; }
+  .mv-card p { font-size: 1.3vw; line-height: 1.5; margin-bottom: .8vw; }
+  .mv-card .go { font-size: 1.3vw; }
+  .mv-card svg { width: 2.4vw; height: 2.4vw; right: 1.4vw; bottom: 1.3vw; }
+}
+@media (max-width: 760px) {
+  .mv-photo { height: min(calc(100svh - var(--head-h)), 112vw); }
+  .mv-photo .mv-bg { object-position: 20% 50%; }
+  .mv-photo::after { background: linear-gradient(180deg, rgba(0,0,0,.05) 0%, rgba(0,0,0,.18) 50%, rgba(31,31,31,.75) 88%, var(--char) 100%); }
+  .mv-inner { margin-top: calc(-1 * min(calc(100svh - var(--head-h)), 112vw)); padding-top: 62vw; }
+}
