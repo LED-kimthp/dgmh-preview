@@ -140,19 +140,26 @@ document.querySelectorAll(".her-filter").forEach((g) => {
   });
 });
 
-// 건물 사진 띠: 스크롤보다 천천히 움직여 깊이감
+// 사진: 스크롤보다 조금 천천히 움직여 깊이감 (움직임 줄이기 설정이면 멈춤)
 (() => {
-  const bg = document.querySelector(".spa-bg");
-  if (!bg || matchMedia("(prefers-reduced-motion: reduce)").matches || matchMedia("(max-width: 820px)").matches) return;
-  const band = bg.parentElement;
+  const els = [...document.querySelectorAll(".mv-bg, .sub-visual > img, .bld-bg, .holder-photo img")];
+  if (!els.length || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  els.forEach((el) => el.classList.add("plx"));
   let raf = 0;
   const move = () => {
     raf = 0;
-    const r = band.getBoundingClientRect();
-    const p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
-    bg.style.transform = `translateY(${(p * -14).toFixed(2)}%)`;
+    const vh = innerHeight;
+    for (const el of els) {
+      const r = el.parentElement.getBoundingClientRect();
+      if (r.bottom < -80 || r.top > vh + 80) continue;
+      const p = Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / vh));
+      el.style.setProperty("--py", (p * -5).toFixed(2) + "%");
+    }
   };
   addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(move); }, { passive: true });
   addEventListener("resize", move);
   move();
 })();
+
+// 두 분 사진 카드: 열 때마다 좌우 순서를 바꿈
+document.querySelectorAll(".hc-duo").forEach((d) => { if (Math.random() < 0.5) d.append(d.firstElementChild); });
