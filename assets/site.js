@@ -212,3 +212,24 @@ document.querySelectorAll(".her-filter").forEach((g) => {
 
 // 두 분 사진 카드: 열 때마다 좌우 순서를 바꿈
 document.querySelectorAll(".hc-duo").forEach((d) => { if (Math.random() < 0.5) d.append(d.firstElementChild); });
+
+// 오시는 길: 경로를 가리키면 약도에서 그 길만 또렷하게
+(() => {
+  const grid = document.querySelector(".way-grid");
+  if (!grid) return;
+  const items = grid.querySelectorAll(".route[data-r], .stops tr[data-r]");
+  let pinned = null;
+  const show = r => { if (r) grid.dataset.on = r; else delete grid.dataset.on; };
+  items.forEach(el => {
+    const r = el.dataset.r;
+    el.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") show(r); });
+    el.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") show(pinned); });
+    el.addEventListener("focus", () => show(r));
+    el.addEventListener("blur", () => show(pinned));
+    el.addEventListener("click", () => {
+      pinned = pinned === r ? null : r;
+      items.forEach(i => i.classList.toggle("on", i.dataset.r === pinned));
+      show(pinned);
+    });
+  });
+})();
