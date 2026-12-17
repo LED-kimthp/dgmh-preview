@@ -820,3 +820,25 @@ main > section#visit { margin-top: 1.5rem; }
 .dorok figcaption { font-size: .8125rem; color: var(--ink-soft); line-height: 1.55; text-wrap: balance; }
 @media (max-width: 560px) { .dorok { max-width: 13rem; margin-inline: auto; text-align: center; } }
 .mv-bg { --ps: 1.1; }
+
+/* 앞에 놓인 사진·표, 카드 사진의 스크롤 움직임 */
+.plx-f { transform: translate3d(0, var(--py, 0px), 0); will-change: transform; }
+.hc-photo.hc-ph { overflow: hidden; }
+.hc-ph img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.plx-c { transform-origin: 50% 0; transform: translate3d(0, var(--py, -3.5%), 0) scale(1.08); will-change: transform; }
+
+/* 첫 화면 제목: 사진 위 흐린 유리판 */
+.mv-head { width: fit-content; max-width: 100%; padding: clamp(1rem, 2.2vw, 1.6rem) clamp(1.25rem, 2.6vw, 2.1rem); border-radius: 18px; background: rgba(18, 24, 20, .24); -webkit-backdrop-filter: blur(9px) saturate(1.15); backdrop-filter: blur(9px) saturate(1.15); border: 1px solid rgba(255,255,255,.2); box-shadow: 0 18px 40px -20px rgba(0,0,0,.55); }
+.mv-head .mv-title { margin-bottom: .5rem; }
+.mv-head .mv-sub { margin-bottom: 0; }
+@media (min-width: 1101px) { .mv-head { margin-left: auto; text-align: right; } }
+@media (max-width: 1100px) {
+  .main-visual { overflow: clip; }
+  .mv-photo { position: sticky; top: var(--head-h); height: calc(100svh - var(--head-h)); aspect-ratio: auto; }
+  .mv-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.08) 0%, rgba(0,0,0,.2) 45%, rgba(0,0,0,.5) 100%); }
+  .mv-photo .mv-bg { object-position: 36% 50%; }
+  .mv-inner { position: relative; margin-top: calc(-1 * (100svh - var(--head-h))); padding: 40svh 0 2rem; }
+  .mv-head { margin: 0 auto 1.1rem; text-align: center; }
+  .mv-title { text-shadow: 0 2px 4px rgba(0,0,0,.45), 0 4px 24px rgba(0,0,0,.4); }
+  .mv-sub { text-shadow: 0 1px 3px rgba(0,0,0,.7); }
+}

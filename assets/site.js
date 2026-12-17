@@ -140,20 +140,29 @@ document.querySelectorAll(".her-filter").forEach((g) => {
   });
 });
 
-// 사진: 스크롤보다 조금 천천히 움직여 깊이감 (움직임 줄이기 설정이면 멈춤)
+// 사진: 스크롤보다 조금 천천히, 앞에 놓인 사진·표는 조금 빠르게 움직여 깊이감 (움직임 줄이기 설정이면 멈춤)
 (() => {
-  const els = [...document.querySelectorAll(".mv-bg, .sub-visual > img, .bld-bg, .holder-photo img")];
-  if (!els.length || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  els.forEach((el) => el.classList.add("plx"));
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const small = matchMedia("(max-width: 820px)").matches;
+  const set = (sel, kind, amt) => [...document.querySelectorAll(sel)].map((el) => ({ el, kind, amt }));
+  const items = [
+    ...set(".mv-bg, .sub-visual > img, .bld-bg, .holder-photo img", "back", 5),
+    ...set(".hc-photo img", "card", 3.5),
+    ...set(".bld-front", "front", small ? 12 : 26),
+    ...set(".bld-card", "front", small ? 22 : 54),
+  ];
+  if (!items.length) return;
+  items.forEach((i) => i.el.classList.add(i.kind === "front" ? "plx-f" : i.kind === "card" ? "plx-c" : "plx"));
   let raf = 0;
   const move = () => {
     raf = 0;
     const vh = innerHeight;
-    for (const el of els) {
-      const r = el.parentElement.getBoundingClientRect();
-      if (r.bottom < -80 || r.top > vh + 80) continue;
+    for (const { el, kind, amt } of items) {
+      const box = kind === "front" ? el.closest(".bld") : el.parentElement;
+      const r = box.getBoundingClientRect();
+      if (r.bottom < -120 || r.top > vh + 120) continue;
       const p = Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / vh));
-      el.style.setProperty("--py", (p * -5).toFixed(2) + "%");
+      el.style.setProperty("--py", kind === "front" ? (p * amt).toFixed(1) + "px" : kind === "card" ? (-amt - p * amt).toFixed(2) + "%" : (p * -amt).toFixed(2) + "%");
     }
   };
   addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(move); }, { passive: true });
