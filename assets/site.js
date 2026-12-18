@@ -260,11 +260,11 @@ document.querySelectorAll(".hc-duo").forEach((d) => { if (Math.random() < 0.5) d
     card.addEventListener("pointermove", (e) => {
       const r = card.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height;
-      img.style.setProperty("--mx", (-x * 3.2).toFixed(2) + "%");
-      img.style.setProperty("--my", (y * 1.6).toFixed(2) + "%");
+      img.parentElement.style.setProperty("--mx", (-x * 3.2).toFixed(2) + "%");
+      img.parentElement.style.setProperty("--my", (y * 1.6).toFixed(2) + "%");
       card.style.setProperty("--tx", (x * 3).toFixed(2) + "deg");
     });
-    card.addEventListener("pointerleave", () => { img.style.setProperty("--mx", "0%"); img.style.setProperty("--my", "0%"); card.style.setProperty("--tx", "0deg"); });
+    card.addEventListener("pointerleave", () => { img.parentElement.style.setProperty("--mx", "0%"); img.parentElement.style.setProperty("--my", "0%"); card.style.setProperty("--tx", "0deg"); });
   });
 })();
 
