@@ -10,6 +10,7 @@ IMGEXT = ('.jpg', '.jpeg', '.png', '.gif', '.bmp', '.webp')
 idx = json.load(open(os.path.join(SRC, '색인.json'), encoding='utf-8'))
 E = html.escape
 
+DATA = {}
 def conv(job):
     src, dst, mx, q = job
     if os.path.exists(dst): return None
@@ -31,7 +32,9 @@ def clean(body, b, aid, names, pre):
             if not s: return ''
             base = os.path.basename(s.group(1).split('?')[0]); stem = names.get(base)
             if not stem: return ''
-            return '<img src="%sassets/board/%s/%s/%s.webp" alt="" loading="lazy">' % (pre, b, aid, stem)
+            try: w, h = Image.open(os.path.join(ROOT, 'assets', 'board', b, str(aid), stem + '.webp')).size
+            except Exception: w = h = 0
+            return '<img src="%sassets/board/%s/%s/%s.webp" alt=""%s%s loading="lazy">' % (pre, b, aid, stem, ' class="bd-emo"' if 0 < w <= 48 else '', ' width="%d" height="%d"' % (w, h) if w else '')
         if name == 'a':
             h = re.search(r'href="([^"]+)"', attrs)
             if not h or h.group(1).startswith('javascript'): return '<a>'
@@ -69,7 +72,7 @@ def subvisual(pre, crumbs):
     li = ''.join('<li>%s</li>' % c for c in crumbs)
     return '''<main id="main">
   <section class="sub-visual">
-    <img src="%sassets/img/center-side.jpg" alt="" width="1800" height="1350">
+    <img src="%sassets/img/center-side.jpg" alt="" width="1600" height="1200">
     <p class="sv-title">알림마당</p>
     <nav class="loc" aria-label="처음으로"><ol><li><a href="%sindex.html" class="loc-home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg><span class="sr-only">처음으로</span></a></li>%s</ol></nav>
   </section>''' % (pre, pre, li)
@@ -87,8 +90,19 @@ for b, bn in BOARDS:
         a = t.find('<div class="content">'); z = t.find('<!-- 이전글', a); z = z if z > 0 else t.find('sibling-items', a)
         raw = t[a:z] if a >= 0 else ''
         att = {f[0] for f in p['files']}; names = {}; order = []
+        # DATAIMG: 본문에 직접 박힌 그림(data:)을 파일로 꺼냄
+        def _d(m, _n=[0]):
+            import base64, tempfile
+            _n[0] += 1; ext = m.group(1).split('+')[0].replace('jpeg', 'jpg'); fn = '__data_%s_%s_%d.%s' % (b, p['id'], _n[0], ext)
+            tp = os.path.join(tempfile.gettempdir(), fn)
+            try: open(tp, 'wb').write(base64.b64decode(re.sub(r'\s+', '', m.group(2))))
+            except Exception: return m.group(0)
+            DATA[fn] = tp; return 'src="%s"' % fn
+        raw = re.sub(r'src="data:image/([a-z+]+);base64,([^"]+)"', _d, raw)
         for src in re.findall(r'<img[^>]*src="([^"]+)"', raw):
             base = os.path.basename(src.split('?')[0]); safe = re.sub(r'[\\/:*?"<>|\r\n\t]+', '_', html.unescape(base)).strip(' .')[:80]
+            if base in DATA and base not in names:
+                stem = 'i%02d' % (len(order) + 1); names[base] = stem; order.append(stem); os.makedirs(ddir, exist_ok=True); jobs.append((DATA[base], os.path.join(ddir, stem + '.webp'), 1280, 74)); continue
             for cand in (safe, base):
                 if cand not in names and os.path.exists(os.path.join(sdir, cand)) and cand.lower().endswith(IMGEXT):
                     stem = 'i%02d' % (len(order) + 1); names[base] = stem; order.append(stem)

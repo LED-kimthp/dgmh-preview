@@ -10,6 +10,9 @@
       const open = nav.classList.toggle("open");
       toggle.setAttribute("aria-expanded", String(open));
     });
+    const shut = () => { nav.classList.remove("open"); toggle.setAttribute("aria-expanded", "false"); };
+    nav.addEventListener("click", (e) => { if (e.target.closest("a")) shut(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && nav.classList.contains("open")) { shut(); toggle.focus(); } });
   }
 
   // 연행 원진: 마당 버튼을 원 위에 놓고, 누르면 오른쪽 설명이 바뀜
@@ -72,7 +75,7 @@
     );
 
     const msg = ko
-      ? { required: "적어 주세요.", choose: "골라 주세요.", email: "이메일 주소 형식을 확인해 주세요. 예: name@example.com", tel: "숫자와 - 만 적어 주세요. 예: 010-1234-5678", people: "1명 이상으로 적어 주세요.", consent: "개인정보 수집·이용에 동의해야 신청할 수 있어요." }
+      ? { required: "필수 입력 항목입니다.", choose: "필수 선택 항목입니다.", email: "전자우편 주소 형식 확인 필요 (예: name@example.com)", tel: "전화번호 형식 확인 필요 (예: 010-1234-5678)", people: "1명 이상 입력", consent: "개인정보 수집·이용 동의 필요" }
       : { required: "Please fill this in.", choose: "Please choose one.", email: "Check the email format, e.g. name@example.com", tel: "Use digits, spaces, + and - only.", people: "Enter 1 or more.", consent: "Please agree to the use of your personal information to apply." };
 
     const check = (el) => {
@@ -219,7 +222,8 @@ document.querySelectorAll(".hc-duo").forEach((d) => { if (Math.random() < 0.5) d
   if (!grid) return;
   const items = grid.querySelectorAll(".route[data-r], .stops tr[data-r]");
   let pinned = null;
-  const show = r => { if (r) grid.dataset.on = r; else delete grid.dataset.on; };
+  const narrow = matchMedia("(max-width: 900px)");
+  const show = r => { if (narrow.matches) return; if (r) grid.dataset.on = r; else delete grid.dataset.on; };
   items.forEach(el => {
     const r = el.dataset.r;
     el.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") show(r); });
@@ -227,6 +231,7 @@ document.querySelectorAll(".hc-duo").forEach((d) => { if (Math.random() < 0.5) d
     el.addEventListener("focus", () => show(r));
     el.addEventListener("blur", () => show(pinned));
     el.addEventListener("click", () => {
+      if (narrow.matches) return;
       pinned = pinned === r ? null : r;
       items.forEach(i => i.classList.toggle("on", i.dataset.r === pinned));
       show(pinned);
@@ -287,7 +292,7 @@ document.querySelectorAll(".hc-duo").forEach((d) => { if (Math.random() < 0.5) d
 (() => {
   const list = document.querySelector("[data-list]"); if (!list) return;
   const pager = document.querySelector("[data-pager]"), q = document.querySelector("[data-q]"), all = [...list.children];
-  const per = list.classList.contains("bd-grid") ? 16 : 15; let page = Math.max(1, +(new URLSearchParams(location.search).get("p")) || 1), shown = all;
+  const per = list.classList.contains("bd-grid") ? 16 : 15; let page = Math.max(1, Math.floor(+(new URLSearchParams(location.search).get("p")) || 1)), shown = all;
   const empty = document.createElement("p"); empty.className = "bd-empty"; empty.textContent = "해당하는 글이 없습니다."; empty.hidden = true; list.after(empty);
   const btn = (label, p, cur, dis) => { const b = document.createElement("button"); b.type = "button"; b.textContent = label; if (cur) b.setAttribute("aria-current", "page"); b.disabled = !!dis; b.onclick = () => { page = p; draw(true); }; return b; };
   const draw = (jump) => {
@@ -298,7 +303,8 @@ document.querySelectorAll(".hc-duo").forEach((d) => { if (Math.random() < 0.5) d
       pager.append(btn("이전", page - 1, false, page === 1)); for (let i = from; i <= to; i++) pager.append(btn(String(i), i, i === page)); pager.append(btn("다음", page + 1, false, page === pages)); }
     if (jump) { history.replaceState(null, "", page > 1 ? "?p=" + page : location.pathname); list.closest("section").scrollIntoView({ block: "start" }); }
   };
-  if (q) q.addEventListener("input", () => { const k = q.value.trim().toLowerCase(); shown = k ? all.filter((li) => li.textContent.toLowerCase().includes(k)) : all; page = 1; draw(false); });
+  const filt = () => { const k = q.value.trim().toLowerCase(); shown = k ? all.filter((li) => ((li.querySelector("b") || li).textContent).toLowerCase().includes(k)) : all; };
+  if (q) { q.addEventListener("input", () => { filt(); page = 1; draw(false); history.replaceState(null, "", location.pathname); }); if (q.value) filt(); }
   draw(false);
 })();
 
@@ -368,7 +374,7 @@ document.querySelectorAll(".timeline").forEach((t) => { if ([...t.querySelectorA
     c.querySelectorAll(".ln, .sb").forEach((x) => x.after(" ")); now.textContent = c.textContent.replace(/\s+/g, " ").trim();
     const sub = sum ? sum.textContent : (el.querySelector("td:last-child") || {}).textContent; if (sub) { const m = document.createElement("small"); m.textContent = sub.replace(/\s+/g, " ").trim(); now.append(m); } };
   let t = 0, cur = null;
-  const f = () => { t = 0; if (!mq.matches) return; const mb = map.getBoundingClientRect(), top = mb.bottom, mid = top + (innerHeight - top) * 0.4; let best = null, bd = 1e9;
+  const f = () => { t = 0; if (!mq.matches) { if (cur) { cur = null; items.forEach((i) => i.classList.remove("on")); delete grid.dataset.on; now.textContent = ""; } return; } const mb = map.getBoundingClientRect(), top = mb.bottom, mid = top + (innerHeight - top) * 0.4; let best = null, bd = 1e9;
     items.forEach((el) => { const r = el.getBoundingClientRect(); if (!r.height || r.bottom < top || r.top > innerHeight) return; const d = Math.abs(Math.max(r.top, Math.min(mid, r.bottom)) - mid); if (d < bd) { bd = d; best = el; } });
     if (best === cur) return; cur = best; items.forEach((i) => i.classList.toggle("on", i === best));
     if (best) { grid.dataset.on = best.dataset.r; label(best); } else { delete grid.dataset.on; now.textContent = ""; } };
