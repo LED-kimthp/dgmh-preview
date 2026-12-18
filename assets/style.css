@@ -1456,3 +1456,22 @@ h2.ri:not(.in)::before { transform: scaleX(0); }
 .touch .hc-photo.hc-ph:not(.hc-full)::after { transform: scaleX(calc(1 - var(--k, 0) * .3)); opacity: calc(1 - var(--k, 0) * .4); transition: transform .28s ease-out, opacity .28s; }
 .touch .hc .hc-photo.hc-full img { transform: scale(calc(1 + var(--k, 0) * .08)); transition: transform .28s ease-out; }
 .touch .hc > a:active .hc-photo.hc-ph:not(.hc-full) img { transform: translate3d(0, -20%, 0) scale(1.17); }
+
+/* 인물 크기·위치 다시 잡음: 평소에는 틀 안, 반응할 때만 머리가 조금 올라옴. 옆·아래로는 넘치지 않음 */
+.hc .hc-photo.hc-ph:not(.hc-full) { clip-path: inset(-9% 0 0 0 round 0 0 8px 8px); }
+.hc .hc-photo.hc-ph.hc-top:not(.hc-full) { clip-path: inset(0 round 8px); }
+.hc .hc-photo.hc-ph:not(.hc-full) img, .touch .hc .hc-photo.hc-ph:not(.hc-full) img { transform-origin: 50% 100%; transform: translate3d(calc(var(--mx, 0%) * .5), 0, 0) scale(.94); }
+.hc .hc-photo.hc-ph.hc-top:not(.hc-full) img, .touch .hc .hc-photo.hc-ph.hc-top:not(.hc-full) img { transform: translate3d(calc(var(--mx, 0%) * .5), 0, 0) scale(1); }
+.touch .hc .hc-photo.hc-ph:not(.hc-full) img { transform: translate3d(0, calc(var(--k, 0) * -5%), 0) scale(calc(.94 + var(--k, 0) * .05)); }
+.touch .hc .hc-photo.hc-ph.hc-top:not(.hc-full) img { transform: scale(calc(1 + var(--k, 0) * .05)); }
+.touch .hc-photo.hc-ph:not(.hc-full)::before { transform: translate3d(0, calc(var(--k, 0) * 6%), 0) scale(calc(var(--ds, .6) + var(--k, 0) * .12)); }
+.touch .hc > a:active .hc-photo.hc-ph:not(.hc-full) img { transform: translate3d(0, -6%, 0) scale(1); }
+.touch .hc > a:active .hc-photo.hc-ph.hc-top:not(.hc-full) img { transform: scale(1.06); }
+@media (hover: hover) {
+  .hc:hover .hc-photo.hc-ph:not(.hc-full) img { transform: translate3d(calc(var(--mx, 0%) * .5), -5%, 0) scale(1); }
+  .hc:hover .hc-photo.hc-ph.hc-top:not(.hc-full) img { transform: translate3d(calc(var(--mx, 0%) * .5), 0, 0) scale(1.06); }
+  .hc:hover .hc-photo.hc-ph::before { --ds: 1.08; }
+}
+@media (prefers-reduced-motion: reduce) { .hc .hc-photo.hc-ph:not(.hc-full) img { transform: scale(.94); } .hc .hc-photo.hc-ph.hc-top:not(.hc-full) img { transform: none; } }
+/* 모바일 약도 더 작게 */
+@media (max-width: 900px) { .way-map .wmap { height: 23vh; max-height: 11.5rem; } .way-map { gap: .6rem; padding: .35rem; } .way-now { font-size: .9688rem; margin-bottom: .3rem; } .way-map figcaption { font-size: .6875rem; line-height: 1.5; } }
