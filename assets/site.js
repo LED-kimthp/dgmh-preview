@@ -354,3 +354,21 @@ document.querySelectorAll(".timeline").forEach((t) => { if ([...t.querySelectorA
         const len = p.getTotalLength(); p.animate([{ strokeDasharray: `0 ${len}` }, { strokeDasharray: `${len} 0` }], { duration: Math.min(1600, 500 + len * 1.2), easing: "cubic-bezier(.4,0,.2,1)" }); });
     }).observe(grid, { attributes: true, attributeFilter: ["data-on"] }); }
 })();
+
+/* 모바일 약도: 화면에 읽고 있는 경로를 약도에 표시 */
+(() => {
+  const grid = document.querySelector(".way-grid"), map = grid && grid.querySelector(".way-map"); if (!map) return;
+  const cap = map.querySelector("figcaption") || map.appendChild(document.createElement("figcaption"));
+  const now = document.createElement("b"); now.className = "way-now"; cap.prepend(now);
+  const items = [...grid.querySelectorAll(".route[data-r], .stops tr[data-r]")], mq = matchMedia("(max-width: 900px)");
+  const label = (el) => { const h = el.querySelector("h3, th"); if (!h) { now.textContent = ""; return; }
+    const c = h.cloneNode(true), sum = c.querySelector(".sum"), sm = c.querySelector("small"); if (sum) sum.remove(); if (sm) sm.remove();
+    c.querySelectorAll(".ln, .sb").forEach((x) => x.after(" ")); now.textContent = c.textContent.replace(/\s+/g, " ").trim();
+    const sub = sum ? sum.textContent : (el.querySelector("td:last-child") || {}).textContent; if (sub) { const m = document.createElement("small"); m.textContent = sub.replace(/\s+/g, " ").trim(); now.append(m); } };
+  let t = 0, cur = null;
+  const f = () => { t = 0; if (!mq.matches) return; const mb = map.getBoundingClientRect(), top = mb.bottom, mid = top + (innerHeight - top) * 0.4; let best = null, bd = 1e9;
+    items.forEach((el) => { const r = el.getBoundingClientRect(); if (!r.height || r.bottom < top || r.top > innerHeight) return; const d = Math.abs(Math.max(r.top, Math.min(mid, r.bottom)) - mid); if (d < bd) { bd = d; best = el; } });
+    if (best === cur) return; cur = best; items.forEach((i) => i.classList.toggle("on", i === best));
+    if (best) { grid.dataset.on = best.dataset.r; label(best); } else { delete grid.dataset.on; now.textContent = ""; } };
+  addEventListener("scroll", () => { if (!t) t = setTimeout(f, 90); }, { passive: true }); addEventListener("resize", f); addEventListener("load", f); f();
+})();

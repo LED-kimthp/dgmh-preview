@@ -1442,3 +1442,14 @@ h2.ri:not(.in)::before { transform: scaleX(0); }
 @keyframes vtOut { to { opacity: 0; } } @keyframes vtIn { from { opacity: 0; transform: translateY(8px); } }
 .site-head { view-transition-name: site-head; }
 @media (prefers-reduced-motion: reduce) { ::view-transition-old(root), ::view-transition-new(root) { animation: none; } .hc.rv.in .hc-photo.hc-ph:not(.hc-full) img { animation: none; } .holder-text .holder-han { -webkit-mask-image: none; mask-image: none; } }
+
+/* 모바일: 약도를 위에 붙여 두고, 읽는 경로가 약도에 표시됨 */
+@media (max-width: 900px) {
+  .way-map { position: sticky; top: calc(var(--head-h, 4rem) + .4rem); z-index: 5; max-width: none; margin-inline: -.35rem; padding: .45rem; border-radius: 14px; background: rgba(255,255,255,.94); box-shadow: 0 10px 24px -14px rgba(31,31,31,.45), 0 0 0 1px rgba(31,31,31,.07); display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .75rem; align-items: center; }
+  .way-map .wmap { height: 34vh; max-height: 17.5rem; width: auto; box-shadow: none; }
+  .way-map figcaption { margin: 0; display: block; font-size: .75rem; }
+  .way-now { display: block; margin-bottom: .5rem; font: 700 1.0625rem/1.35 var(--serif); color: var(--char); }
+  .way-now small { display: block; margin-top: .2rem; font: 400 .8125rem/1.45 var(--sans); color: #6b6b66; }
+  .route.on, .stops tr.on { box-shadow: inset 3px 0 0 var(--pine); }
+}
+@media (min-width: 901px) { .way-now { display: none; } }
