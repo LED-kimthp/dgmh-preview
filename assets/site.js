@@ -301,3 +301,15 @@ document.querySelectorAll(".hc-duo").forEach((d) => { if (Math.random() < 0.5) d
   if (q) q.addEventListener("input", () => { const k = q.value.trim().toLowerCase(); shown = k ? all.filter((li) => li.textContent.toLowerCase().includes(k)) : all; page = 1; draw(false); });
   draw(false);
 })();
+
+/* 디테일: 연행 순서 진행, 연혁 큰 해, 게시판 새 글 */
+(() => {
+  const pan = document.querySelector(".pan");
+  if (pan) { const rows = [...pan.querySelectorAll(".pan-row")]; let t = 0;
+    const f = () => { t = 0; const mid = innerHeight * 0.5; let best = -1, bd = 1e9; rows.forEach((r, i) => { const b = r.getBoundingClientRect(), d = Math.abs((b.top + b.bottom) / 2 - mid); if (d < bd) { bd = d; best = i; } });
+      const pr = pan.getBoundingClientRect(), on = pr.top < mid && pr.bottom > mid; rows.forEach((r, i) => r.classList.toggle("now", on && i === best));
+      pan.style.setProperty("--pp", (Math.max(0, Math.min(1, (mid - pr.top) / pr.height)) * 100).toFixed(1) + "%"); };
+    addEventListener("scroll", () => { if (!t) t = setTimeout(f, 60); }, { passive: true }); f(); }
+  document.querySelectorAll(".timeline li").forEach((li) => { if (/우승|지정|1등|대통령상|장관상|Designated|won|first place|First prize|Prize/i.test(li.textContent)) li.classList.add("key"); });
+  document.querySelectorAll(".bd-list time").forEach((tm) => { const d = new Date(tm.textContent.trim().replace(/\./g, "-")); if (!isNaN(d) && (Date.now() - d) / 864e5 < 30) { const i = document.createElement("i"); i.className = "bd-new"; i.title = "새 글"; tm.closest("a").querySelector("b").append(i); } });
+})();

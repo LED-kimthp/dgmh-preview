@@ -130,7 +130,7 @@ for b, bn in BOARDS:
         open(os.path.join(ROOT, 'board', b, p['id'] + '.html'), 'w', encoding='utf-8', newline='\n').write(page(pre, p['title'], p['title'], main))
     pre = '../'
     if b == 'gallery' or sum(1 for p in posts if meta[(b, p['id'])][2]) > len(posts) * .85 and b in ('work02', 'work03'):
-        items = '<ul class="bd-grid" data-list>' + ''.join('<li><a href="%s/%s.html">%s<b>%s</b><time>%s</time></a></li>' % (b, p['id'], '<img src="%sassets/board/%s/%s/th.webp" alt="" loading="lazy">' % (pre, b, p['id']) if meta[(b, p['id'])][2] else '<span class="bd-noimg"></span>', E(p['title']), fdate(p['date'])) for p in posts) + '</ul>'
+        items = '<ul class="bd-grid" data-list>' + ''.join('<li><a href="%s/%s.html">%s<b>%s</b><time>%s</time></a></li>' % (b, p['id'], '<img src="%sassets/board/%s/%s/th.webp" alt="" loading="lazy">%s' % (pre, b, p['id'], '<span class="bd-cnt">사진 %d</span>' % len(meta[(b, p['id'])][2]) if len(meta[(b, p['id'])][2]) > 1 else '') if meta[(b, p['id'])][2] else '<span class="bd-noimg"></span>', E(p['title']), fdate(p['date'])) for p in posts) + '</ul>'
     else:
         items = '<ol class="bd-list" data-list>' + ''.join('<li><a href="%s/%s.html"><span class="bd-no">%d</span><b>%s</b>%s<time>%s</time></a></li>' % (b, p['id'], len(posts) - i, E(p['title']), '<i class="bd-clip" title="첨부 있음"></i>' if meta[(b, p['id'])][3] else '', fdate(p['date'])) for i, p in enumerate(posts)) + '</ol>'
     main = subvisual(pre, ['<span aria-current="page">%s</span>' % bn]) + '''
