@@ -314,3 +314,43 @@ document.querySelectorAll(".hc-duo").forEach((d) => { if (Math.random() < 0.5) d
   document.querySelectorAll(".bd-list time").forEach((tm) => { const d = new Date(tm.textContent.trim().replace(/\./g, "-")); if (!isNaN(d) && (Date.now() - d) / 864e5 < 30) { const i = document.createElement("i"); i.className = "bd-new"; i.title = "새 글"; tm.closest("a").querySelector("b").append(i); } });
 })();
 document.querySelectorAll(".timeline").forEach((t) => { if ([...t.querySelectorAll("time")].some((x) => x.textContent.trim().length > 6)) t.classList.add("tl-date"); });
+
+/* 추가 이펙트 */
+(() => {
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // 모바일: 화면 가운데 띠에 들어온 종목 카드가 반응
+  const cards = [...document.querySelectorAll(".hc")];
+  if (cards.length && !calm && matchMedia("(hover: none)").matches) {
+    let t = 0; const f = () => { t = 0; const a = innerHeight * 0.3, b = innerHeight * 0.62;
+      cards.forEach((c) => { const r = c.getBoundingClientRect(), m = r.top + r.height * 0.4; c.classList.toggle("act", r.height > 0 && m > a && m < b); }); };
+    addEventListener("scroll", () => { if (!t) t = setTimeout(f, 80); }, { passive: true }); addEventListener("load", f); f();
+    cards.forEach((c) => c.addEventListener("pointerdown", () => { cards.forEach((x) => x.classList.toggle("act", x === c)); }, { passive: true }));
+  }
+  // 1 분류 단추: 카드가 제자리로 미끄러지듯 정렬
+  document.querySelectorAll(".her-filter").forEach((g) => {
+    if (calm) return; let before = new Map();
+    g.addEventListener("click", (e) => { if (!e.target.closest("button[data-filter]")) return; before = new Map(cards.map((c) => [c, c.getBoundingClientRect()])); }, true);
+    g.addEventListener("click", (e) => { if (!e.target.closest("button[data-filter]")) return;
+      cards.forEach((c, i) => { const o = before.get(c), n = c.getBoundingClientRect(); if (!n.height) return;
+        if (!o || !o.height) c.animate([{ opacity: 0, transform: "translateY(14px) scale(.96)" }, { opacity: 1, transform: "none" }], { duration: 520, delay: (i % 7) * 35, easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" });
+        else if (Math.abs(o.top - n.top) > 1 || Math.abs(o.left - n.left) > 1) c.animate([{ transform: `translate(${o.left - n.left}px, ${o.top - n.top}px)` }, { transform: "none" }], { duration: 560, easing: "cubic-bezier(.22,1,.36,1)" }); });
+    });
+  });
+  // 3 한자 드러내기
+  const han = document.querySelector(".holder-han");
+  if (han && !calm) { const f = () => { const r = han.getBoundingClientRect(); han.style.setProperty("--hp", Math.max(0, Math.min(1, (innerHeight * 0.92 - r.top) / (r.height + innerHeight * 0.25))).toFixed(3)); };
+    addEventListener("scroll", f, { passive: true }); addEventListener("resize", f); f(); }
+  // 4 유리판 기울기
+  const mv = document.querySelector(".main-visual");
+  if (mv && !calm && matchMedia("(hover: hover)").matches) { const cs = [...mv.querySelectorAll(".mv-card")];
+    mv.addEventListener("pointermove", (e) => cs.forEach((c) => { const r = c.getBoundingClientRect(), dx = (e.clientX - (r.left + r.width / 2)) / innerWidth, dy = (e.clientY - (r.top + r.height / 2)) / innerHeight, d = Math.hypot(dx, dy) || 1;
+      c.style.setProperty("--ax", (-dy / d).toFixed(3)); c.style.setProperty("--ay", (dx / d).toFixed(3)); c.style.setProperty("--ang", Math.min(4, d * 9).toFixed(2) + "deg"); }));
+    mv.addEventListener("pointerleave", () => cs.forEach((c) => c.style.setProperty("--ang", "0deg"))); }
+  // 7 지도: 고른 경로가 그려짐
+  const grid = document.querySelector(".way-grid");
+  if (grid && !calm) { let last = "";
+    new MutationObserver(() => { const r = grid.dataset.on || ""; if (r === last) return; last = r; if (!r) return;
+      grid.querySelectorAll(".wmap path[data-r]").forEach((p) => { if (!p.dataset.r.split(" ").includes(r) || !/m-walk|m-bus/.test(p.getAttribute("class"))) return;
+        const len = p.getTotalLength(); p.animate([{ strokeDasharray: `0 ${len}` }, { strokeDasharray: `${len} 0` }], { duration: Math.min(1600, 500 + len * 1.2), easing: "cubic-bezier(.4,0,.2,1)" }); });
+    }).observe(grid, { attributes: true, attributeFilter: ["data-on"] }); }
+})();
