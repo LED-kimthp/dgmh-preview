@@ -282,3 +282,22 @@ document.querySelectorAll(".hc-duo").forEach((d) => { if (Math.random() < 0.5) d
   const kick = () => { if (!t) t = setTimeout(sweep, 180); };
   addEventListener("scroll", kick, { passive: true }); addEventListener("resize", kick); addEventListener("load", kick); setTimeout(sweep, 700);
 })();
+
+/* 게시판 목록: 쪽 넘김과 제목 검색 */
+(() => {
+  const list = document.querySelector("[data-list]"); if (!list) return;
+  const pager = document.querySelector("[data-pager]"), q = document.querySelector("[data-q]"), all = [...list.children];
+  const per = list.classList.contains("bd-grid") ? 16 : 15; let page = Math.max(1, +(new URLSearchParams(location.search).get("p")) || 1), shown = all;
+  const empty = document.createElement("p"); empty.className = "bd-empty"; empty.textContent = "해당하는 글이 없습니다."; empty.hidden = true; list.after(empty);
+  const btn = (label, p, cur, dis) => { const b = document.createElement("button"); b.type = "button"; b.textContent = label; if (cur) b.setAttribute("aria-current", "page"); b.disabled = !!dis; b.onclick = () => { page = p; draw(true); }; return b; };
+  const draw = (jump) => {
+    const pages = Math.max(1, Math.ceil(shown.length / per)); page = Math.min(page, pages);
+    all.forEach((li) => (li.hidden = true)); shown.slice((page - 1) * per, page * per).forEach((li) => (li.hidden = false));
+    empty.hidden = shown.length > 0; pager.replaceChildren();
+    if (pages > 1) { const from = Math.max(1, Math.min(page - 2, pages - 4)), to = Math.min(pages, from + 4);
+      pager.append(btn("이전", page - 1, false, page === 1)); for (let i = from; i <= to; i++) pager.append(btn(String(i), i, i === page)); pager.append(btn("다음", page + 1, false, page === pages)); }
+    if (jump) { history.replaceState(null, "", page > 1 ? "?p=" + page : location.pathname); list.closest("section").scrollIntoView({ block: "start" }); }
+  };
+  if (q) q.addEventListener("input", () => { const k = q.value.trim().toLowerCase(); shown = k ? all.filter((li) => li.textContent.toLowerCase().includes(k)) : all; page = 1; draw(false); });
+  draw(false);
+})();
