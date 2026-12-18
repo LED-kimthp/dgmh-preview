@@ -184,7 +184,7 @@ document.querySelectorAll(".her-filter").forEach((g) => {
       const r = box.getBoundingClientRect();
       if (r.bottom < -160 || r.top > vh + 160) continue;
       const p = clamp((r.top + r.height / 2 - vh / 2) / vh, -1, 1);
-      el.style.setProperty("--py", kind === "front" ? (p * amt).toFixed(1) + "px" : kind === "card" ? (-amt - p * amt).toFixed(2) + "%" : (p * -amt).toFixed(2) + "%");
+      el.style.setProperty("--py", kind === "front" ? (p * amt).toFixed(1) + "px" : kind === "card" ? ((p + 1) * amt * 0.4).toFixed(2) + "%" : (p * -amt).toFixed(2) + "%");
     }
   };
   addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(move); }, { passive: true });
@@ -238,4 +238,32 @@ document.querySelectorAll(".hc-duo").forEach((d) => { if (Math.random() < 0.5) d
   const h = document.querySelector(".site-head"); if (!h) return;
   const f = () => h.classList.toggle("scrolled", scrollY > 8);
   addEventListener("scroll", f, { passive: true }); f();
+})();
+
+// 은은한 움직임 (2026-12-18): 줄 단위 등장, 종목 사진이 포인터를 따라 살짝 움직임
+(() => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  const rows = document.querySelectorAll(".pan-row, .route, .stops tbody tr, .way-meta > div, .facts > div, .program, .wsteps li, .section h2, .holder-text > *, .prose > p, .steps > *, .info > *, .edu-row, .levels > *, .facts dl > div, .about-meta > div");
+  const io = new IntersectionObserver((es) => {
+    let k = 0;
+    es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.style.setProperty("--rd", Math.min(k++, 7) * 55 + "ms");
+      e.target.classList.add("in"); io.unobserve(e.target);
+    });
+  }, { rootMargin: "0px 0px -6% 0px", threshold: 0.05 });
+  rows.forEach((el) => { if (el.closest(".main-visual")) return; el.classList.add("ri"); io.observe(el); });
+
+  if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  document.querySelectorAll(".hc").forEach((card) => {
+    const img = card.querySelector(".hc-photo img"); if (!img) return;
+    card.addEventListener("pointermove", (e) => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height;
+      img.style.setProperty("--mx", (-x * 3.2).toFixed(2) + "%");
+      img.style.setProperty("--my", (y * 1.6).toFixed(2) + "%");
+      card.style.setProperty("--tx", (x * 3).toFixed(2) + "deg");
+    });
+    card.addEventListener("pointerleave", () => { img.style.setProperty("--mx", "0%"); img.style.setProperty("--my", "0%"); card.style.setProperty("--tx", "0deg"); });
+  });
 })();
