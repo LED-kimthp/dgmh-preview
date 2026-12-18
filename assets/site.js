@@ -320,11 +320,13 @@ document.querySelectorAll(".timeline").forEach((t) => { if ([...t.querySelectorA
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   // 모바일: 화면 가운데 띠에 들어온 종목 카드가 반응
   const cards = [...document.querySelectorAll(".hc")];
-  if (cards.length && !calm && matchMedia("(hover: none)").matches) {
-    let t = 0; const f = () => { t = 0; const a = innerHeight * 0.3, b = innerHeight * 0.62;
-      cards.forEach((c) => { const r = c.getBoundingClientRect(), m = r.top + r.height * 0.4; c.classList.toggle("act", r.height > 0 && m > a && m < b); }); };
-    addEventListener("scroll", () => { if (!t) t = setTimeout(f, 80); }, { passive: true }); addEventListener("load", f); f();
-    cards.forEach((c) => c.addEventListener("pointerdown", () => { cards.forEach((x) => x.classList.toggle("act", x === c)); }, { passive: true }));
+  if (cards.length && !calm && matchMedia("(hover: none), (pointer: coarse)").matches) {
+    document.documentElement.classList.add("touch");
+    const ph = cards.map((c) => [c, c.querySelector(".hc-photo")]).filter((x) => x[1]); let t = 0;
+    const f = () => { t = 0; const H = innerHeight, mid = H * 0.46;
+      ph.forEach(([c, p]) => { const r = p.getBoundingClientRect(); if (!r.height || r.bottom < -80 || r.top > H + 80) return;
+        const k = Math.max(0, 1 - Math.abs(r.top + r.height / 2 - mid) / (H * 0.42)); p.style.setProperty("--k", (k * k * (3 - 2 * k)).toFixed(3)); c.classList.toggle("act", k > 0.72); }); };
+    addEventListener("scroll", () => { if (!t) t = requestAnimationFrame(f); }, { passive: true }); addEventListener("resize", f); addEventListener("load", f); setTimeout(f, 400); f();
   }
   // 1 분류 단추: 카드가 제자리로 미끄러지듯 정렬
   document.querySelectorAll(".her-filter").forEach((g) => {
