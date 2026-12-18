@@ -274,3 +274,11 @@ document.querySelectorAll(".hc-duo").forEach((d) => { if (Math.random() < 0.5) d
   const f = () => { raf = 0; const r = box.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; han.style.setProperty("--hy", (((r.top + r.height / 2) - innerHeight / 2) * -0.12).toFixed(1) + "px"); };
   addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(f); }, { passive: true }); f();
 })();
+
+/* 나타나는 효과 안전장치: 관찰자가 늦어도 화면에 들어온 요소는 보이게 */
+(() => {
+  let t = 0;
+  const sweep = () => { t = 0; document.querySelectorAll(".ri:not(.in), .rv:not(.in)").forEach((el) => { const r = el.getBoundingClientRect(); if (r.top < innerHeight * 0.96 && r.bottom > 0) el.classList.add("in"); }); };
+  const kick = () => { if (!t) t = setTimeout(sweep, 180); };
+  addEventListener("scroll", kick, { passive: true }); addEventListener("resize", kick); addEventListener("load", kick); setTimeout(sweep, 700);
+})();
