@@ -1475,3 +1475,17 @@ h2.ri:not(.in)::before { transform: scaleX(0); }
 @media (prefers-reduced-motion: reduce) { .hc .hc-photo.hc-ph:not(.hc-full) img { transform: scale(.94); } .hc .hc-photo.hc-ph.hc-top:not(.hc-full) img { transform: none; } }
 /* 모바일 약도 더 작게 */
 @media (max-width: 900px) { .way-map .wmap { height: 23vh; max-height: 11.5rem; } .way-map { gap: .6rem; padding: .35rem; } .way-now { font-size: .9688rem; margin-bottom: .3rem; } .way-map figcaption { font-size: .6875rem; line-height: 1.5; } }
+
+/* 인물이 박스 위로: 박스 위에 머리가 올라올 자리를 카드 안에 두고, 아래를 기준으로 키움 (2026-12-19) */
+.hc .hc-photo.hc-ph:not(.hc-full):not(.hc-top) { margin-top: 15%; clip-path: inset(-24% 0 0 0 round 0 0 8px 8px); }
+.hc .hc-photo.hc-ph:not(.hc-full):not(.hc-top) img, .touch .hc .hc-photo.hc-ph:not(.hc-full):not(.hc-top) img { transform-origin: 50% 100%; transform: translate3d(calc(var(--mx, 0%) * .5), 0, 0) scale(1.13); }
+.touch .hc .hc-photo.hc-ph:not(.hc-full):not(.hc-top) img { transform: scale(calc(1.13 + var(--k, 0) * .07)); }
+.touch .hc > a:active .hc-photo.hc-ph:not(.hc-full):not(.hc-top) img { transform: scale(1.2); }
+@media (hover: hover) { .hc:hover .hc-photo.hc-ph:not(.hc-full):not(.hc-top) img { transform: translate3d(calc(var(--mx, 0%) * .5), 0, 0) scale(1.2); } }
+@media (prefers-reduced-motion: reduce) { .hc .hc-photo.hc-ph:not(.hc-full):not(.hc-top) img { transform: scale(1.13); } }
+/* 배경이 있는 사진·위가 잘린 사진도 같은 높이에서 시작하도록 */
+.hc .hc-photo.hc-full, .hc .hc-photo.hc-ph.hc-top { margin-top: 15%; }
+/* 위가 잘린 사진·배경 있는 사진: 빈자리 없이 박스를 위까지 채움 */
+.hc .hc-photo.hc-full, .hc .hc-photo.hc-ph.hc-top { margin-top: 0; aspect-ratio: 1 / 1.15; }
+.hc .hc-photo.hc-full img, .hc .hc-photo.hc-ph.hc-top img { width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; object-position: 50% 0; }
+.hc .hc-photo.hc-ph.hc-top:not(.hc-full)::before { top: 22%; }
