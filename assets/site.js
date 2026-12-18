@@ -233,3 +233,9 @@ document.querySelectorAll(".hc-duo").forEach((d) => { if (Math.random() < 0.5) d
     });
   });
 })();
+
+(() => {
+  const h = document.querySelector(".site-head"); if (!h) return;
+  const f = () => h.classList.toggle("scrolled", scrollY > 8);
+  addEventListener("scroll", f, { passive: true }); f();
+})();
