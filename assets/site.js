@@ -267,3 +267,10 @@ document.querySelectorAll(".hc-duo").forEach((d) => { if (Math.random() < 0.5) d
     card.addEventListener("pointerleave", () => { img.style.setProperty("--mx", "0%"); img.style.setProperty("--my", "0%"); card.style.setProperty("--tx", "0deg"); });
   });
 })();
+
+(() => {
+  const han = document.querySelector(".holder-han"); if (!han || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const box = han.closest(".holder"); let raf = 0;
+  const f = () => { raf = 0; const r = box.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; han.style.setProperty("--hy", (((r.top + r.height / 2) - innerHeight / 2) * -0.12).toFixed(1) + "px"); };
+  addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(f); }, { passive: true }); f();
+})();
