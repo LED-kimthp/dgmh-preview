@@ -399,3 +399,12 @@ document.querySelectorAll(".timeline").forEach((t) => { if ([...t.querySelectorA
     f.src = src; fig.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); };
   document.addEventListener("click", (e) => { const b = e.target.closest(".pv-play, .pv-t"); if (b) play(+b.dataset.t || 0); });
 })();
+
+/* 배치도: 호실과 사진을 서로 짚어 줌 */
+(() => {
+  const sec = document.getElementById("layout"); if (!sec) return;
+  const set = (no) => sec.querySelectorAll("[data-room]").forEach((el) => el.classList.toggle("on", !!no && el.dataset.room === no));
+  sec.addEventListener("pointerover", (e) => { const el = e.target.closest("[data-room]"); set(el ? el.dataset.room : ""); });
+  sec.addEventListener("pointerleave", () => set(""));
+  sec.addEventListener("click", (e) => { const el = e.target.closest("[data-room]"); if (el) set(el.dataset.room); });
+})();
