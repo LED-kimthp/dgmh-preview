@@ -313,3 +313,4 @@ document.querySelectorAll(".hc-duo").forEach((d) => { if (Math.random() < 0.5) d
   document.querySelectorAll(".timeline li").forEach((li) => { if (/우승|지정|1등|대통령상|장관상|Designated|won|first place|First prize|Prize/i.test(li.textContent)) li.classList.add("key"); });
   document.querySelectorAll(".bd-list time").forEach((tm) => { const d = new Date(tm.textContent.trim().replace(/\./g, "-")); if (!isNaN(d) && (Date.now() - d) / 864e5 < 30) { const i = document.createElement("i"); i.className = "bd-new"; i.title = "새 글"; tm.closest("a").querySelector("b").append(i); } });
 })();
+document.querySelectorAll(".timeline").forEach((t) => { if ([...t.querySelectorAll("time")].some((x) => x.textContent.trim().length > 6)) t.classList.add("tl-date"); });

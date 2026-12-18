@@ -1412,3 +1412,8 @@ h2.ri:not(.in)::before { transform: scaleX(0); }
 .foot-sns svg { width: 1rem; height: 1rem; fill: currentColor; }
 /* 읽는 마당 번호는 흰색으로 밝힘(금색은 고유 마당 표시에 이미 쓰임) */
 .pan-row.now .pan-n { color: #fff; } .pan-row.special.now .pan-n { color: var(--gold); }
+/* 연혁에 날짜까지 있는 경우: 한 줄로 */
+.timeline.tl-date::before { left: 9.6rem; } .timeline.tl-date li, .timeline.tl-date li:last-child { grid-template-columns: 8.35rem 1fr; }
+.timeline.tl-date li::before { left: calc(9.6rem - 4px); top: 1.5rem; } .timeline.tl-date time { font-size: 1.1875rem; white-space: nowrap; line-height: 1.6; }
+@media (max-width: 820px) { .timeline.tl-date::before { left: 6.9rem; } .timeline.tl-date li, .timeline.tl-date li:last-child { grid-template-columns: 6.2rem 1fr; gap: 1.5rem; } .timeline.tl-date li::before { left: calc(6.9rem - 4px); top: 1.4rem; } .timeline.tl-date time { font-size: .9688rem; } }
+.info dd a { color: var(--pine-dark); text-underline-offset: .2em; }
