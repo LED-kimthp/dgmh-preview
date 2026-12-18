@@ -374,3 +374,13 @@ document.querySelectorAll(".timeline").forEach((t) => { if ([...t.querySelectorA
     if (best) { grid.dataset.on = best.dataset.r; label(best); } else { delete grid.dataset.on; now.textContent = ""; } };
   addEventListener("scroll", () => { if (!t) t = setTimeout(f, 90); }, { passive: true }); addEventListener("resize", f); addEventListener("load", f); f();
 })();
+
+/* 공연 영상: 누르면 그 시각부터 재생 */
+(() => {
+  const fig = document.querySelector(".pan-video[data-yt]"); if (!fig) return;
+  const play = (t) => { let f = fig.querySelector("iframe");
+    const src = "https://www.youtube-nocookie.com/embed/" + fig.dataset.yt + "?autoplay=1&rel=0&start=" + (t | 0);
+    if (!f) { f = document.createElement("iframe"); f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true; f.title = (fig.querySelector("figcaption b") || {}).textContent || "video"; const b = fig.querySelector(".pv-play"); b.replaceWith(f); fig.classList.add("playing"); }
+    f.src = src; fig.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); };
+  document.addEventListener("click", (e) => { const b = e.target.closest(".pv-play, .pv-t"); if (b) play(+b.dataset.t || 0); });
+})();

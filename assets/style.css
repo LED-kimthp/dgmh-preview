@@ -1489,3 +1489,29 @@ h2.ri:not(.in)::before { transform: scaleX(0); }
 .hc .hc-photo.hc-full, .hc .hc-photo.hc-ph.hc-top { margin-top: 0; aspect-ratio: 1 / 1.15; }
 .hc .hc-photo.hc-full img, .hc .hc-photo.hc-ph.hc-top img { width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; object-position: 50% 0; }
 .hc .hc-photo.hc-ph.hc-top:not(.hc-full)::before { top: 22%; }
+
+/* 커지거나 올라올 때 머리가 잘리지 않게 (2026-12-19) */
+.hc .hc-photo.hc-ph:not(.hc-full):not(.hc-top) { clip-path: inset(-60% 0 0 0 round 0 0 8px 8px); }
+.touch .hc .hc-photo.hc-ph:not(.hc-full):not(.hc-top) img { transform: scale(calc(1.13 + var(--k, 0) * .04)); }
+.touch .hc > a:active .hc-photo.hc-ph:not(.hc-full):not(.hc-top) img { transform: scale(1.17); }
+@media (hover: hover) { .hc:hover .hc-photo.hc-ph:not(.hc-full):not(.hc-top) img { transform: translate3d(calc(var(--mx, 0%) * .5), 0, 0) scale(1.17); } }
+/* 위가 잘린 사진·배경 사진: 머리 쪽을 기준으로 커져서 위가 잘리지 않음 */
+.hc .hc-photo.hc-ph.hc-top:not(.hc-full) img, .touch .hc .hc-photo.hc-ph.hc-top:not(.hc-full) img, .hc .hc-photo.hc-full img, .touch .hc .hc-photo.hc-full img { transform-origin: 50% 0; }
+.hc .hc-photo.hc-full { overflow: hidden; }
+
+/* 연행 순서: 공연 영상과 마당별 구간 */
+.pan-video { margin: 0 0 2rem; display: grid; grid-template-columns: minmax(0, 26rem) minmax(0, 1fr); gap: 1.5rem; align-items: end; }
+.pan-video.playing { grid-template-columns: 1fr; }
+.pv-play { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 0; border-radius: 12px; overflow: hidden; background: #000; cursor: pointer; box-shadow: 0 18px 34px -20px rgba(0,0,0,.7); }
+.pv-play img { width: 100%; height: 100%; object-fit: cover; opacity: .82; transition: opacity .4s var(--ease), transform .8s var(--ease); }
+.pv-play:hover img, .pv-play:focus-visible img { opacity: 1; transform: scale(1.03); }
+.pv-ic { position: absolute; left: 50%; top: 50%; width: 3.75rem; height: 3.75rem; margin: -1.875rem 0 0 -1.875rem; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 8px rgba(224,168,62,.22); transition: transform .4s var(--ease); }
+.pv-ic::after { content: ""; position: absolute; left: 54%; top: 50%; transform: translate(-50%, -50%); border-style: solid; border-width: .6rem 0 .6rem 1rem; border-color: transparent transparent transparent var(--char); }
+.pv-play:hover .pv-ic { transform: scale(1.08); }
+.pan-video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; background: #000; }
+.pan-video figcaption b { display: block; font: 700 1.1875rem/1.45 var(--serif); color: #fff; }
+.pan-video figcaption span { display: block; margin-top: .35rem; font-size: .875rem; color: rgba(255,255,255,.7); }
+.pv-t { display: inline-flex; align-items: center; gap: .4rem; margin-top: .55rem; padding: .3rem .7rem; border: 0; border-radius: 999px; background: rgba(255,255,255,.1); box-shadow: inset 0 0 0 1px rgba(255,255,255,.3); color: #fff; font: 500 .8125rem/1.4 var(--sans); font-variant-numeric: tabular-nums; cursor: pointer; transition: background-color .3s var(--ease), box-shadow .3s var(--ease); }
+.pv-t::before { content: ""; border-style: solid; border-width: .28rem 0 .28rem .45rem; border-color: transparent transparent transparent var(--gold); }
+.pv-t:hover, .pv-t:focus-visible { background: rgba(224,168,62,.2); box-shadow: inset 0 0 0 1px var(--gold); }
+@media (max-width: 820px) { .pan-video { grid-template-columns: 1fr; gap: .9rem; } }
