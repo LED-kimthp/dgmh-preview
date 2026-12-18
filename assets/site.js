@@ -92,6 +92,7 @@
       return !text;
     };
     const fields = [...form.querySelectorAll("input, select, textarea")].filter((el) => el.id);
+    const dmin = form.querySelector("input[type=date]"); if (dmin) dmin.min = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
     fields.forEach((el) => el.addEventListener(el.type === "checkbox" ? "change" : "blur", () => check(el)));
 
     form.addEventListener("submit", (e) => {
@@ -108,7 +109,14 @@
         [ko ? "인원" : "People", data.get("people")],
         [ko ? "단체명" : "Group", data.get("group") || "-"],
         [ko ? "진행 언어" : "Language", data.get("language")],
+        [ko ? "문의 내용" : "Message", data.get("note") || "-"],
       ];
+      // 구글 설문 연결: <form data-gform="…/formResponse">, 각 입력에 data-e="entry.번호"
+      if (form.dataset.gform) {
+        const body = new URLSearchParams();
+        fields.forEach((el) => { if (el.dataset.e && el.type !== "checkbox") body.append(el.dataset.e, el.tagName === "SELECT" ? el.options[el.selectedIndex].text : el.value); });
+        fetch(form.dataset.gform, { method: "POST", mode: "no-cors", body }).catch(() => {});
+      }
       const done = document.getElementById("apply-done");
       const dl = done.querySelector("dl");
       dl.innerHTML = "";
@@ -117,6 +125,7 @@
         const dd = document.createElement("dd"); dd.textContent = v;
         dl.append(dt, dd);
       });
+      if (form.dataset.gform) done.querySelectorAll("[data-ok]").forEach((el) => { el.textContent = el.dataset.ok; });
       form.hidden = true;
       done.hidden = false;
       done.querySelector("h3").focus();
