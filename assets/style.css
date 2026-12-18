@@ -1548,3 +1548,5 @@ h2.ri:not(.in)::before { transform: scaleX(0); }
   .room-ph { grid-template-columns: repeat(2, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) { .room-ph img, .fl-rooms li { transition: none; } .room-ph figure.on img { transform: none; } }
+
+.greet-by { margin-top: 1.25rem; font: 700 1.0625rem/1.5 var(--serif); color: var(--pine); }
