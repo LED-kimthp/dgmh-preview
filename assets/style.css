@@ -1556,3 +1556,34 @@ h2.ri:not(.in)::before { transform: scaleX(0); }
 .greet .greet-by { display: flex; align-items: center; justify-content: flex-end; gap: 1rem; margin-top: 2rem; }
 .greet .greet-by img { height: 2.6rem; width: auto; }
 @media (max-width: 820px) { .greet .greet-h { font-size: 1.25rem; } }
+
+/* 2026-12-19 전체 검토 반영 */
+.form-pre { margin: 0 0 1.25rem; padding: .8rem 1rem; border-left: 3px solid var(--gold); background: var(--beige); font-size: .9375rem; line-height: 1.6; }
+.car { display: block; margin-top: .65rem; line-height: 1.75; }
+.car b { display: block; color: var(--pine); font-weight: 600; }
+@media (max-width: 900px) { .way-map { background: #fff; } }
+html[lang="en"] .hc-name, html[lang="en"] .hc-des, html[lang="en"] dt, html[lang="en"] th { overflow-wrap: normal; word-break: normal; hyphens: none; }
+.bd-no, .bd-tabs a small, .bd-list time, .bd-grid time, .bd-empty, .bd-files small, .hc-kind, .hg-title span { color: #6b6b66; }
+.pan-h h3 small { color: #cbd9ce; }
+main .btn:focus-visible, .bd-search input:focus-visible, .form :focus-visible { outline-color: var(--pine); }
+.holder .btn:focus-visible, .pan-wrap .btn:focus-visible, .on-red .btn:focus-visible { outline-color: var(--gold); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
+}
+@media print {
+  .rv, .ri { opacity: 1 !important; transform: none !important; }
+  .site-head, .nav-toggle, .skip, .pan-video, .form, .actions { display: none !important; }
+  .way-map { position: static !important; }
+  body { background: #fff; }
+}
+.nav-toggle { flex: none; min-width: 44px; }
+@media (max-width: 480px) { html[lang="en"] .brand b { font-size: .9375rem; } }
+.way-meta dt { align-items: flex-start; }
+@media (min-width: 1080px) { .programs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 820px) { .pan-row p { grid-column: 1 / -1; } }
+.pv-ic { left: 1.25rem; top: auto; bottom: 1.25rem; margin: 0; }
+@media (min-width: 901px) {
+  .split > h2 { position: sticky; top: calc(var(--head-h, 4.5rem) + 1.5rem); align-self: start; }
+  .apply-aside { position: sticky; top: calc(var(--head-h, 4.5rem) + 1.5rem); }
+}
+@media (min-width: 821px) and (max-width: 960px) { .brand b { font-size: .9375rem; white-space: nowrap; } html[lang="en"] .brand b { font-size: .8125rem; } }

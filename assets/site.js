@@ -95,7 +95,8 @@
     const dmin = form.querySelector("input[type=date]"); if (dmin) dmin.min = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
     fields.forEach((el) => el.addEventListener(el.type === "checkbox" ? "change" : "blur", () => check(el)));
 
-    form.addEventListener("submit", (e) => {
+    if (form.dataset.gform) document.querySelector("[data-pre]")?.remove();
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const bad = fields.filter((el) => !check(el));
       if (bad.length) { bad[0].focus(); return; }
@@ -104,18 +105,25 @@
         [ko ? "프로그램" : "Program", sel.options[sel.selectedIndex].text],
         [ko ? "이름" : "Name", data.get("name")],
         [ko ? "연락처" : "Phone", data.get("tel")],
-        [ko ? "이메일" : "Email", data.get("email") || "-"],
+        [ko ? "전자우편" : "Email", data.get("email") || "-"],
         [ko ? "희망 날짜" : "Preferred date", data.get("date") || "-"],
         [ko ? "인원" : "People", data.get("people")],
-        [ko ? "단체명" : "Group", data.get("group") || "-"],
+        [ko ? "학교·단체 이름" : "Group", data.get("group") || "-"],
         [ko ? "진행 언어" : "Language", data.get("language")],
         [ko ? "문의 내용" : "Message", data.get("note") || "-"],
       ];
+      let state = "def";
       // 구글 설문 연결: <form data-gform="…/formResponse">, 각 입력에 data-e="entry.번호"
       if (form.dataset.gform) {
         const body = new URLSearchParams();
         fields.forEach((el) => { if (el.dataset.e && el.type !== "checkbox") body.append(el.dataset.e, el.tagName === "SELECT" ? el.options[el.selectedIndex].text : el.value); });
-        fetch(form.dataset.gform, { method: "POST", mode: "no-cors", body }).catch(() => {});
+        const lang = form.querySelector("input[name=language]:checked");
+        const le = lang && lang.closest("fieldset").dataset.e;
+        if (le) body.append(le, lang.value);
+        const btn = form.querySelector("[type=submit]");
+        btn.disabled = true;
+        try { await fetch(form.dataset.gform, { method: "POST", mode: "no-cors", body }); state = "ok"; } catch (_) { state = "fail"; }
+        btn.disabled = false;
       }
       const done = document.getElementById("apply-done");
       const dl = done.querySelector("dl");
@@ -125,7 +133,7 @@
         const dd = document.createElement("dd"); dd.textContent = v;
         dl.append(dt, dd);
       });
-      if (form.dataset.gform) done.querySelectorAll("[data-ok]").forEach((el) => { el.textContent = el.dataset.ok; });
+      done.querySelectorAll("[data-ok]").forEach((el) => { if (!el.dataset.def) el.dataset.def = el.innerHTML; if (state === "def") el.innerHTML = el.dataset.def; else el.textContent = el.dataset[state]; });
       form.hidden = true;
       done.hidden = false;
       done.querySelector("h3").focus();
@@ -239,6 +247,7 @@ document.querySelectorAll(".hc-duo").forEach((d) => { if (Math.random() < 0.5) d
     el.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") show(pinned); });
     el.addEventListener("focus", () => show(r));
     el.addEventListener("blur", () => show(pinned));
+    el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.click(); } });
     el.addEventListener("click", () => {
       if (narrow.matches) return;
       pinned = pinned === r ? null : r;

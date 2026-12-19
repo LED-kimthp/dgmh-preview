@@ -63,6 +63,7 @@ def page(pre, title, desc, main):
     h = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="%s">' % E(desc, quote=True), h)
     h = re.sub(r'<link rel="alternate"[^>]*>\n', '', h); h = h.replace(' aria-current="page"', '')
     h = h.replace('href="board/notice.html"', 'href="board/notice.html" aria-current="page"')
+    h = h.replace('href="en/about.html"', 'href="en/index.html"')
     f = FOOT
     if pre:
         fix = lambda s: re.sub(r'(href|src)="(?!https?:|#|mailto:|tel:|/)([^"]+)"', lambda m: '%s="%s%s"' % (m.group(1), pre, m.group(2)), s)
@@ -72,7 +73,7 @@ def subvisual(pre, crumbs):
     li = ''.join('<li>%s</li>' % c for c in crumbs)
     return '''<main id="main">
   <section class="sub-visual">
-    <img src="%sassets/img/center-side.jpg" alt="" width="1600" height="1200">
+    <img src="%sassets/img/center-side.webp" alt="" width="1280" height="960">
     <p class="sv-title">알림마당</p>
     <nav class="loc" aria-label="처음으로"><ol><li><a href="%sindex.html" class="loc-home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg><span class="sr-only">처음으로</span></a></li>%s</ol></nav>
   </section>''' % (pre, pre, li)
@@ -124,6 +125,11 @@ for b, bn in BOARDS:
     for i, p in enumerate(posts):
         raw, names, order, files = meta[(b, p['id'])]; pre = '../../'
         body = clean(raw, b, p['id'], names, pre)
+        _n = [0]
+        def _alt(m):
+            _n[0] += 1
+            return '<img src="%s" alt="%s 안내 그림 %d"' % (m.group(1), E(p['title'], quote=True), _n[0])
+        body = re.sub(r'<img src="([^"]+)" alt=""(?! class="bd-emo")', _alt, body)
         fl = ''
         if files: fl = '<ul class="bd-files">' + ''.join('<li><a href="%sassets/board/%s/%s/%s" download="%s">%s</a><small>%s</small></li>' % (pre, b, p['id'], d, E(n, quote=True), E(n), fsize(s)) for n, d, s in files) + '</ul>'
         newer = posts[i - 1] if i > 0 else None; older = posts[i + 1] if i + 1 < len(posts) else None
