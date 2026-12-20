@@ -12,14 +12,14 @@ F2 = [('201', 0, 10935, True), ('202', 10935, 21660, False), ('203', 21660, 3819
 F1 = [('102', 10935, 21660, False), ('103', 21660, 38190, False), ('104', 51430, 66550, False), ('105', 66550, 77880, False), ('106', 77880, 88565, False)]
 VOID2 = [(88565, 99505)]
 DOOR204 = 2400   # 204호 문에서 복도 끝까지(mm). 문으로 들어서면 오른쪽은 바로 벽(TK 확인)
-NOTCH = {'201': 2100, '204': 7000}   # 복도가 방 앞으로 들어온 길이(mm): 201호 약 3걸음, 204호 약 10걸음, 한 걸음 0.7m
+NOTCH = {'201': 5470, '204': 2400}   # 복도가 방 앞으로 들어온 길이(mm): 201호는 방 가운데까지, 204호는 화장실을 지나 문 앞까지 (TK 확인)
 VOID1 = [(0, 10935), (88565, 99505)]
 
-KO = dict(lang='ko', t={'202': '예능1실', '203': '예능2실'}, f1='1층 평면도', f2='2층 평면도', hall='복도', door='현관', wc='화장실', unit='단위 mm', room='%s호', up='올라감', dn='내려감',
+KO = dict(lang='ko', t={'202': '예능1실', '203': '예능2실'}, f1='1층 평면도', f2='2층 평면도', hall='복도', door='현관', wc='화장실', wca='장애인 화장실', unit='단위 mm', room='%s호', up='올라감', dn='내려감',
           label='대구광역시 무형유산 전수교육관 %s. 호실: %s',
           n={'201': ['조각장', '대고장'], '202': ['판소리 심청가', '동부민요', '영제시조', '가곡'], '203': ['판소리 흥보가', '살풀이춤', '수건춤'], '204': ['전시실'],
              '102': ['사무실'], '103': ['기획전시 공연실'], '104': ['창호장', '소목장'], '105': ['모필장'], '106': ['단청장']})
-EN = dict(lang='en', t={'202': 'Performing Arts Room 1', '203': 'Performing Arts Room 2'}, f1='1F plan', f2='2F plan', hall='Corridor', door='Entrance', wc='WC', unit='Unit: mm', room='Room %s', up='UP', dn='DN',
+EN = dict(lang='en', t={'202': 'Performing Arts Room 1', '203': 'Performing Arts Room 2'}, f1='1F plan', f2='2F plan', hall='Corridor', door='Entrance', wc='WC', wca='Accessible WC', unit='Unit: mm', room='Room %s', up='UP', dn='DN',
           label='Daegu Metropolitan City Intangible Cultural Heritage Training Center, %s. Rooms: %s',
           n={'201': ['Jogakjang', 'Daegojang'], '202': ['Pansori Simcheong-ga', 'Dongbu Minyo', 'Yeongje Sijo', 'Gagok'], '203': ['Pansori Heungbo-ga', 'Salpurichum', 'Sugeonchum'], '204': ['Exhibition room'],
              '102': ['Office'], '103': ['Exhibition and Performance Room'], '104': ['Changhojang', 'Somokjang'], '105': ['Mopiljang'], '106': ['Dancheongjang']})
@@ -82,6 +82,7 @@ def floor(pen, rooms, voids, T, first, lay):
         P.raw('<g class="pl-room" data-room="%s" tabindex="0" role="img" aria-label="%s %s">' % (no, T['room'] % no, ', '.join(names)))
         nt = NOTCH.get(no, 0)
         if nt and b <= X0:
+            cx = (a + b - nt) / 2
             P.poly([(a, 0), (b - nt, 0), (b - nt, C), (b, C), (b, D), (a, D)], 'pl-fill', True)
         elif nt:
             xw = a + nt - DOOR204
@@ -98,7 +99,7 @@ def floor(pen, rooms, voids, T, first, lay):
         if not full:
             inner.append((a, C, b, C))
         elif nt and b <= X0:
-            inner += [(b - nt, C, b, C), (b - nt, 0, b - nt, C)]
+            inner += [(b - nt, C, b, C), (b - nt, 0, b - nt, D)]
         elif nt:
             inner += [(a, C, a + nt, C), (a + nt, 0, a + nt, C), (a + nt - DOOR204, C, a + nt - DOOR204, D)]
     xs = sorted({a for _, a, b, _ in rooms} | {b for _, a, b, _ in rooms} | {v for ab in voids for v in ab})
@@ -121,6 +122,19 @@ def floor(pen, rooms, voids, T, first, lay):
         for i in range(1, 4):
             P.line(a + i * 1150, D - 1700, a + i * 1150, D, 'pl-hair')
         P.line(a, D - 1700, a + 3450, D - 1700, 'pl-hair')
+        px, py = P.p((a + b) / 2, 5000)
+        F = 'style="fill:#5d665f;stroke:none"'
+        for k, body in ((-3.4, 'M%.1f,%.1f h3.6 v4 h-1 v3.4 h-1.6 v-3.4 h-1 z'), (3.4, 'M%.1f,%.1f l1.8,-5 l1.8,5 h-1 v2.4 h-1.6 v-2.4 z')):
+            P.raw('<circle %s cx="%.1f" cy="%.1f" r="1.3"/>' % (F, px + k, py - 4.4))
+            P.raw('<path %s d="%s"/>' % (F, body % (px + k - 1.8, py - 2.6 if k < 0 else py + 2.4)))
+        P.raw('<line class="pl-hair" x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/>' % (px, py - 5.4, px, py + 5))
+        if first:   # 장애인 화장실은 1층에만, 남·여 한 칸씩 (TK 확인). 글자 없이 그림으로만
+            P.rect(a + 3450, D - 2400, b, D, 'pl-hair')
+            wx, wy = P.p((a + 3450 + b) / 2, D - 1200)
+            S2 = 'style="fill:none;stroke:#5d665f;stroke-width:1;stroke-linecap:round;stroke-linejoin:round"'
+            P.raw('<circle %s cx="%.1f" cy="%.1f" r="1.1"/>' % (F, wx - 0.6, wy - 3.9))
+            P.raw('<path %s d="M%.1f,%.1f v2.9 h2.6 l1.3,2.6"/>' % (S2, wx - 0.6, wy - 2.2))
+            P.raw('<path %s d="M%.1f,%.1f a2.7,2.7 0 1,0 3.6,3.3"/>' % (S2, wx - 2.2, wy - 0.4))
     # 계단
     for a, b, rev in ((X0 + 500, X0 + 5000, False), (X1 - 5000, X1 - 500, True)):
         P.rect(a, -PJ + 450, b, -350, 'pl-thin')
@@ -133,6 +147,9 @@ def floor(pen, rooms, voids, T, first, lay):
         P.line(s, ym, e, ym, 'pl-thin')
         k = -1 if rev else 1
         P.poly([(e - k * 380, ym - 260), (e, ym), (e - k * 380, ym + 260)], 'pl-thin')
+    # 화장실 문 (계단 양옆, 1·2층 모두)
+    P.door(X0 + 1500, 3300, (1, 0), (0, 1), 900)
+    P.door(X1 - 1500, 3300, (-1, 0), (0, 1), 900)
     # 바깥벽
     P.poly([(0, 0), (X0, 0), (X0, -PJ), (X1, -PJ), (X1, 0), (L, 0), (L, D), (0, D)], 'pl-out', True)
     # 문
