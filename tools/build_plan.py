@@ -13,14 +13,14 @@ F1 = [('102', 10935, 21660, False), ('103', 21660, 38190, False), ('104', 51430,
 VOID2 = [(88565, 99505)]
 VOID1 = [(0, 10935), (88565, 99505)]
 
-KO = dict(lang='ko', f1='1층 평면도', f2='2층 평면도', hall='복도', door='현관', wc='화장실', unit='단위 mm', room='%s호', up='올라감', dn='내려감',
+KO = dict(lang='ko', t={'202': '예능1실', '203': '예능2실'}, f1='1층 평면도', f2='2층 평면도', hall='복도', door='현관', wc='화장실', unit='단위 mm', room='%s호', up='올라감', dn='내려감',
           label='대구광역시 무형유산 전수교육관 %s. 호실: %s',
           n={'201': ['조각장', '대고장'], '202': ['판소리 심청가', '동부민요', '영제시조', '가곡'], '203': ['판소리 흥보가', '살풀이춤', '수건춤'], '204': ['전시실'],
-             '102': ['사무실'], '103': ['기획공연실'], '104': ['창호장', '소목장'], '105': ['모필장'], '106': ['단청장']})
-EN = dict(lang='en', f1='1F plan', f2='2F plan', hall='Corridor', door='Entrance', wc='WC', unit='Unit: mm', room='Room %s', up='UP', dn='DN',
+             '102': ['사무실'], '103': ['기획전시 공연실'], '104': ['창호장', '소목장'], '105': ['모필장'], '106': ['단청장']})
+EN = dict(lang='en', t={'202': 'Performing Arts Room 1', '203': 'Performing Arts Room 2'}, f1='1F plan', f2='2F plan', hall='Corridor', door='Entrance', wc='WC', unit='Unit: mm', room='Room %s', up='UP', dn='DN',
           label='Daegu Metropolitan City Intangible Cultural Heritage Training Center, %s. Rooms: %s',
           n={'201': ['Jogakjang', 'Daegojang'], '202': ['Pansori Simcheong-ga', 'Dongbu Minyo', 'Yeongje Sijo', 'Gagok'], '203': ['Pansori Heungbo-ga', 'Salpurichum', 'Sugeonchum'], '204': ['Exhibition room'],
-             '102': ['Office'], '103': ['Performance Room'], '104': ['Changhojang', 'Somokjang'], '105': ['Mopiljang'], '106': ['Dancheongjang']})
+             '102': ['Office'], '103': ['Exhibition and Performance Room'], '104': ['Changhojang', 'Somokjang'], '105': ['Mopiljang'], '106': ['Dancheongjang']})
 
 
 class Pen:
@@ -149,12 +149,14 @@ def svg_h(T):
     out.append('<defs><pattern id="pl-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" class="pl-hatchl"/></pattern></defs>')
 
     def lay_up(P, no, a, b, y0, cx, cy, names, T):
+        tt = T['t'].get(no)
+        names = ([tt] if tt else []) + names
         lx, ly = P.p(a, y0)
         lx += 15
         P.raw('<circle class="pl-dot" cx="%.1f" cy="%.1f" r="1.8"/>' % (lx, ly + 11))
         P.raw('<line class="pl-lead" x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/>' % (lx, ly + 11, lx, P.oy - 13 - (len(names) - 1) * 13.5 - 9))
         for i, n in enumerate(names):
-            P.raw('<text class="pl-name" x="%.1f" y="%.1f">%s</text>' % (lx + 7, P.oy - 13 - (len(names) - 1 - i) * 13.5, n))
+            P.raw('<text class="pl-name%s" x="%.1f" y="%.1f">%s</text>' % (' pl-rn' if tt and i == 0 else '', lx + 7, P.oy - 13 - (len(names) - 1 - i) * 13.5, n))
         P.text(cx, cy, no, 'pl-no', dy=3, anchor='middle')
         P.text(cx, cy, '%.1f㎡' % M2[no], 'pl-area', dy=16, anchor='middle')
 
@@ -207,7 +209,8 @@ def svg_v(T, first):
         P.raw('<line class="pl-lead" x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/>' % (px - 8, py, px + 16, py))
         n = len(names) + 1
         top = py - (n * 15.5) / 2 + 12
-        P.raw('<text class="pl-vno" x="%.1f" y="%.1f">%s<tspan class="pl-area" dx="7">%.1f㎡</tspan></text>' % (px + 22, top, T['room'] % no, M2[no]))
+        tt = T['t'].get(no)
+        P.raw('<text class="pl-vno" x="%.1f" y="%.1f">%s<tspan class="pl-area" dx="7">%.1f㎡</tspan></text>' % (px + 22, top, (T['room'] % no) + (' ' + tt if tt else ''), M2[no]))
         for i, nm in enumerate(names):
             P.raw('<text class="pl-name" x="%.1f" y="%.1f">%s</text>' % (px + 22, top + (i + 1) * 15.5, nm))
         P.text(cx, cy, no, 'pl-no', dx=-2, dy=5, anchor='middle')
