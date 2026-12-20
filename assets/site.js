@@ -415,5 +415,6 @@ document.querySelectorAll(".timeline").forEach((t) => { if ([...t.querySelectorA
   const set = (no) => sec.querySelectorAll("[data-room]").forEach((el) => el.classList.toggle("on", !!no && el.dataset.room === no));
   sec.addEventListener("pointerover", (e) => { const el = e.target.closest("[data-room]"); set(el ? el.dataset.room : ""); });
   sec.addEventListener("pointerleave", () => set(""));
+  sec.addEventListener("focusin", (e) => { const el = e.target.closest("[data-room]"); if (el) set(el.dataset.room); });
   sec.addEventListener("click", (e) => { const el = e.target.closest("[data-room]"); if (el) set(el.dataset.room); });
 })();

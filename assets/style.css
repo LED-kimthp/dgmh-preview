@@ -1528,23 +1528,12 @@ h2.ri:not(.in)::before { transform: scaleX(0); }
 @media (prefers-reduced-motion: reduce) { .pan-row.now .pan-n { transform: none; } .hc-photo.hc-ph:not(.hc-full)::before { transition: none !important; } .pv-play img, .pv-ic, .site-head::after { transition: none; } }
 
 /* 교육관 배치도 */
-.floors { display: grid; gap: 1rem; margin-top: 1.5rem; }
-.fl { display: grid; grid-template-columns: 3.5rem 1fr; align-items: stretch; gap: .75rem; }
-.fl h3 { margin: 0; display: grid; place-items: center; font: 700 1.25rem/1 var(--serif); color: #fff; background: var(--pine); border-radius: 10px; }
-.fl-rooms { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: .4rem; }
-.fl-rooms li { padding: .8rem .85rem 1rem; min-height: 6.5rem; border-radius: 10px; background: var(--beige); box-shadow: inset 0 0 0 1px #e6dfcc; transition: background-color .3s var(--ease), box-shadow .3s var(--ease); }
-.fl-rooms li b { display: block; font: 700 1.0625rem/1.3 var(--serif); color: var(--pine); margin-bottom: .3rem; }
-.fl-rooms li span { font-size: .875rem; line-height: 1.55; color: #444; }
-.fl-rooms li.fl-door { background: none; box-shadow: inset 0 0 0 1px #d8d4c8; display: grid; place-items: center; font-size: .8125rem; color: #6b6b66; flex: 0; }
-.fl-rooms li.on { background: #fff; box-shadow: inset 0 0 0 2px var(--gold), 0 10px 20px -14px rgba(0,0,0,.4); }
 .room-ph { display: grid; grid-template-columns: repeat(5, 1fr); gap: .9rem .75rem; margin-top: 1.75rem; }
 .room-ph figure { margin: 0; }
 .room-ph img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 10px; transition: box-shadow .3s var(--ease), transform .5s var(--ease); }
 .room-ph figcaption { margin-top: .45rem; font-size: .875rem; color: #333; }
 .room-ph figure.on img { box-shadow: 0 0 0 3px var(--gold), 0 16px 26px -18px rgba(0,0,0,.6); transform: translateY(-3px); }
 @media (max-width: 820px) {
-  .fl { grid-template-columns: 1fr; gap: .4rem; } .fl h3 { justify-self: start; padding: .4rem .8rem; font-size: 1rem; }
-  .fl-rooms { grid-auto-flow: row; grid-template-columns: repeat(2, 1fr); } .fl-rooms li { min-height: 0; } .fl-rooms li.fl-door { display: none; }
   .room-ph { grid-template-columns: repeat(2, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) { .room-ph img, .fl-rooms li { transition: none; } .room-ph figure.on img { transform: none; } }
@@ -1587,3 +1576,39 @@ main .btn:focus-visible, .bd-search input:focus-visible, .form :focus-visible { 
   .apply-aside { position: sticky; top: calc(var(--head-h, 4.5rem) + 1.5rem); }
 }
 @media (min-width: 821px) and (max-width: 960px) { .brand b { font-size: .9375rem; white-space: nowrap; } html[lang="en"] .brand b { font-size: .8125rem; } }
+
+/* 교육관 배치도: 시설 배치도 도면 비례 (2026-12-20) */
+.floors { display: grid; gap: 2.25rem; margin-top: 1.75rem; }
+.fp { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); gap: 1rem; align-items: end; }
+.fp h3 { margin: 0; align-self: stretch; margin-top: 1rem; display: grid; place-items: center; font: 700 1.25rem/1 var(--serif); color: #fff; background: var(--pine); border-radius: 4px; }
+.fp-plan { --wall: #2c3a30; list-style: none; margin: 0; padding: 2px; display: grid; grid-template-columns: var(--t); grid-template-rows: 1rem 2rem minmax(7.75rem, auto); gap: 2px; }
+.fp-plan li { grid-column: var(--a) / span var(--n); grid-row: 3; min-width: 0; outline: 2px solid var(--wall); background: var(--beige); }
+.fp-plan .fp-full { grid-row: 2 / 4; }
+.fp-plan .fp-r { padding: .7rem .6rem .8rem; cursor: default; transition: background-color .3s var(--ease), box-shadow .3s var(--ease); }
+.fp-plan .fp-r b { display: block; font: 700 1rem/1.3 var(--serif); color: var(--pine); margin-bottom: .35rem; }
+.fp-plan .fp-r i { display: block; font-style: normal; font-size: .8125rem; line-height: 1.5; color: #3d3d3a; word-break: keep-all; }
+.fp-plan .fp-big b { font-size: 1.25rem; } .fp-plan .fp-big i { font-size: .9375rem; }
+.fp-plan .fp-r.on, .fp-plan .fp-r:focus-visible { background: #fff; box-shadow: inset 0 0 0 3px var(--gold); }
+.fp-plan .fp-hall { grid-row: 2; background: #fff; display: flex; align-items: center; padding-inline: .6rem; font-size: .75rem; letter-spacing: .3em; color: #6b6b66; }
+.fp-plan .fp-void { background: repeating-linear-gradient(135deg, #fff 0 7px, #eceadf 7px 8px); }
+.fp-plan .fp-core { grid-row: 1 / 4; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: .5rem; padding: 0 .4rem .8rem; text-align: center; font-size: .75rem; line-height: 1.4; color: #55554f; word-break: keep-all; }
+.fp-plan .fp-core::before { content: ""; order: 2; width: min(4.5rem, 70%); height: 2.5rem; background: repeating-linear-gradient(90deg, var(--wall) 0 1px, transparent 1px 7px); border: 1px solid var(--wall); border-right-width: 1px; }
+.fp-plan .fp-core span { order: 3; }
+.fp-plan .fp-door { box-shadow: inset 0 5px 0 var(--gold); }
+.fp-plan .fp-door em { order: 1; margin-bottom: auto; padding-top: .7rem; font: 700 .875rem/1 var(--serif); color: var(--char); }
+@media (max-width: 820px) {
+  .floors { gap: 1.5rem; }
+  .fp { grid-template-columns: 1fr; gap: .6rem; } .fp h3 { justify-self: start; margin-top: 0; padding: .45rem .9rem; font-size: 1rem; }
+  .fp-plan { grid-template-columns: minmax(0, 1fr) 2rem .9rem; grid-template-rows: none; grid-auto-rows: auto; }
+  .fp-plan li, .fp-plan .fp-full, .fp-plan .fp-hall, .fp-plan .fp-core { grid-column: 1; grid-row: var(--a) / span var(--n); }
+  .fp-plan .fp-full { grid-column: 1 / 3; }
+  .fp-plan .fp-r { padding: .7rem .8rem .8rem; min-height: 4.25rem; } .fp-plan .fp-big { min-height: 9rem; }
+  .fp-plan .fp-r i { display: inline; font-size: .875rem; } .fp-plan .fp-r i + i::before { content: ", "; }
+  .fp-plan .fp-hall { grid-column: 2; padding: .6rem 0; justify-content: center; align-items: flex-start; writing-mode: vertical-rl; letter-spacing: .3em; }
+  .fp-plan .fp-void { min-height: 3rem; }
+  .fp-plan .fp-core { grid-column: 1 / 4; flex-direction: row; justify-content: flex-end; align-items: center; gap: .75rem; padding: .7rem .8rem; min-height: 3.5rem; }
+  .fp-plan .fp-core::before { width: 3.25rem; height: 1.75rem; }
+  .fp-plan .fp-door { box-shadow: inset -5px 0 0 var(--gold); } .fp-plan .fp-door em { margin: 0 auto 0 0; padding: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .fp-plan .fp-r { transition: none; } }
+@media (min-width: 821px) { html[lang="en"] .fp-plan .fp-r { padding-inline: .45rem; } html[lang="en"] .fp-plan .fp-r i { font-size: .75rem; letter-spacing: -.01em; overflow-wrap: normal; } }
