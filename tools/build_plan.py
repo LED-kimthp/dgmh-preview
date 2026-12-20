@@ -87,7 +87,6 @@ def floor(pen, rooms, voids, T, first, lay):
             P.poly([(a, 0), (b - nt, 0), (b - nt, C), (b, C), (b, D), (a, D)], 'pl-fill', True)
         elif nt:
             xw = a + nt - DOOR204
-            P.rect(a, C, xw, D, 'pl-floor')
             P.poly([(a + nt, 0), (b, 0), (b, D), (xw, D), (xw, C), (a + nt, C)], 'pl-fill', True)
         else:
             P.rect(a, y0, b, D, 'pl-fill')
@@ -108,6 +107,8 @@ def floor(pen, rooms, voids, T, first, lay):
     for x in xs:
         if x in (0, L):
             continue
+        if x == X1 and not first:
+            continue   # 2층: 계단실 오른쪽 벽 대신 합친 화장실 끝 벽(xw)이 경계
         if x in (X0, X1):
             # 계단실 벽: 복도와 만나는 쪽은 열림
             open_side = any(a <= x <= b for a, b in hall)
@@ -118,7 +119,8 @@ def floor(pen, rooms, voids, T, first, lay):
     for x1, y1, x2, y2 in inner:
         P.line(x1, y1, x2, y2, 'pl-in')
     # 화장실
-    for a, b in ((X0, X0 + 5200), (X1 - 5200, X1)):
+    xr = X1 if first else X1 + NOTCH['204'] - DOOR204   # 2층 남자 화장실은 전시실 벽까지 (TK: 빈 칸은 합침)
+    for a, b in ((X0, X0 + 5200), (X1 - 5200, xr)):
         P.rect(a, 3300, b, D, 'pl-thin')
         for i in range(1, 4):
             P.line(a + i * 1150, D - 1700, a + i * 1150, D, 'pl-hair')
@@ -196,7 +198,7 @@ def svg_h(T):
         tt = T['t'].get(no)
         names = ([tt] if tt else []) + names
         lx, ly = P.p(a, y0)
-        lx += 15
+        lx += 32 if no == '203' else 15   # 202호 영문 이름이 길어 203호 지시선을 조금 오른쪽으로
         P.raw('<circle class="pl-dot" cx="%.1f" cy="%.1f" r="1.8"/>' % (lx, ly + 11))
         P.raw('<line class="pl-lead" x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/>' % (lx, ly + 11, lx, P.oy - 13 - (len(names) - 1) * 13.5 - 9))
         for i, n in enumerate(names):
@@ -205,6 +207,17 @@ def svg_h(T):
         P.text(cx, cy, '%.1f㎡' % M2[no], 'pl-area', dy=16, anchor='middle')
 
     def lay_dn(P, no, a, b, y0, cx, cy, names, T):
+        if SPLIT.get(no):   # 왼쪽 칸 이름은 둘째 줄, 오른쪽 칸은 첫째 줄 (지시선이 글자를 지나지 않게)
+            xs = a + (b - a) * SPLIT[no]
+            for x0, n, row in ((a, names[0], 1), (xs, names[1], 0)):
+                lx, ly = P.p(x0, D)
+                lx += 15
+                P.raw('<circle class="pl-dot" cx="%.1f" cy="%.1f" r="1.8"/>' % (lx, ly - 11))
+                P.raw('<line class="pl-lead" x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/>' % (lx, ly - 11, lx, ly + 21 + row * 13.5))
+                P.raw('<text class="pl-name" x="%.1f" y="%.1f">%s</text>' % (lx + 7, ly + 22 + row * 13.5, n))
+            P.text(cx, cy, no, 'pl-no', dy=3, anchor='middle')
+            P.text(cx, cy, '%.1f㎡' % M2[no], 'pl-area', dy=16, anchor='middle')
+            return
         lx, ly = P.p(a, D)
         lx += 15
         P.raw('<circle class="pl-dot" cx="%.1f" cy="%.1f" r="1.8"/>' % (lx, ly - 11))
@@ -249,6 +262,18 @@ def svg_v(T, first):
     out.append('<defs><pattern id="pl-hatch-v%d" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" class="pl-hatchl"/></pattern></defs>' % first)
 
     def lay(P, no, a, b, y0, cx, cy, names, T):
+        if SPLIT.get(no):   # 칸마다 지시선, 이름은 각 칸 높이에
+            xs = a + (b - a) * SPLIT[no]
+            ys = []
+            for (p0, p1), n in zip(((a, xs), (xs, b)), names):
+                px, py = P.p((p0 + p1) / 2, D)
+                P.raw('<circle class="pl-dot" cx="%.1f" cy="%.1f" r="1.8"/>' % (px - 8, py))
+                P.raw('<line class="pl-lead" x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/>' % (px - 8, py, px + 16, py))
+                P.raw('<text class="pl-name" x="%.1f" y="%.1f">%s</text>' % (px + 22, py + 4, n))
+                ys.append(py)
+            P.raw('<text class="pl-vno" x="%.1f" y="%.1f">%s<tspan class="pl-area" dx="7">%.1f㎡</tspan></text>' % (px + 22, ys[0] - 13, T['room'] % no, M2[no]))
+            P.text(cx, cy, no, 'pl-no', dx=-2, dy=5, anchor='middle')
+            return
         px, py = P.p(cx, D)
         P.raw('<circle class="pl-dot" cx="%.1f" cy="%.1f" r="1.8"/>' % (px - 8, py))
         P.raw('<line class="pl-lead" x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/>' % (px - 8, py, px + 16, py))
