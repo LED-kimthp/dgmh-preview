@@ -11,6 +11,7 @@ M2 = {'201': 98.2, '202': 70.9, '203': 109.3, '204': 325.0, '102': 70.9, '103': 
 F2 = [('201', 0, 10935, True), ('202', 10935, 21660, False), ('203', 21660, 38190, False), ('204', 51430, 88565, True)]
 F1 = [('102', 10935, 21660, False), ('103', 21660, 38190, False), ('104', 51430, 66550, False), ('105', 66550, 77880, False), ('106', 77880, 88565, False)]
 VOID2 = [(88565, 99505)]
+DOOR204 = 2400   # 204호 문에서 복도 끝까지(mm). 문으로 들어서면 오른쪽은 바로 벽(TK 확인)
 NOTCH = {'201': 2100, '204': 7000}   # 복도가 방 앞으로 들어온 길이(mm): 201호 약 3걸음, 204호 약 10걸음, 한 걸음 0.7m
 VOID1 = [(0, 10935), (88565, 99505)]
 
@@ -83,7 +84,9 @@ def floor(pen, rooms, voids, T, first, lay):
         if nt and b <= X0:
             P.poly([(a, 0), (b - nt, 0), (b - nt, C), (b, C), (b, D), (a, D)], 'pl-fill', True)
         elif nt:
-            P.poly([(a + nt, 0), (b, 0), (b, D), (a, D), (a, C), (a + nt, C)], 'pl-fill', True)
+            xw = a + nt - DOOR204
+            P.rect(a, C, xw, D, 'pl-floor')
+            P.poly([(a + nt, 0), (b, 0), (b, D), (xw, D), (xw, C), (a + nt, C)], 'pl-fill', True)
         else:
             P.rect(a, y0, b, D, 'pl-fill')
         lay(P, no, a + (nt if nt and b > X0 else 0), b, y0, cx, cy, names, T)
@@ -97,7 +100,7 @@ def floor(pen, rooms, voids, T, first, lay):
         elif nt and b <= X0:
             inner += [(b - nt, C, b, C), (b - nt, 0, b - nt, C)]
         elif nt:
-            inner += [(a, C, a + nt, C), (a + nt, 0, a + nt, C)]
+            inner += [(a, C, a + nt, C), (a + nt, 0, a + nt, C), (a + nt - DOOR204, C, a + nt - DOOR204, D)]
     xs = sorted({a for _, a, b, _ in rooms} | {b for _, a, b, _ in rooms} | {v for ab in voids for v in ab})
     fullx = {a for _, a, b, f in rooms if f} | {b for _, a, b, f in rooms if f} | {v for ab in voids for v in ab}
     for x in xs:
@@ -143,7 +146,7 @@ def floor(pen, rooms, voids, T, first, lay):
             if NOTCH.get(no):   # 201호: 복도 끝 정면 문(조각장)과 202호 쪽 옆벽 문
                 P.door(b - 500, C, (-1, 0), (0, 1))
         elif NOTCH.get(no):   # 204호 전시실: 복도를 가다가 오른편 옆벽에 문
-            P.door(a + NOTCH[no] - 2200, C, (1, 0), (0, 1))
+            P.door(a + NOTCH[no] - DOOR204 + 250, C, (1, 0), (0, 1))
         else:
             P.door(a, 600, (0, 1), (1, 0))
     if first:
