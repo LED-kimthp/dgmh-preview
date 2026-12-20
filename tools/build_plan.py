@@ -11,6 +11,7 @@ M2 = {'201': 98.2, '202': 70.9, '203': 109.3, '204': 325.0, '102': 70.9, '103': 
 F2 = [('201', 0, 10935, True), ('202', 10935, 21660, False), ('203', 21660, 38190, False), ('204', 51430, 88565, True)]
 F1 = [('102', 10935, 21660, False), ('103', 21660, 38190, False), ('104', 51430, 66550, False), ('105', 66550, 77880, False), ('106', 77880, 88565, False)]
 VOID2 = [(88565, 99505)]
+NOTCH = {'201': 2100, '204': 7000}   # 복도가 방 앞으로 들어온 길이(mm): 201호 약 3걸음, 204호 약 10걸음, 한 걸음 0.7m
 VOID1 = [(0, 10935), (88565, 99505)]
 
 KO = dict(lang='ko', t={'202': '예능1실', '203': '예능2실'}, f1='1층 평면도', f2='2층 평면도', hall='복도', door='현관', wc='화장실', unit='단위 mm', room='%s호', up='올라감', dn='내려감',
@@ -68,6 +69,8 @@ def floor(pen, rooms, voids, T, first, lay):
     # 계단실 바닥
     P.poly([(X0, -PJ), (X1, -PJ), (X1, D), (X0, D)], 'pl-floor', True)
     hall = [(XS[1], XS[3])] + ([(XS[4], XS[7])] if first else [])
+    if not first:
+        hall = [(XS[1] - NOTCH['201'], XS[3]), (XS[4], XS[4] + NOTCH['204'])]
     for a, b in hall:
         P.rect(a, 0, b, C, 'pl-floor')
     # 호실 (바닥 + 번호 + 이름)
@@ -76,14 +79,25 @@ def floor(pen, rooms, voids, T, first, lay):
         cx, cy = (a + b) / 2, (y0 + D) / 2
         names = T['n'][no]
         P.raw('<g class="pl-room" data-room="%s" tabindex="0" role="img" aria-label="%s %s">' % (no, T['room'] % no, ', '.join(names)))
-        P.rect(a, y0, b, D, 'pl-fill')
-        lay(P, no, a, b, y0, cx, cy, names, T)
+        nt = NOTCH.get(no, 0)
+        if nt and b <= X0:
+            P.poly([(a, 0), (b - nt, 0), (b - nt, C), (b, C), (b, D), (a, D)], 'pl-fill', True)
+        elif nt:
+            P.poly([(a + nt, 0), (b, 0), (b, D), (a, D), (a, C), (a + nt, C)], 'pl-fill', True)
+        else:
+            P.rect(a, y0, b, D, 'pl-fill')
+        lay(P, no, a + (nt if nt and b > X0 else 0), b, y0, cx, cy, names, T)
         P.raw('</g>')
     # 벽: 안쪽 칸막이
     inner = []
     for no, a, b, full in rooms:
+        nt = NOTCH.get(no, 0)
         if not full:
             inner.append((a, C, b, C))
+        elif nt and b <= X0:
+            inner += [(b - nt, C, b, C), (b - nt, 0, b - nt, C)]
+        elif nt:
+            inner += [(a, C, a + nt, C), (a + nt, 0, a + nt, C)]
     xs = sorted({a for _, a, b, _ in rooms} | {b for _, a, b, _ in rooms} | {v for ab in voids for v in ab})
     fullx = {a for _, a, b, f in rooms if f} | {b for _, a, b, f in rooms if f} | {v for ab in voids for v in ab}
     for x in xs:
@@ -94,7 +108,8 @@ def floor(pen, rooms, voids, T, first, lay):
             open_side = any(a <= x <= b for a, b in hall)
             inner.append((x, C if open_side else 0, x, D))
         else:
-            inner.append((x, 0 if x in fullx else C, x, D))
+            notched = any(NOTCH.get(no) and x == (b if b <= X0 else a) for no, a, b, f in rooms)
+            inner.append((x, C if notched or x not in fullx else 0, x, D))
     for x1, y1, x2, y2 in inner:
         P.line(x1, y1, x2, y2, 'pl-in')
     # 화장실
@@ -124,9 +139,9 @@ def floor(pen, rooms, voids, T, first, lay):
             k = -1 if b <= X0 else 1
             P.door(near + k * 900, C, (k, 0), (0, 1))
         elif b <= X0:
-            P.door(b, 600, (0, 1), (-1, 0))
+            P.door(b - NOTCH.get(no, 0), 600, (0, 1), (-1, 0))
         else:
-            P.door(a, 600, (0, 1), (1, 0))
+            P.door(a + NOTCH.get(no, 0), 600, (0, 1), (1, 0))
     if first:
         xm = (X0 + X1) / 2
         P.door(xm - 950, -PJ, (1, 0), (0, 1), 950)
@@ -173,6 +188,7 @@ def svg_h(T):
     p2 = Pen(False, S, 20, 96)
     floor(p2, F2, VOID2, T, False, lay_up)
     p2.text((XS[1] + XS[3]) / 2, C / 2, T['hall'], 'pl-hall', dy=3, anchor='middle')
+    p2.text(XS[4] + NOTCH['204'] / 2, C / 2, T['hall'], 'pl-hall', dy=3, anchor='middle')
     dims(p2, D + 2400)
     p2.text(L, D + 2400, T['unit'], 'pl-note', dy=14, anchor='end')
     p2.text(L, -PJ, T['f2'], 'pl-title', dy=-22, anchor='end')
