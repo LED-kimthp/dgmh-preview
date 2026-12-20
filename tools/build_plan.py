@@ -140,6 +140,8 @@ def floor(pen, rooms, voids, T, first, lay):
             P.door(near + k * 900, C, (k, 0), (0, 1))
         elif b <= X0:
             P.door(b - NOTCH.get(no, 0), 600, (0, 1), (-1, 0))
+            if NOTCH.get(no):   # 201호: 복도 끝 정면 문(조각장)과 202호 쪽 옆벽 문
+                P.door(b - 500, C, (-1, 0), (0, 1))
         else:
             P.door(a + NOTCH.get(no, 0), 600, (0, 1), (1, 0))
     if first:
