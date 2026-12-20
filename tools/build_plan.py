@@ -124,10 +124,10 @@ def floor(pen, rooms, voids, T, first, lay):
         P.line(a, D - 1700, a + 3450, D - 1700, 'pl-hair')
         px, py = P.p((a + b) / 2, 5000)
         F = 'style="fill:#5d665f;stroke:none"'
-        for k, body in ((-3.4, 'M%.1f,%.1f h3.6 v4 h-1 v3.4 h-1.6 v-3.4 h-1 z'), (3.4, 'M%.1f,%.1f l1.8,-5 l1.8,5 h-1 v2.4 h-1.6 v-2.4 z')):
-            P.raw('<circle %s cx="%.1f" cy="%.1f" r="1.3"/>' % (F, px + k, py - 4.4))
-            P.raw('<path %s d="%s"/>' % (F, body % (px + k - 1.8, py - 2.6 if k < 0 else py + 2.4)))
-        P.raw('<line class="pl-hair" x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/>' % (px, py - 5.4, px, py + 5))
+        male = a > X0   # 전시실 쪽(오른쪽) 남자, 201호 쪽(왼쪽) 여자 (TK 확인)
+        body = 'M%.1f,%.1f h3.6 v4 h-1 v3.4 h-1.6 v-3.4 h-1 z' if male else 'M%.1f,%.1f l1.8,-5 l1.8,5 h-1 v2.4 h-1.6 v-2.4 z'
+        P.raw('<circle %s cx="%.1f" cy="%.1f" r="1.3"/>' % (F, px, py - 4.4))
+        P.raw('<path %s d="%s"/>' % (F, body % (px - 1.8, py - 2.6 if male else py + 2.4)))
         if first:   # 장애인 화장실은 1층에만, 남·여 한 칸씩 (TK 확인). 글자 없이 그림으로만
             P.rect(a + 3450, D - 2400, b, D, 'pl-hair')
             wx, wy = P.p((a + 3450 + b) / 2, D - 1200)
