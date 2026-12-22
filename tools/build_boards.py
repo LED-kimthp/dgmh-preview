@@ -75,7 +75,7 @@ def subvisual(pre, crumbs):
   <section class="sub-visual">
     <img src="%sassets/img/center-side.webp" alt="" width="1280" height="960">
     <p class="sv-title">알림마당</p>
-    <nav class="loc" aria-label="처음으로"><ol><li><a href="%sindex.html" class="loc-home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg><span class="sr-only">처음으로</span></a></li>%s</ol></nav>
+    <nav class="loc" aria-label="현재 위치"><ol><li><a href="%sindex.html" class="loc-home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg><span class="sr-only">처음으로</span></a></li>%s</ol></nav>
   </section>''' % (pre, pre, li)
 def tabs(pre_b, cur):
     return '<nav class="bd-tabs" aria-label="게시판">' + ''.join('<a href="%s%s.html"%s>%s<small>%d</small></a>' % (pre_b, b, ' aria-current="page"' if b == cur else '', n, len(idx[b]['posts'])) for b, n in BOARDS) + '</nav>'
@@ -128,8 +128,9 @@ for b, bn in BOARDS:
         _n = [0]
         def _alt(m):
             _n[0] += 1
-            return '<img src="%s" alt="%s 안내 그림 %d"' % (m.group(1), E(p['title'], quote=True), _n[0])
+            return '<img src="%s" alt="%s 첨부 그림 %d"' % (m.group(1), E(p['title'], quote=True), _n[0])
         body = re.sub(r'<img src="([^"]+)" alt=""(?! class="bd-emo")', _alt, body)
+        body = re.sub(r'href="http://(?:www\.)?dgmh\.co\.kr/?"', 'href="%sindex.html"' % pre, body).replace('href="http://www.btac.co.kr"', 'href="https://www.btac.co.kr"')
         fl = ''
         if files: fl = '<ul class="bd-files">' + ''.join('<li><a href="%sassets/board/%s/%s/%s" download="%s">%s</a><small>%s</small></li>' % (pre, b, p['id'], d, E(n, quote=True), E(n), fsize(s)) for n, d, s in files) + '</ul>'
         newer = posts[i - 1] if i > 0 else None; older = posts[i + 1] if i + 1 < len(posts) else None
