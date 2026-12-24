@@ -1541,10 +1541,18 @@ h2.ri:not(.in)::before { transform: scaleX(0); }
 .greet-by { margin-top: 1.25rem; font: 700 1.0625rem/1.5 var(--serif); color: var(--pine); }
 .greet { max-width: 44rem; }
 .greet p { margin: 0 0 1rem; line-height: 1.95; }
-.greet .greet-h { font: 700 1.5rem/1.5 var(--serif); color: var(--char); margin-bottom: 1.5rem; }
+.greet .greet-h { font: 700 1.75rem/1.5 var(--serif); letter-spacing: -.015em; color: var(--char); margin-bottom: 1.75rem; }
 .greet .greet-by { display: flex; align-items: center; justify-content: flex-end; gap: 1rem; margin-top: 2rem; }
 .greet .greet-by img { height: 2.6rem; width: auto; }
-@media (max-width: 820px) { .greet .greet-h { font-size: 1.25rem; } }
+@media (max-width: 820px) { .greet .greet-h { font-size: 1.375rem; } }
+.greet-vow { list-style: none; margin: 2rem 0 2.25rem; padding: 0; border-bottom: 1px solid var(--line); }
+.greet-vow li { display: grid; grid-template-columns: 5rem minmax(0, 1fr); padding: 1.35rem 0 1.45rem; border-top: 1px solid var(--line); }
+.greet-vow li:first-child { border-top: 2px solid var(--pine); }
+.greet .greet-vow p { grid-column: 2; margin: 0; }
+.greet .greet-vow .gv-h { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; margin-bottom: .4rem; font: 700 1.1875rem/1.6 var(--serif); color: var(--char); }
+.greet-vow .gv-h span { color: var(--pine); }
+:lang(en) .greet-vow li { grid-template-columns: 5.5rem minmax(0, 1fr); }
+@media (max-width: 520px) { .greet .greet-by { flex-wrap: wrap; gap: .5rem 1rem; } .greet-vow li { grid-template-columns: 3.6rem minmax(0, 1fr); } :lang(en) .greet-vow li { grid-template-columns: 4.75rem minmax(0, 1fr); } .greet .greet-vow p { grid-column: 1 / -1; } .greet .greet-vow .gv-h { font-size: 1.0625rem; } }
 
 /* 2026-12-19 전체 검토 반영 */
 .form-pre { margin: 0 0 1.25rem; padding: .8rem 1rem; border-left: 3px solid var(--gold); background: var(--beige); font-size: .9375rem; line-height: 1.6; }
