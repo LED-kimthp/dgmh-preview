@@ -266,7 +266,7 @@ document.querySelectorAll(".hc-duo").forEach((d) => { if (Math.random() < 0.5) d
 // 은은한 움직임 (2026-12-18): 줄 단위 등장, 종목 사진이 포인터를 따라 살짝 움직임
 (() => {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
-  const rows = document.querySelectorAll(".pan-row, .route, .stops tbody tr, .way-meta > div, .facts > div, .program, .wsteps li, .section h2, .holder-text > *, .prose > p, .steps > *, .info > *, .edu-row, .levels > *, .facts dl > div, .about-meta > div");
+  const rows = document.querySelectorAll(".pan-row, .route, .stops tbody tr, .way-meta > div, .facts > div, .program, .wsteps li, .greet-vow li, .section h2, .holder-text > *, .prose > p, .steps > *, .info > *, .edu-row, .levels > *, .facts dl > div, .about-meta > div");
   const io = new IntersectionObserver((es) => {
     let k = 0;
     es.forEach((e) => {
