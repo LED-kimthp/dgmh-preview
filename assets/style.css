@@ -255,7 +255,7 @@ a:hover { color: var(--accent); }
 .section .program h3 { margin: 0 0 .6rem; font-size: 1.375rem; }
 .program > p { margin: 0 0 1.5rem; color: var(--ink-soft); font-size: .9688rem; }
 .program dl { margin: 0 0 1.75rem; display: grid; grid-template-columns: 5.75rem 1fr; gap: .5rem 1rem; font-size: .9063rem; line-height: 1.6; }
-:lang(en) .program dl { grid-template-columns: 5.5rem 1fr; }
+:lang(en) .program dl { grid-template-columns: 8rem 1fr; }
 .program dt { color: var(--ink-faint); }
 .program dd { margin: 0; }
 .program .tbd { color: var(--ink-faint); }
@@ -563,7 +563,12 @@ main > .holder { overflow: hidden; }
 .info dt { background: var(--beige); color: var(--pine); font-weight: 600; padding: .7rem .9rem; }
 .info dd { margin: 0; padding: .7rem .9rem; }
 .apply-aside { border-top: 0; padding-top: 0; }
+/* 영문 쪽 항목 이름은 길어 칸을 넓힘 (2026-12-29) */
+html[lang="en"] .info div { grid-template-columns: 10.5rem 1fr; }
+@media (max-width: 560px) { html[lang="en"] .info div { grid-template-columns: 8rem 1fr; } }
+.info dd a[href^="tel:"] { white-space: nowrap; }
 .apply-aside .info div { grid-template-columns: 4.5rem 1fr; }
+html[lang="en"] .apply-aside .info div { grid-template-columns: 6.25rem 1fr; }
 
 /* 연행 순서: 짙은 초록 판 */
 .section.on-red { background: var(--pine-dark); }
@@ -1130,6 +1135,9 @@ main > section#visit { margin-top: 1.5rem; }
 /* 글자 */
 .hc-name { font-size: 1.0625rem; }
 .hc-des { font-size: .8125rem; line-height: 1.45; }
+/* 영문 카드: 국가유산청 표기의 뜻풀이 아래에 지정 구분을 한 줄 더 (2026-12-29) */
+.hc-lv { display: block; margin-top: .3rem; font-size: .75rem; color: var(--ink-faint); letter-spacing: .01em; }
+.hc.on > a:hover .hc-lv { color: rgba(255,255,255,.82); }
 .hc-more { font-size: .75rem; }
 :lang(en) .hc-name { font-size: .9375rem; }
 .src, .crumb, .osm { font-size: .8125rem; }
@@ -1172,6 +1180,7 @@ main > section#visit { margin-top: 1.5rem; }
 .holder-name span { margin-top: .9rem; font-size: .26em; letter-spacing: .42em; color: #a7a7a1; }
 .holder-body { margin: 1.5rem 0 0; max-width: 23rem; line-height: 1.95; color: #dcdcd6; }
 .holder-facts { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid rgba(255,255,255,.22); }
+html[lang="en"] .holder-facts { grid-template-columns: minmax(0, .85fr) minmax(0, .8fr) minmax(0, 1.5fr); }
 .holder-facts div { padding: 1rem .9rem 0 0; }
 .holder-facts div + div { padding-left: .9rem; border-left: 1px solid rgba(255,255,255,.12); }
 .holder-facts dt { font: 500 .8125rem/1.4 var(--sans); color: var(--gold); }

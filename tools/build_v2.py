@@ -4,36 +4,38 @@ import io, os
 
 V = '1229a'
 
+# 영문 풀이는 「국가유산명칭 영문표기 기준 규칙」(국가유산청예규) 제25조와 별표 용어를 따름. 국가 2종목은 국가유산청 공식 영문명,
+# 시 지정 18종목은 공식 영문명이 없어 같은 갈래 국가 종목 표기에 맞춰 적음 (2026-12-29)
 # (슬러그, 국문, 로마자, 영문 풀이, 지정 N=국가 C=대구광역시, 갈래, 사진들, 사진 속 인물, 종목 페이지)
 ITEMS = [
-    ('jogakjang', '조각장', 'Jogakjang', 'Metal engraving', 'N', 'gi', ['her-cut/jogakjang.webp?v=3'], 'h', None),
-    ('somokjang', '소목장', 'Somokjang', 'Wooden furniture making', 'N', 'gi', ['her-cut/somokjang.webp?v=3'], 'h', None),
-    ('daegojang', '대고장', 'Daegojang', 'Drum making', 'C', 'gi', ['her/daegojang.jpg'], 'h', None),
-    ('dancheongjang', '단청장', 'Dancheongjang', 'Painting on wooden buildings', 'C', 'gi', ['her-cut/dancheongjang.webp?v=3'], 'h', None),
-    ('mopiljang', '모필장', 'Mopiljang', 'Brush making', 'C', 'gi', ['her-cut/mopiljang.webp?v=3'], 'h', None),
-    ('changhojang', '창호장', 'Changhojang', 'Door and window making', 'C', 'gi', ['her-cut/changhojang.webp?v=3'], 'h', None),
-    ('hahyangju', '하향주', 'Hahyangju', 'Rice wine brewing', 'C', 'gi', ['her/hahyangju.jpg'], 'h', None),
-    ('gosan-nongak', '고산농악', 'Gosan Nongak', "Farmers' band music", 'C', 'yg', ['her-cut/gosan-nongak.webp?v=3'], 'h', 'heritage/gosan-nongak.html'),
-    ('gongsan-nongyo', '공산농요', 'Gongsan Nongyo', 'Farming songs', 'C', 'yg', ['her-cut/gongsan-nongyo.webp?v=3'], 'h', None),
-    ('nalmoe-bukchum', '날뫼북춤', 'Nalmoe Bukchum', 'Drum dance', 'C', 'yg', ['her-cut/nalmoe-bukchum.webp?v=3'], 'h', None),
-    ('habin-deulsori', '달성하빈들소리', 'Dalseong Habin Deulsori', 'Field songs', 'C', 'yg', ['her-cut/habin-deulsori.webp?v=3'], 'h', None),
-    ('uksu-nongak', '욱수농악', 'Uksu Nongak', "Farmers' band music", 'C', 'yg', ['her-cut/uksu-nongak.webp?v=3'], 'h', None),
-    ('cheonwang-megi', '천왕메기', 'Cheonwang Megi', 'Village ritual performance', 'C', 'yg', ['her-cut/cheonwang-megi.webp?v=3'], 'h', None),
-    ('gagok', '가곡', 'Gagok', 'Lyric song cycle', 'C', 'yi', ['her-cut/gagok.webp?v=3'], 'h', None),
-    ('dongbu-minyo', '동부민요', 'Dongbu Minyo', 'Eastern folk songs', 'C', 'yi', ['her-cut/dongbu-minyo.webp?v=3'], 'h', None),
-    ('salpurichum', '살풀이춤', 'Salpurichum', 'Salpuri dance', 'C', 'yi', ['her/salpurichum-1.jpg', 'her/salpurichum-2.jpg'], 'i', None),
-    ('sugeonchum', '수건춤', 'Sugeonchum', 'Handkerchief dance', 'C', 'yi', ['her-cut/sugeonchum.webp?v=3'], 'h', None),
-    ('yeongje-sijo', '영제시조', 'Yeongje Sijo', 'Gyeongsang-style sijo chanting', 'C', 'yi', ['her-cut/yeongje-sijo.webp?v=3'], 'h', None),
-    ('simcheongga', '판소리 심청가', 'Pansori Simcheong-ga', 'Epic storytelling song', 'C', 'yi', ['her-cut/simcheongga.webp?v=3'], 'h', None),
-    ('heungboga', '판소리 흥보가', 'Pansori Heungbo-ga', 'Epic storytelling song', 'C', 'yi', ['her/heungboga-1.jpg', 'her/heungboga-2.jpg'], 'i', None),
+    ('jogakjang', '조각장', 'Jogakjang', 'Metal Engraving', 'N', 'gi', ['her-cut/jogakjang.webp?v=3'], 'h', None),
+    ('somokjang', '소목장', 'Somokjang', 'Wood Furniture Making', 'N', 'gi', ['her-cut/somokjang.webp?v=3'], 'h', None),
+    ('daegojang', '대고장', 'Daegojang', 'Drum Making', 'C', 'gi', ['her/daegojang.jpg'], 'h', None),
+    ('dancheongjang', '단청장', 'Dancheongjang', 'Ornamental Painting', 'C', 'gi', ['her-cut/dancheongjang.webp?v=3'], 'h', None),
+    ('mopiljang', '모필장', 'Mopiljang', 'Brush Making', 'C', 'gi', ['her-cut/mopiljang.webp?v=3'], 'h', None),
+    ('changhojang', '창호장', 'Changhojang', 'Door and Window Making', 'C', 'gi', ['her-cut/changhojang.webp?v=3'], 'h', None),
+    ('hahyangju', '하향주', 'Hahyangju', 'Hahyangju Liquor', 'C', 'gi', ['her/hahyangju.jpg'], 'h', None),
+    ('gosan-nongak', '고산농악', 'Gosan Nongak', 'Farmers’ Performance of Gosan', 'C', 'yg', ['her-cut/gosan-nongak.webp?v=3'], 'h', 'heritage/gosan-nongak.html'),
+    ('gongsan-nongyo', '공산농요', 'Gongsan Nongyo', 'Farmers’ Song of Gongsan', 'C', 'yg', ['her-cut/gongsan-nongyo.webp?v=3'], 'h', None),
+    ('nalmoe-bukchum', '날뫼북춤', 'Nalmoe Bukchum', 'Drum Dance of Nalmoe', 'C', 'yg', ['her-cut/nalmoe-bukchum.webp?v=3'], 'h', None),
+    ('habin-deulsori', '달성하빈들소리', 'Dalseong Habin Deulsori', 'Farmers’ Song of Habin, Dalseong', 'C', 'yg', ['her-cut/habin-deulsori.webp?v=3'], 'h', None),
+    ('uksu-nongak', '욱수농악', 'Uksu Nongak', 'Farmers’ Performance of Uksu', 'C', 'yg', ['her-cut/uksu-nongak.webp?v=3'], 'h', None),
+    ('cheonwang-megi', '천왕메기', 'Cheonwang Megi', 'Village Ritual', 'C', 'yg', ['her-cut/cheonwang-megi.webp?v=3'], 'h', None),
+    ('gagok', '가곡', 'Gagok', 'Lyric Song Cycles Accompanied by an Orchestra', 'C', 'yi', ['her-cut/gagok.webp?v=3'], 'h', None),
+    ('dongbu-minyo', '동부민요', 'Dongbu Minyo', 'Folk Song of the Eastern Provinces', 'C', 'yi', ['her-cut/dongbu-minyo.webp?v=3'], 'h', None),
+    ('salpurichum', '살풀이춤', 'Salpurichum', 'Exorcism Dance', 'C', 'yi', ['her/salpurichum-1.jpg', 'her/salpurichum-2.jpg'], 'i', None),
+    ('sugeonchum', '수건춤', 'Sugeonchum', 'Handkerchief Dance', 'C', 'yi', ['her-cut/sugeonchum.webp?v=3'], 'h', None),
+    ('yeongje-sijo', '영제시조', 'Yeongje Sijo', 'Yeongnam-style Sijo Singing', 'C', 'yi', ['her-cut/yeongje-sijo.webp?v=3'], 'h', None),
+    ('simcheongga', '판소리 심청가', 'Pansori Simcheongga', 'Epic Chant, Song of Sim Cheong', 'C', 'yi', ['her-cut/simcheongga.webp?v=3'], 'h', None),
+    ('heungboga', '판소리 흥보가', 'Pansori Heungboga', 'Epic Chant, Song of Heungbo', 'C', 'yi', ['her/heungboga-1.jpg', 'her/heungboga-2.jpg'], 'i', None),
 ]
 KINDS = ['gi', 'yg', 'yi']
-# 고산농악 연행 순서 (국문, 로마자·영문, 고유 놀이마당 여부)
+# 고산농악 연행 순서 (국문, 영문 쪽 이름, 영문 쪽 곁말, 고유 놀이마당 여부). 놀이마당 이름은 로마자, 뜻풀이는 곁말로
 MADANG = [
-    ('길메구', 'Entrance', 'Gilmegu', 0), ('우장작괭이', 'Greeting', 'Ujangjakgwaengi', 0), ('태극놀이', 'Taegeuk play', '', 0),
-    ('이열놀이', 'Two-line play', 'Iyeol-nori', 1), ('오열놀이', 'Five-line play', 'Oyeol-nori', 0), ('닭쫓기', 'Hen chase', 'Dak-jjotgi', 1),
-    ('오동놀이', 'Five-hamlet play', 'Odong-nori', 1), ('멍석말이', 'Straw-mat roll', 'Meongseok-mari', 0), ('농사굿', 'Farming play', 'Nongsa-gut', 0),
-    ('판굿', 'Showcase', 'Pan-gut', 0), ('살풀이', 'Dance with the audience', 'Salpuri', 0), ('인사와 퇴장', 'Bow and exit', '', 0),
+    ('길메구', 'Entrance', 'Gilmegu', 0), ('우장작괭이', 'Bow', 'Ujangjakgwaengi', 0), ('태극놀이', 'Taegeuk Nori', 'Taegeuk pattern', 0),
+    ('이열놀이', 'Iyeol Nori', 'Two-line play', 1), ('오열놀이', 'Oyeol Nori', 'Five-line play', 0), ('닭쫓기', 'Dakjjotgi', 'Hen chase', 1),
+    ('오동놀이', 'Odong Nori', 'Five-hamlet play', 1), ('멍석말이', 'Meongseok Mari', 'Straw-mat roll', 0), ('농사굿', 'Nongsagut', 'Farming play', 0),
+    ('판굿', 'Pangut', 'Display of skills', 0), ('살풀이', 'Salpuri', '', 0), ('인사와 퇴장', 'Bow and exit', '', 0),
 ]
 
 KO = dict(
@@ -42,16 +44,16 @@ KO = dict(
     skip='본문 바로가기', name='대구광역시 무형유산 전수교육관', name2='Daegu Intangible Cultural Heritage Training Center',
     nav=[('about.html', '기관 소개'), ('#heritage', '대구광역시 무형유산'), ('learn.html', '배우기·체험'), ('visit.html', '관람 안내'), ('board/notice.html', '알림마당')],
     menu='메뉴', navl='주 메뉴', langl='언어',
-    lead='국가·대구광역시 무형유산 20종목의 기·예능을 전승하는 곳입니다.',
+    lead='국가&#8288;·&#8288;대구광역시 무형유산 20종목의 기&#8288;·&#8288;예능을 전승하는&nbsp;곳입니다.',
     today=[('전시실', '<span class="t-big">매일 9:00~18:00</span>'), ('관람료', '무료'), ('휴관', '매년 1월 1일, 설날 연휴, 추석 연휴'), ('전화', '<a class="lk" href="tel:+82533417755">053-341-7755</a> <small>평일 9:00~18:00</small>')],
     photo_alt='유리 정면에 기관 이름이 붙은 전수교육관 건물과 담쟁이로 덮인 옆면', cap1='대구광역시 무형유산 전수교육관 정면', cap2='대구삼성창조캠퍼스 기숙사 E동',
-    reg_h='국가·대구광역시 무형유산 20종목', reg_sub='Twenty designated elements of intangible cultural heritage', flt_l='종목 분류',
-    all='전체', kinds={'gi': ('기능종목', 'Crafts'), 'yg': ('예능 단체종목', 'Group performing arts'), 'yi': ('예능 개인종목', 'Solo performing arts')},
+    reg_h='국가·대구광역시 무형유산 20종목', reg_sub='20 items of National and Daegu Intangible Cultural Heritage', flt_l='종목 분류',
+    all='전체', kinds={'gi': ('기능종목', 'Craftsmanship'), 'yg': ('예능 단체종목', 'Group performing arts'), 'yi': ('예능 개인종목', 'Individual performing arts')},
     unit='%d종목', lv={'N': '국가무형유산', 'C': '대구광역시 무형유산'}, who={'h': '%s 보유자', 'i': '%s 전승교육사'}, more='종목 소개',
-    tri_h='배우기·체험', tri_sub='Classes, group experiences and room hire',
+    tri_h='배우기·체험', tri_sub='Classes, group experiences and use of facilities',
     tri=[('learn.html#list-h', '정규 교육', 'Regular classes', '종목별 개설 반·시간, 보유자·전승교육사 연락처', '종목별 교육 일정'),
          ('learn.html', '단체 체험', 'Group experiences', '보유자·전승교육사 정규 교육, 단체 체험 안내', '교육·체험 신청'),
-         ('visit.html#rent-h', '시설 사용', 'Room hire', '공방·교육실·전시실 사용 안내', '시설 사용 안내')],
+         ('visit.html#rent-h', '시설 사용', 'Use of facilities', '공방·교육실·전시실 사용 안내', '시설 사용 안내')],
     ft_kind='예능 단체종목', ft_h='고산농악', ft_h2='Gosan Nongak',
     ft_lead='고산농악은 1984년 대구광역시 무형유산 제1호로 지정되었습니다. 수성구 대흥동의 다섯 뜸이 정월대보름 동제 때 연행해 온 농악으로, 오동놀이와 닭쫓기 등 고유의 놀이마당이 전승되고 있습니다.',
     ft_dl=[('지정', '대구광역시 무형유산 제1호'), ('전승 지역', '대구광역시 수성구 대흥동'), ('보유자', '황선우')],
@@ -73,38 +75,38 @@ KO = dict(
 )
 EN = dict(
     lang='en', root='../../', home='../../en/', other='../index.html', title='Daegu Intangible Cultural Heritage Training Center',
-    desc='Classes, a permanent exhibition, group experiences and room hire for 20 elements of intangible cultural heritage designated nationally and by Daegu Metropolitan City.',
+    desc='Successor training, permanent exhibition, group experiences and use of facilities for 20 items of National and Daegu Intangible Cultural Heritage.',
     skip='Skip to content', name='Daegu Intangible Cultural Heritage Training Center', name2='대구광역시 무형유산 전수교육관',
     nav=[('about.html', 'About'), ('#heritage', 'Heritage'), ('learn.html', 'Classes'), ('visit.html', 'Visit')],
-    menu='Menu', navl='Main menu', langl='Language',
-    lead='Twenty traditional crafts and performing arts are taught here by their holders, the practitioners officially recognised to pass them on. The exhibition hall is free.',
-    today=[('Exhibition hall', '<span class="t-big">Daily 9:00–18:00</span>'), ('Admission', 'Free'), ('Closed', '1 January, Lunar New Year and Chuseok holidays'), ('Phone', '<a class="lk" href="tel:+82533417755">+82-53-341-7755</a> <small>weekdays 9:00–18:00</small>')],
-    photo_alt='The Center’s glass front with its name in Korean, and its ivy-covered side wall', cap1='Front of the Center', cap2='Dormitory Building E, Daegu Samsung Creative Campus',
-    reg_h='The 20 designated elements', reg_sub='국가·대구광역시 무형유산 20종목', flt_l='Filter by category',
-    all='All', kinds={'gi': ('Crafts', '기능종목'), 'yg': ('Group performing arts', '예능 단체종목'), 'yi': ('Solo performing arts', '예능 개인종목')},
-    unit='%d', lv={'N': 'National Intangible Cultural Heritage', 'C': 'Daegu Metropolitan City Intangible Cultural Heritage'}, lvs={'N': 'National', 'C': 'Daegu Metropolitan City'}, who={'h': 'Holder of %s', 'i': 'Instructor for successor training, %s'}, more='About',
+    menu='Menu', navl='Main', langl='Language',
+    lead='The Center passes on the craftsmanship and performing arts of 20 items of National and Daegu Intangible Cultural Heritage.',
+    today=[('Exhibition room', '<span class="t-big">Daily 9:00–18:00</span>'), ('Admission', 'Free'), ('Closed', 'January 1, Seollal (Lunar New Year) holidays, Chuseok holidays'), ('Phone', '<a class="lk" href="tel:+82533417755">+82-53-341-7755</a> <small>weekdays 9:00–18:00</small>')],
+    photo_alt='The Center’s glass front with its name in Korean, and its ivy-covered side wall', cap1='Front of the Center', cap2='Dormitory E-dong, Daegu Samsung Creative Campus',
+    reg_h='National and Daegu Intangible Cultural Heritage: 20 items', reg_sub='국가·대구광역시 무형유산 20종목', flt_l='Filter by category',
+    all='All', kinds={'gi': ('Craftsmanship', '기능종목'), 'yg': ('Group performing arts', '예능 단체종목'), 'yi': ('Individual performing arts', '예능 개인종목')},
+    unit='%d', lv={'N': 'National Intangible Cultural Heritage', 'C': 'Daegu Intangible Cultural Heritage'}, lvs={'N': 'National', 'C': 'Daegu'}, who={'h': 'Holder of %s', 'i': 'Instructor for successor training, %s'}, more='Details',
     tri_h='Classes and experiences', tri_sub='배우기·체험',
-    tri=[('learn.html#list-h', 'Regular classes', '정규 교육', 'Classes, times and teacher contacts for each tradition.', 'Class schedule'),
-         ('learn.html', 'Group experiences', '단체 체험', 'Weekly classes and group experiences with holders and instructors for successor training.', 'How to apply'),
-         ('visit.html#rent-h', 'Room hire', '시설 사용', 'Workshops, practice rooms and halls.', 'Room hire')],
+    tri=[('learn.html#list-h', 'Regular classes', '정규 교육', 'Classes and times by item; contact details of holders and instructors for successor training', 'Classes by item'),
+         ('learn.html', 'Group experiences', '단체 체험', 'Regular classes by holders and instructors for successor training; group experiences', 'Classes and experiences'),
+         ('visit.html#rent-h', 'Use of facilities', '시설 사용', 'Workshops, performing arts rooms and exhibition room', 'Use of facilities')],
     ft_kind='Group performing arts', ft_h='Gosan Nongak', ft_h2='고산농악',
-    ft_lead='Gosan Nongak is the farmers’ band music (nongak) of five hamlets in Daeheung-dong, Suseong-gu, Daegu. The village plays it at its rite on the first full moon of the lunar year. Several of its plays, including the five-hamlet play and the hen chase, are found only here.',
-    ft_dl=[('Designation', 'Daegu Metropolitan City Intangible Cultural Heritage No. 1'), ('Origin', 'Daeheung-dong, Suseong-gu, Daegu'), ('Holder', 'Hwang Seonu')],
-    ft_alt='The holder of Gosan Nongak playing a small gong, wearing a spinning-tassel hat', ft_cap1='Holder of Gosan Nongak', ft_cap2='',
-    ft_a=[('heritage/gosan-nongak.html', 'About Gosan Nongak'), ('heritage/gosan-nongak.html#learn', 'Classes and contact')],
-    md_h='Order of performance', md_own='Plays found only in Gosan Nongak',
-    pl_h='Facilities and directions', pl_sub='시설과 오시는 길', pl_alt='Ivy-covered front wall with the Center’s name', pl_cap1='Front wall of the Center', pl_cap2='',
-    facts=[('Address', '<span class="addr"><span data-addr>Dormitory Building E, Daegu Samsung Creative Campus, 51 Hoam-ro, Buk-gu, Daegu</span><button class="copy" type="button" data-copy data-ok="Copied">Copy address</button></span><small>Office: Building E, Room 102</small>'),
-           ('Size', 'Two floors, 1,693 m²'), ('Rooms', 'Craft workshops, practice rooms, lecture hall, permanent exhibition hall'),
-           ('Subway', 'Line 1 Daegu Station, about 17 minutes on foot<small>Line 3 Buk-gu Office Station, exit 1, then bus 232 or 523 from the <span lang="ko">북구청건너</span> stop</small>'),
-           ('Bus', 'Daegu Samsung Creative Campus stops 1 and 2: 232, 232-1, 523<small>Stops 3 and 4: 410, 410-1, 503, 653, 706, Express 2, Buk-gu 4</small>'),
-           ('Map search', '<span lang="ko">대구삼성창조캠퍼스</span>')],
-    pl_a=[('visit.html#way', 'Map and transport details'), ('visit.html#layout', 'Floor plan')],
+    ft_lead='Gosan Nongak was designated Daegu Intangible Cultural Heritage No. 1 in 1984. It is the nongak (farmers’ performance) that the five hamlets of Daeheung-dong, Suseong-gu have performed at the village rite on the first full moon of the lunar year. Segments unique to it, such as Odong Nori and Dakjjotgi, are passed on.',
+    ft_dl=[('Designation', 'Daegu Intangible Cultural Heritage No. 1'), ('Area of transmission', 'Daeheung-dong, Suseong-gu, Daegu'), ('Holder', 'Hwang Seonu')],
+    ft_alt='The holder of Gosan Nongak wearing a sangmo hat and playing the kkwaenggwari (small gong)', ft_cap1='Holder of Gosan Nongak', ft_cap2='',
+    ft_a=[('heritage/gosan-nongak.html', 'About Gosan Nongak'), ('heritage/gosan-nongak.html#learn', 'Classes and inquiries')],
+    md_h='Order of performance', md_own='Unique to Gosan Nongak',
+    pl_h='Facilities and directions', pl_sub='시설과 오시는 길', pl_alt='Ivy-covered front wall with the Center’s name', pl_cap1='Front of the Center', pl_cap2='',
+    facts=[('Address', '<span class="addr"><span data-addr>Dormitory E-dong, Daegu Samsung Creative Campus, 51 Hoam-ro, Buk-gu, Daegu</span><button class="copy" type="button" data-copy data-ok="Copied">Copy address</button></span><small>Office: Room 102, E-dong</small>'),
+           ('Size', '1st and 2nd floors, 1,693 m²'), ('Facilities', 'Workshops, performing arts rooms, lecture room, permanent exhibition room'),
+           ('Subway', 'Line 1, Daegu Station: about 17 minutes on foot<small>Line 3, Buk-gu Office Station, Exit 1: bus 232 or 523 from the <span lang="ko">북구청건너</span> stop (opposite Buk-gu Office)</small>'),
+           ('Bus', 'Daegu Samsung Creative Campus 1 and 2 stops: 232, 232-1, 523<small>Daegu Samsung Creative Campus 3 and 4 stops: 410, 410-1, 503, 653, 706, Express 2, Buk-gu 4</small>'),
+           ('By car', 'Navigation search term: <span lang="ko">대구삼성창조캠퍼스</span> (Daegu Samsung Creative Campus)')],
+    pl_a=[('visit.html#way', 'Map and directions'), ('visit.html#layout', 'Floor plan')],
     rooms=[('r103.webp', 'Room 103', 'Exhibition and Performance Room'), ('somok.webp', 'Room 104', 'Somokjang'), ('jeonsi.webp', 'Room 204', 'Exhibition room')],
-    f_h=['Visit', 'Contact'], f_visit=['Exhibition hall open daily 9:00–18:00, free', 'Closed on 1 January and during the Lunar New Year and Chuseok holidays'],
-    f_addr=['Dormitory Building E, Daegu Samsung Creative Campus, 51 Hoam-ro, Buk-gu, Daegu', '<a href="tel:+82533417755">+82-53-341-7755</a>'],
-    sns=['YouTube', 'Instagram'], ext='opens in a new window',
-    js=dict(open='Open now', until='until %s', pre='Opens at %s', post='Closed for today', shut='Closed today', days=['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], hall='Exhibition hall'),
+    f_h=['Visit', 'Contact'], f_visit=['Exhibition room: daily 9:00–18:00, free', 'Closed: January 1, Seollal (Lunar New Year) holidays, Chuseok holidays'],
+    f_addr=['Dormitory E-dong, Daegu Samsung Creative Campus, 51 Hoam-ro, Buk-gu, Daegu', '<a href="tel:+82533417755">+82-53-341-7755</a>'],
+    sns=['YouTube', 'Instagram'], ext='opens in a new tab',
+    js=dict(open='Open now', until='until %s', pre='Opens at %s', post='Closed for today', shut='Closed today', days=['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], hall='Exhibition room'),
 )
 
 
@@ -191,11 +193,11 @@ def build(T):
             alt = T['who'][who] % nm
             th = ''.join('<img src="%s%s" alt="%s" width="%d" height="360" loading="lazy" decoding="async">' % (img, s, alt if i == 0 else '', 360 // len(ims)) for i, s in enumerate(ims))
             if ko:
-                names = '<b>%s</b><small lang="en">%s, %s</small>' % (kn, rn, gl[0].lower() + gl[1:])
+                names = '<b>%s</b><small lang="en">%s (%s)</small>' % (kn, rn, gl)
             else:
-                names = '<b>%s</b><small><span lang="ko">%s</span>, %s</small>' % (rn, kn, gl[0].lower() + gl[1:])
+                names = '<b>%s</b><small>%s, <span lang="ko">%s</span></small>' % (rn, gl, kn)
             ds = '<i class="mk%s"></i>%s' % (' n' if lv == 'N' else '', T.get('lvs', T['lv'])[lv])
-            data = ' data-n="%s" data-d="%s" data-g="%s" data-im="%s" data-fill="%d"' % (nm, T['lv'][lv], (rn + ', ' + gl[0].lower() + gl[1:]) if ko else kn, '|'.join(img + s for s in ims), 0 if 'her-cut' in ims[0] else 1)
+            data = ' data-n="%s" data-d="%s" data-g="%s" data-im="%s" data-fill="%d"' % (nm, T['lv'][lv], ('%s (%s)' % (rn, gl)) if ko else kn, '|'.join(img + s for s in ims), 0 if 'her-cut' in ims[0] else 1)
             inner = '<span class="th">%s</span><span class="nm">%s</span><span class="ds">%s</span>' % (th, names, ds)
             if page:
                 w('            <li class="row"%s><a class="row-in" href="%s">%s<span class="go">%s</span></a></li>' % (data, H + page, inner, T['more']))

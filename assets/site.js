@@ -76,7 +76,7 @@
 
     const msg = ko
       ? { required: "필수 입력 항목입니다.", choose: "필수 선택 항목입니다.", email: "전자우편 주소 형식 확인 필요 (예: name@example.com)", tel: "전화번호 형식 확인 필요 (예: 010-1234-5678)", people: "1명 이상 입력", consent: "개인정보 수집·이용 동의 필요" }
-      : { required: "Please fill this in.", choose: "Please choose one.", email: "Check the email format, e.g. name@example.com", tel: "Use digits, spaces, + and - only.", people: "Enter 1 or more.", consent: "Please agree to the use of your personal information to apply." };
+      : { required: "Please fill this in.", choose: "Please choose one.", email: "Check the email format, e.g. name@example.com", tel: "Use digits, spaces, + and - only.", people: "Enter 1 or more.", consent: "Consent to the collection and use of personal information is required." };
 
     const check = (el) => {
       let text = "";
@@ -107,9 +107,9 @@
         [ko ? "연락처" : "Phone", data.get("tel")],
         [ko ? "전자우편" : "Email", data.get("email") || "-"],
         [ko ? "희망 날짜" : "Preferred date", data.get("date") || "-"],
-        [ko ? "인원" : "People", data.get("people")],
-        [ko ? "학교·단체 이름" : "Group", data.get("group") || "-"],
-        [ko ? "진행 언어" : "Language", data.get("language")],
+        [ko ? "인원" : "Number of people", data.get("people")],
+        [ko ? "학교·단체 이름" : "School or group name", data.get("group") || "-"],
+        [ko ? "진행 언어" : "Session language", data.get("language")],
         [ko ? "문의 내용" : "Message", data.get("note") || "-"],
       ];
       let state = "def";

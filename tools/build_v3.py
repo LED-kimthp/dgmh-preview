@@ -10,8 +10,8 @@ V = '1229a'
 X = {
     'ko': dict(cta=[('#heritage', '20종목 보기'), ('#place', '오시는 길')], free=('관람료', '무료'), lvs={'N': '국가', 'C': '대구광역시'},
                hall='전시실 매일 9:00~18:00', h1=('대구광역시', ['무형유산', '전수교육관']), band='국가·대구광역시 무형유산 20종목'),
-    'en': dict(cta=[('#heritage', 'See the 20 elements'), ('#place', 'Getting here')], free=('Admission', 'Free'), lvs={'N': 'National', 'C': 'Daegu Metropolitan City'},
-               hall='Exhibition hall daily 9:00–18:00', h1=('Daegu', ['Intangible', 'Cultural Heritage', 'Training Center']), band='The 20 designated elements'),
+    'en': dict(cta=[('#heritage', 'See the 20 items'), ('#place', 'Getting here')], free=('Admission', 'Free'), lvs={'N': 'National', 'C': 'Daegu'},
+               hall='Exhibition room daily 9:00–18:00', h1=('Daegu', ['Intangible', 'Cultural Heritage', 'Training Center']), band='National and Daegu Intangible Cultural Heritage: 20 items'),
 }
 ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 6l6 6-6 6"/></svg>'
 
@@ -75,7 +75,7 @@ def build(T):
     w('        </div>\n      </div>\n      <ul class="tiles">')
     for slug, kn, ro, gl, lv, kind, ims, who, page in ITEMS:
         nm = kn if ko else ro
-        sub = ro if ko else '<span lang="ko">%s</span>, %s' % (kn, gl[0].lower() + gl[1:])
+        sub = ro if ko else '%s, <span lang="ko">%s</span>' % (gl, kn)
         cut = ims[0].startswith('her-cut/')
         pic = '<span class="pic%s">%s</span>' % (' cut' if cut else ' rnd', ''.join('<img src="%s%s" alt="" width="%d" height="360" loading="lazy" decoding="async">' % (img, s, 360 // len(ims)) for s in ims))
         inner = '<span class="tx"><b>%s</b><small>%s</small></span>%s<span class="lv%s">%s</span>' % (nm, sub, pic, ' n' if lv == 'N' else '', C['lvs'][lv])

@@ -20,9 +20,9 @@ KO = dict(lang='ko', t={'202': '예능1실', '203': '예능2실'}, f1='1층 평�
           label='대구광역시 무형유산 전수교육관 %s. 호실: %s',
           n={'201': ['조각장', '대고장'], '202': ['판소리 심청가', '동부민요', '영제시조', '가곡'], '203': ['판소리 흥보가', '살풀이춤', '수건춤'], '204': ['전시실'],
              '102': ['사무실'], '103': ['기획전시 공연실'], '104': ['창호장', '소목장'], '105': ['모필장'], '106': ['단청장']})
-EN = dict(lang='en', t={'202': 'Performing Arts Room 1', '203': 'Performing Arts Room 2'}, f1='1F plan', f2='2F plan', hall='Corridor', door='Entrance', wc='WC', wca='Accessible WC', unit='Unit: mm', room='Room %s', up='UP', dn='DN',
+EN = dict(lang='en', t={'202': 'Performing Arts Room 1', '203': 'Performing Arts Room 2'}, f1='1st floor plan', f2='2nd floor plan', hall='Corridor', door='Entrance', wc='WC', wca='Accessible WC', unit='Unit: mm', room='Room %s', up='UP', dn='DN',
           label='Daegu Intangible Cultural Heritage Training Center, %s. Rooms: %s',
-          n={'201': ['Jogakjang', 'Daegojang'], '202': ['Pansori Simcheong-ga', 'Dongbu Minyo', 'Yeongje Sijo', 'Gagok'], '203': ['Pansori Heungbo-ga', 'Salpurichum', 'Sugeonchum'], '204': ['Exhibition room'],
+          n={'201': ['Jogakjang', 'Daegojang'], '202': ['Pansori Simcheongga', 'Dongbu Minyo', 'Yeongje Sijo', 'Gagok'], '203': ['Pansori Heungboga', 'Salpurichum', 'Sugeonchum'], '204': ['Exhibition Room'],
              '102': ['Office'], '103': ['Exhibition and Performance Room'], '104': ['Changhojang', 'Somokjang'], '105': ['Mopiljang'], '106': ['Dancheongjang']})
 
 
