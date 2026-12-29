@@ -191,7 +191,7 @@ def dims(P, y):
 def svg_h(T):
     S = 1000 / L
     W, H = 1040, 442
-    out = ['<svg class="plan plan-h" viewBox="0 0 %d %d" role="group" aria-label="%s">' % (W, H, T['label'] % (T['f2'] + ' · ' + T['f1'], '201–204, 102–106'))]
+    out = ['<svg class="plan plan-h" viewBox="0 0 %d %d" role="group" aria-label="%s">' % (W, H, T['label'] % (T['f2'] + ', ' + T['f1'], '201~204, 102~106' if T['lang'] == 'ko' else '201–204, 102–106'))]
     out.append('<defs><pattern id="pl-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" class="pl-hatchl"/></pattern></defs>')
 
     def lay_up(P, no, a, b, y0, cx, cy, names, T):
