@@ -1553,7 +1553,10 @@ h2.ri:not(.in)::before { transform: scaleX(0); }
 .greet-vow p { margin: 0; }
 .gv-h { font: 700 1.1875rem/1.55 var(--serif); letter-spacing: -.015em; color: var(--char); }
 .gv-n { color: var(--pine); }
-.greet-vow .gv-d { margin-top: .5rem; line-height: 1.85; color: #3a3c40; text-wrap: balance; }
+/* 세 다짐의 설명: 같은 글 폭에서 줄을 바꿔 세 항목이 같은 줄 수로 놓이게 (2026-12-29) */
+.greet-vow .gv-d { max-width: 27rem; margin-top: .5rem; line-height: 1.85; color: #3a3c40; }
+:lang(en) .greet-vow .gv-d { max-width: 44rem; text-wrap: balance; }
+@media (max-width: 480px) { .greet-vow .gv-d, :lang(en) .greet-vow .gv-d { max-width: 20.5rem; text-wrap: balance; } }
 @media (min-width: 901px) {
   .greet-doc { row-gap: 0; }
   .greet-doc > .greet { grid-column: 2; }
@@ -1565,7 +1568,7 @@ h2.ri:not(.in)::before { transform: scaleX(0); }
   .gv-n { grid-column: 1; grid-row: 1; font: 700 2.125rem/1.3 var(--serif); letter-spacing: -.035em; }
   .gv-c { display: none; }
   .gv-t { grid-column: 2; grid-row: 1; max-width: 44rem; font: 700 1.4375rem/1.5 var(--serif); letter-spacing: -.02em; color: var(--char); }
-  .greet-vow .gv-d { grid-column: 2; grid-row: 2; max-width: 44rem; margin-top: .7rem; }
+  .greet-vow .gv-d { grid-column: 2; grid-row: 2; margin-top: .7rem; }
   :lang(en) .gv-n { font-size: 1.75rem; letter-spacing: -.015em; }
 }
 
@@ -1682,7 +1685,7 @@ html[lang="en"] .plan .pl-name { font-size: 10.5px; }
 /* 선이 칸에 닿는 자리 */
 .orgc h3::before { content: ""; position: absolute; left: 50%; top: -1px; box-sizing: border-box; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border: 1.5px solid var(--ln); border-radius: 50%; background: #fff; transition: background-color .25s, border-color .25s; }
 .orgc-teams ul { margin: 0; padding: .45rem 1.1rem .6rem; list-style: none; }
-.orgc-teams ul li { padding: .5rem .1rem; font-size: .9688rem; line-height: 1.55; }
+.orgc-teams ul li { padding: .5rem .1rem; font-size: .9688rem; line-height: 1.55; text-align: center; text-wrap: balance; }
 .orgc-teams ul li + li { border-top: 1px dotted #d3cebf; }
 /* 담당 칸에 올리면 법인에서 그 담당까지 이어지는 길을 짚음 */
 @media (hover: hover) and (min-width: 641px) {
@@ -1717,7 +1720,7 @@ html[lang="en"] .plan .pl-name { font-size: 10.5px; }
 .orgc.anim.in .orgc-teams > li, .orgc.anim.in .orgc-teams > li::before { --d: 1.2s; }
 .orgc.anim.in .orgc-teams > li:nth-child(2), .orgc.anim.in .orgc-teams > li:nth-child(2)::before { --d: 1.3s; }
 .orgc.anim.in .orgc-teams > li:nth-child(3), .orgc.anim.in .orgc-teams > li:nth-child(3)::before { --d: 1.4s; }
-@media (max-width: 640px) {
+@media (max-width: 720px) {
   .orgc { --gap: 1.5rem; padding: 0; border: 0; border-radius: 0; background: none; }
   .orgc .orgc-top { width: 100%; font-size: 1.125rem; }
   .orgc-mid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 1.25rem; row-gap: 1.1rem; align-items: stretch; }
