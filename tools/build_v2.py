@@ -2,7 +2,7 @@
 # 실행: python -X utf8 tools/build_v2.py
 import io, os
 
-V = '1222b'
+V = '1229a'
 
 # (슬러그, 국문, 로마자, 영문 풀이, 지정 N=국가 C=대구광역시, 갈래, 사진들, 사진 속 인물, 종목 페이지)
 ITEMS = [

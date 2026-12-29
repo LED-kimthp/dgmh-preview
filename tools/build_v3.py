@@ -5,7 +5,7 @@ import io, os, sys, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_v2 import ITEMS, KINDS, MADANG, KO, EN
 
-V = '1222c1'
+V = '1229a'
 
 X = {
     'ko': dict(cta=[('#heritage', '20종목 보기'), ('#place', '오시는 길')], free=('관람료', '무료'), lvs={'N': '국가', 'C': '대구광역시'},

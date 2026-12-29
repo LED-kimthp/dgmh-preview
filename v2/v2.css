@@ -326,3 +326,14 @@ a.row-in .go { padding-bottom: .15em; border-bottom: 1px solid currentColor; }
   .vt { writing-mode: horizontal-tb; font-size: 18pt; border: 0; padding: 0; margin-bottom: .6rem; }
   .vt::before { display: none; }
 }
+
+/* 운영 법인 로고 (2026-12-29) */
+.h-brand { grid-template-columns: auto auto; justify-content: start; align-items: center; column-gap: .85rem; row-gap: 0; }
+.h-brand::before { content: ""; grid-row: 1 / span 2; width: 4.5rem; height: 2.3rem; background: url(../assets/img/op-mark.png) center / contain no-repeat; }
+.h-brand b { align-self: end; } .h-brand small { align-self: start; }
+.f-name::before { content: ""; display: block; width: 15.25rem; height: 3.4rem; margin-bottom: 1.25rem; border-radius: 2px; background: #fff url(../assets/img/op-logo.png) center / auto 2.05rem no-repeat; }
+@media (max-width: 68rem) { .h-brand b { grid-row: 1 / span 2; align-self: center; } }
+@media (max-width: 30rem) { .h-brand { column-gap: .5rem; } .h-brand::before { width: 3rem; height: 1.55rem; } .h-brand b { font-size: .95rem; } }
+@media (max-width: 30rem) { html[lang="en"] .h-brand::before { display: none; } }
+@media (max-width: 23.5rem) { .h-brand::before { display: none; } }
+.h-menu, .h-lang { flex: none; white-space: nowrap; }

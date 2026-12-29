@@ -1793,3 +1793,18 @@ html[lang="en"] .plan .pl-name { font-size: 10.5px; }
 /* 머리띠 기관명: 국문과 영문 두 줄의 폭을 같게 맞춤 (2026-12-29) */
 html[lang="ko"] .brand b { letter-spacing: .04em; }
 html[lang="ko"] .brand small { margin-top: .12rem; font-size: .65625rem; letter-spacing: .005em; white-space: nowrap; }
+
+/* 개요 표 안의 작은 이동 링크 (2026-12-29) */
+.info-more { display: inline-block; margin-left: .6rem; padding: .05rem .55rem; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(61,92,66,.35); font-size: .8125rem; font-weight: 600; color: var(--pine-dark); text-decoration: none; white-space: nowrap; }
+.info-more::after { content: " \203A"; }
+.info-more:hover { background: var(--pine); box-shadow: none; color: #fff; }
+
+/* 운영 법인 로고 (2026-12-29): 머리띠에는 심벌을 바탕 없이, 아래쪽에는 가로형 로고를 흰 바탕에 */
+.brand { display: grid; grid-template-columns: auto auto; justify-content: start; align-items: center; column-gap: .8rem; }
+.brand::before { content: ""; grid-row: 1 / span 2; width: 4.6rem; height: 2.35rem; background: url(img/op-mark.png) center / contain no-repeat; }
+.brand b { align-self: end; } .brand small { align-self: start; }
+@media (max-width: 1100px) { .brand b { grid-row: 1 / span 2; align-self: center; } }
+@media (max-width: 1100px) { .brand { column-gap: .65rem; } .brand::before { width: 3.9rem; height: 2rem; } .brand b { line-height: 1.25; white-space: normal; } html[lang="ko"] .brand b { letter-spacing: -.01em; } }
+@media (min-width: 821px) and (max-width: 920px) { .brand::before { display: none; } html[lang="ko"] .brand b { max-width: 9.7em; } }
+.site-foot .wrap::before { content: ""; grid-column: 1 / -1; justify-self: start; width: 15.25rem; height: 3.4rem; border-radius: 3px; background: #fff url(img/op-logo.png) center / auto 2.05rem no-repeat; }
+@media print { .brand::before, .site-foot .wrap::before { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }

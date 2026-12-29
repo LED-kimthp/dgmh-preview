@@ -254,3 +254,9 @@ svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-widt
   .h, .skip, .band, .flt, .btn, .copy, .badge { display: none !important; }
   .hero, .ft, .f { background: none; color: #000; }
 }
+
+/* 운영 법인 로고 (2026-12-29) */
+.h-brand { display: flex; align-items: center; gap: .7rem; }
+.h-brand::before { content: ""; flex: none; width: 4rem; height: 2.05rem; background: url(../assets/img/op-mark.png) center / contain no-repeat; }
+.f-name::before { content: ""; display: block; width: 15.25rem; height: 3.4rem; margin-bottom: 1.6rem; border-radius: .85rem; background: #fff url(../assets/img/op-logo.png) center / auto 2.05rem no-repeat; }
+@media (max-width: 30rem) { .h-brand { gap: .5rem; } .h-brand::before { width: 3.1rem; height: 1.6rem; } html[lang="en"] .h-brand::before { display: none; } }
