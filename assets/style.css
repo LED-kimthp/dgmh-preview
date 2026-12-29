@@ -1730,7 +1730,9 @@ html[lang="en"] .plan .pl-name { font-size: 10.5px; }
   .orgc-teams::before, .orgc-teams::after, .orgc-teams > li::before, .orgc h3::before { display: none; }
   .orgc-teams > li { display: block; border: 0; border-radius: 0; }
   .orgc-teams > li + li { border-top: 1px solid #d9d5c8; }
-  .orgc h3 { display: block; border-radius: 0; padding-left: 1.2rem; text-align: left; }
+  .orgc h3 { display: block; border-radius: 0; }
+  .orgc-teams ul { padding: .45rem 1.2rem .6rem; }
+  .orgc-teams ul li { padding: .55rem .1rem; text-align: center; text-wrap: balance; }
   .orgc.anim .orgc-mid::after { transform: scaleY(0); }
   .orgc.anim.in .orgc-mid::after { --d: .5s; transition-duration: .7s; }
   .orgc.anim .orgc-teams { opacity: 0; transform: translateY(12px); }
