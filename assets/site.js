@@ -430,3 +430,42 @@ document.querySelectorAll(".timeline").forEach((t) => { if ([...t.querySelectorA
   }), { rootMargin: "0px 0px -10% 0px", threshold: 0.2 });
   io.observe(oc);
 })();
+
+/* 배치도 팝업: 개요 표의 '배치도' 단추. 쪽을 넘기지 않고 관람 안내의 배치도를 가져와 그 자리에 띄움.
+   가져오지 못하면 원래대로 관람 안내로 이동 */
+(() => {
+  const SEL = 'a[data-pop="plan"]';
+  if (!document.querySelector(SEL) || !("HTMLDialogElement" in window) || !("DOMParser" in window)) return;
+  const en = document.documentElement.lang === "en", root = document.documentElement;
+  let dlg, body, last, loaded = null;
+  const load = (href) => loaded || (loaded = fetch(href.split("#")[0])
+    .then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then((t) => { const p = new DOMParser().parseFromString(t, "text/html").querySelector("#layout .plan-paper"); if (!p) throw new Error("no plan"); return p; })
+    .catch((e) => { loaded = null; throw e; }));
+  const build = () => {
+    dlg = document.createElement("dialog"); dlg.className = "plan-pop"; dlg.setAttribute("aria-labelledby", "plan-pop-h");
+    dlg.innerHTML = '<div class="plan-pop-in"><header><h2 id="plan-pop-h">' + (en ? "Floor plan" : "교육관 배치도") + '</h2><button type="button" class="plan-pop-x" aria-label="' + (en ? "Close" : "닫기") + '"></button></header><div class="plan-pop-body"></div></div>';
+    document.body.appendChild(dlg); body = dlg.querySelector(".plan-pop-body");
+    dlg.querySelector(".plan-pop-x").addEventListener("click", () => dlg.close());
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener("close", () => { root.classList.remove("pop-open"); document.body.style.paddingRight = ""; if (last) last.focus({ preventScroll: true }); });
+    const set = (no) => body.querySelectorAll("[data-room]").forEach((el) => el.classList.toggle("on", !!no && el.dataset.room === no));
+    body.addEventListener("pointerover", (e) => { const el = e.target.closest("[data-room]"); set(el ? el.dataset.room : ""); });
+    body.addEventListener("pointerleave", () => set(""));
+    body.addEventListener("focusin", (e) => { const el = e.target.closest("[data-room]"); if (el) set(el.dataset.room); });
+    body.addEventListener("click", (e) => { const el = e.target.closest("[data-room]"); if (el) set(el.dataset.room); });
+  };
+  const warm = (e) => { const a = e.target.closest && e.target.closest(SEL); if (a) load(a.href).catch(() => {}); };
+  document.addEventListener("pointerover", warm); document.addEventListener("focusin", warm); document.addEventListener("touchstart", warm, { passive: true });
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest(SEL); if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault(); last = a;
+    load(a.href).then((p) => {
+      if (!dlg) build();
+      if (!body.firstChild) body.appendChild(document.importNode(p, true));
+      if (dlg.open) return;
+      document.body.style.paddingRight = (window.innerWidth - root.clientWidth) + "px"; root.classList.add("pop-open");
+      dlg.showModal(); body.scrollTop = 0;
+    }).catch(() => { location.href = a.href; });
+  });
+})();
