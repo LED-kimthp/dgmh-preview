@@ -39,10 +39,10 @@ MADANG = [
 KO = dict(
     lang='ko', root='../', home='../', other='en/index.html', title='대구광역시 무형유산 전수교육관',
     desc='국가·대구광역시 무형유산 20종목의 전수교육, 상설 전시, 단체 체험, 시설 사용 안내.',
-    skip='본문 바로가기', name='대구광역시 무형유산 전수교육관', name2='Daegu Metropolitan City Intangible Cultural Heritage Training Center',
+    skip='본문 바로가기', name='대구광역시 무형유산 전수교육관', name2='Daegu Intangible Cultural Heritage Training Center',
     nav=[('#heritage', '대구광역시 무형유산'), ('learn.html', '배우기·체험'), ('visit.html', '관람 안내'), ('about.html', '기관 소개'), ('board/notice.html', '알림마당')],
     menu='메뉴', navl='주 메뉴', langl='언어',
-    lead='국가·대구광역시 무형유산 20종목의 기·예능을 이곳에서 전승합니다.',
+    lead='국가·대구광역시 무형유산 20종목의 기·예능을 전승하는 곳입니다.',
     today=[('전시실', '<span class="t-big">매일 9:00~18:00</span>'), ('관람료', '무료'), ('휴관', '매년 1월 1일, 설날 연휴, 추석 연휴'), ('전화', '<a class="lk" href="tel:+82533417755">053-341-7755</a> <small>평일 9:00~18:00</small>')],
     photo_alt='유리 정면에 기관 이름이 붙은 전수교육관 건물과 담쟁이로 덮인 옆면', cap1='대구광역시 무형유산 전수교육관 정면', cap2='대구삼성창조캠퍼스 기숙사 E동',
     reg_h='국가·대구광역시 무형유산 20종목', reg_sub='Twenty designated elements of intangible cultural heritage', flt_l='종목 분류',
@@ -72,9 +72,9 @@ KO = dict(
     js=dict(open='관람 가능', until='%s까지', pre='%s 개관', post='관람 시간 종료', shut='휴관', days=['일', '월', '화', '수', '목', '금', '토'], hall='전시실'),
 )
 EN = dict(
-    lang='en', root='../../', home='../../en/', other='../index.html', title='Daegu Metropolitan City Intangible Cultural Heritage Training Center',
+    lang='en', root='../../', home='../../en/', other='../index.html', title='Daegu Intangible Cultural Heritage Training Center',
     desc='Classes, a permanent exhibition, group experiences and room hire for 20 elements of intangible cultural heritage designated nationally and by Daegu Metropolitan City.',
-    skip='Skip to content', name='Daegu Metropolitan City Intangible Cultural Heritage Training Center', name2='대구광역시 무형유산 전수교육관',
+    skip='Skip to content', name='Daegu Intangible Cultural Heritage Training Center', name2='대구광역시 무형유산 전수교육관',
     nav=[('#heritage', 'Heritage'), ('learn.html', 'Classes'), ('visit.html', 'Visit'), ('about.html', 'About')],
     menu='Menu', navl='Main menu', langl='Language',
     lead='Twenty traditional crafts and performing arts are taught here by their holders, the practitioners officially recognised to pass them on. The exhibition hall is free.',
@@ -147,7 +147,7 @@ def build(T):
         w('          <p class="hero-en" lang="en">%s</p>' % T['name2'])
         w('          <p class="hero-lead">%s</p>' % T['lead'])
     else:
-        w('          <h1 id="hero-h" class="hero-h1"><small>Daegu Metropolitan City</small>Intangible Cultural Heritage Training Center</h1>')
+        w('          <h1 id="hero-h" class="hero-h1"><small>Daegu</small>Intangible Cultural Heritage Training Center</h1>')
         w('          <p class="hero-lead en">%s</p>' % T['lead'])
     w('        </div>\n        <dl class="today">')
     for i, (dt, dd) in enumerate(T['today']):

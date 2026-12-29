@@ -1650,19 +1650,19 @@ html[lang="en"] .plan .pl-name { font-size: 10.5px; }
 }
 @media (prefers-reduced-motion: reduce) { .plan .pl-room .pl-fill { transition: none; } }
 
-/* 조직도 (2026-12-29): 도면 종이 위에 그림. 선은 가상 요소. 좁은 화면에서는 세 담당을 한 묶음으로 */
+/* 조직도 (2026-12-29): 도면 종이 위에 그림. 선은 가상 요소. 좁은 화면에서는 세 담당을 한 묶음으로. 글자는 본문 글꼴 한 가지 */
 .orgc { --ln: #a4b0a6; --hi: var(--gold); --gap: 2.125rem; --cg: 1rem; display: grid; justify-items: center; max-width: 49.5rem; padding: 2.5rem 1.75rem 2.125rem; border: 1px solid #ddd8c8; border-radius: 4px; background-color: #fcfbf7;
   background-image: linear-gradient(rgba(39,51,43,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(39,51,43,.04) 1px, transparent 1px); background-size: 24px 24px; background-position: -1px -1px; }
 .orgc-top, .orgc-head, .orgc-side { position: relative; margin: 0; text-align: center; border-radius: 8px; text-wrap: balance; }
 /* 현판처럼 안쪽에 가는 줄을 한 번 더 */
-.orgc .orgc-top { min-width: min(100%, 17.5rem); margin-bottom: var(--gap); padding: 1.05rem 2.1rem; background: var(--char); color: #fff; font: 700 1.25rem/1.4 var(--serif); letter-spacing: -.01em; box-shadow: inset 0 0 0 4px var(--char), inset 0 0 0 5px rgba(255,255,255,.2); transition: box-shadow .25s; }
+.orgc .orgc-top { min-width: min(100%, 17.5rem); margin-bottom: var(--gap); padding: 1.05rem 2.1rem; background: var(--char); color: #fff; font: 700 1.1875rem/1.4 var(--sans); letter-spacing: -.005em; box-shadow: inset 0 0 0 4px var(--char), inset 0 0 0 5px rgba(255,255,255,.2); transition: box-shadow .25s; }
 .orgc-top::after, .orgc-head::after, .orgc-teams > li::before { content: ""; position: absolute; left: 50%; width: 1.5px; margin-left: -.75px; height: var(--gap); background: var(--ln); transform-origin: 50% 0; transition: background-color .25s, box-shadow .25s; }
 .orgc-top::after, .orgc-head::after { top: 100%; }
 .orgc-mid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; column-gap: var(--gap); width: 100%; margin-bottom: var(--gap); }
 /* 사무총장에서 내려온 선이 가로선과 만나는 자리 */
 .orgc-mid::after { content: ""; position: absolute; z-index: 1; left: 50%; top: calc(100% + var(--gap)); width: 7px; height: 7px; margin: -2.75px 0 0 -3.5px; border-radius: 50%; background: var(--pine); transition: background-color .25s; }
 .orgc-head { min-width: 15.5rem; padding: 1rem 1.9rem 1.1rem; background: var(--pine); color: #fff; box-shadow: inset 0 0 0 4px var(--pine), inset 0 0 0 5px rgba(255,255,255,.26), 0 10px 20px -14px rgba(47,74,53,.7); transition: box-shadow .25s; }
-.orgc-head b { display: block; font: 700 1.4375rem/1.4 var(--serif); letter-spacing: .06em; }
+.orgc-head b { display: block; font: 700 1.375rem/1.4 var(--sans); letter-spacing: .04em; }
 .orgc-head span { display: block; margin-top: .15rem; font-size: .875rem; line-height: 1.5; opacity: .9; }
 .orgc-side { width: 100%; max-width: 12.5rem; padding: .75rem .9rem; background: #fff; border: 1px solid var(--pine); color: var(--pine-dark); font: 600 1rem/1.5 var(--sans); }
 .orgc-side span { white-space: nowrap; }
@@ -1678,7 +1678,7 @@ html[lang="en"] .plan .pl-name { font-size: 10.5px; }
 .orgc-teams::after { left: 50%; right: calc((100% - 2 * var(--cg)) / 6); transform-origin: 0 50%; }
 .orgc-teams > li { position: relative; display: grid; grid-row: span 2; grid-template-rows: subgrid; border: 1px solid #d9d5c8; border-radius: 8px; background: #fff; transition: transform .3s var(--ease), box-shadow .3s, border-color .25s; }
 .orgc-teams > li::before { bottom: calc(100% + 1px); transition: background-color .25s, box-shadow .25s, height .3s var(--ease); }
-.orgc h3 { display: grid; align-items: center; margin: 0; padding: .8rem .9rem; border-bottom: 1px solid #e6e2d6; border-radius: 7px 7px 0 0; background: var(--beige); color: var(--pine-dark); font: 700 1.0938rem/1.5 var(--serif); letter-spacing: -.01em; text-align: center; transition: background-color .25s, color .25s, border-color .25s; }
+.orgc h3 { display: grid; align-items: center; margin: 0; padding: .8rem .9rem; border-bottom: 1px solid #e6e2d6; border-radius: 7px 7px 0 0; background: var(--beige); color: var(--pine-dark); font: 700 1.0625rem/1.5 var(--sans); letter-spacing: -.01em; text-align: center; transition: background-color .25s, color .25s, border-color .25s; }
 /* 선이 칸에 닿는 자리 */
 .orgc h3::before { content: ""; position: absolute; left: 50%; top: -1px; box-sizing: border-box; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border: 1.5px solid var(--ln); border-radius: 50%; background: #fff; transition: background-color .25s, border-color .25s; }
 .orgc-teams ul { margin: 0; padding: .45rem 1.1rem .6rem; list-style: none; }
@@ -1773,3 +1773,23 @@ html[lang="en"] .plan .pl-name { font-size: 10.5px; }
 .hc .hc-photo.hc-ph:not(.hc-full):not(.hc-top) { margin-top: 0; aspect-ratio: 1 / 1.15; }
 .hc .hc-photo.hc-ph:not(.hc-full):not(.hc-top) img { height: auto; aspect-ratio: 1; margin-top: 15%; }
 .hc .hc-photo.hc-ph:not(.hc-full):not(.hc-top)::before { top: 22%; }
+
+/* 아주 좁은 화면에서 긴 낱말(대구삼성창조캠퍼스 등)이 칸을 넘지 않게 (2026-12-29) */
+.info dd { min-width: 0; overflow-wrap: anywhere; }
+
+/* 좁은 화면: 약도 카드는 경로 안내 구간에서만 따라옴. 주소·전화·자가용 안내를 먼저 보이고 그 아래에 약도 (2026-12-29) */
+.way-osm { display: none; }
+@media (max-width: 900px) {
+  .way-grid { row-gap: 0; }
+  .way-info { display: contents; }
+  .way-addr { order: 1; } .way-map { order: 2; margin-top: 1.5rem; } .routes { order: 3; margin-top: 1rem; } .stops { order: 4; } .way-far { order: 5; } .way-osm { order: 6; }
+  /* 붙어 있을 때 머리띠와 카드 사이로 글이 비치지 않게 */
+  .way-map { top: calc(var(--head-h, 4rem) + .5rem); }
+  .way-map::before { content: ""; position: absolute; left: -1px; right: -1px; bottom: calc(100% - 14px); height: calc(.5rem + 16px); z-index: -1; background: var(--way-bg, #fff); pointer-events: none; }
+  .way-map .osm { display: none; }
+  .way-osm { display: block; margin: 1rem 0 0; font-size: .6875rem; color: var(--ink-faint); text-align: right; }
+}
+
+/* 머리띠 기관명: 국문과 영문 두 줄의 폭을 같게 맞춤 (2026-12-29) */
+html[lang="ko"] .brand b { letter-spacing: .04em; }
+html[lang="ko"] .brand small { margin-top: .12rem; font-size: .65625rem; letter-spacing: .005em; white-space: nowrap; }

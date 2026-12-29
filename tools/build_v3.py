@@ -11,7 +11,7 @@ X = {
     'ko': dict(cta=[('#heritage', '20종목 보기'), ('#place', '오시는 길')], free=('관람료', '무료'), lvs={'N': '국가', 'C': '대구광역시'},
                hall='전시실 매일 9:00~18:00', h1=('대구광역시', ['무형유산', '전수교육관']), band='국가·대구광역시 무형유산 20종목'),
     'en': dict(cta=[('#heritage', 'See the 20 elements'), ('#place', 'Getting here')], free=('Admission', 'Free'), lvs={'N': 'National', 'C': 'Daegu Metropolitan City'},
-               hall='Exhibition hall daily 9:00–18:00', h1=('Daegu Metropolitan City', ['Intangible', 'Cultural Heritage', 'Training Center']), band='The 20 designated elements'),
+               hall='Exhibition hall daily 9:00–18:00', h1=('Daegu', ['Intangible', 'Cultural Heritage', 'Training Center']), band='The 20 designated elements'),
 }
 ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 6l6 6-6 6"/></svg>'
 
