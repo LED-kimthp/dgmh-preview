@@ -1553,10 +1553,8 @@ h2.ri:not(.in)::before { transform: scaleX(0); }
 .greet-vow p { margin: 0; }
 .gv-h { font: 700 1.1875rem/1.55 var(--serif); letter-spacing: -.015em; color: var(--char); }
 .gv-n { color: var(--pine); }
-/* 세 다짐의 설명: 같은 글 폭에서 줄을 바꿔 세 항목이 같은 줄 수로 놓이게 (2026-12-29) */
-.greet-vow .gv-d { max-width: 27rem; margin-top: .5rem; line-height: 1.85; color: #3a3c40; }
-:lang(en) .greet-vow .gv-d { max-width: 44rem; text-wrap: balance; }
-@media (max-width: 480px) { .greet-vow .gv-d, :lang(en) .greet-vow .gv-d { max-width: 20.5rem; text-wrap: balance; } }
+/* 세 다짐의 설명: 아래 맺음 문단과 같은 글 폭으로 줄 끝까지 채움 (2026-12-29) */
+.greet-vow .gv-d { max-width: 44rem; margin-top: .5rem; line-height: 1.85; color: #3a3c40; text-wrap: pretty; }
 @media (min-width: 901px) {
   .greet-doc { row-gap: 0; }
   .greet-doc > .greet { grid-column: 2; }
