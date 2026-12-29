@@ -1806,5 +1806,20 @@ html[lang="ko"] .brand small { margin-top: .12rem; font-size: .65625rem; letter-
 @media (max-width: 1100px) { .brand b { grid-row: 1 / span 2; align-self: center; } }
 @media (max-width: 1100px) { .brand { column-gap: .65rem; } .brand::before { width: 3.9rem; height: 2rem; } .brand b { line-height: 1.25; white-space: normal; } html[lang="ko"] .brand b { letter-spacing: -.01em; } }
 @media (min-width: 821px) and (max-width: 920px) { .brand::before { display: none; } html[lang="ko"] .brand b { max-width: 9.7em; } }
-.site-foot .wrap::before { content: ""; grid-column: 1 / -1; justify-self: start; width: 15.25rem; height: 3.4rem; border-radius: 3px; background: #fff url(img/op-logo.png) center / auto 2.05rem no-repeat; }
-@media print { .brand::before, .site-foot .wrap::before { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
+@media print { .brand::before, .foot-op { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
+
+/* 하단 다시 짜기 (2026-12-29): 이름 / 관람 / 연락처 세 칸, 아래 줄에 운영 법인 로고와 SNS */
+.site-foot { padding: clamp(2.75rem, 5vw, 4rem) 0 1.75rem; }
+.site-foot .wrap { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1.15fr); gap: 2rem clamp(2rem, 5vw, 4.5rem); align-items: start; }
+.site-foot .foot-id b { margin: 0; font: 700 1.25rem/1.4 var(--serif); letter-spacing: .02em; }
+.foot-id span { display: block; margin-top: .35rem; font-size: .75rem; line-height: 1.5; color: #9c9ea6; letter-spacing: .01em; }
+.foot-h { position: relative; margin: .2rem 0 .8rem; padding-bottom: .6rem; border-bottom: 1px solid rgba(255,255,255,.14); font: 600 .8125rem/1.4 var(--sans); color: #ececee; letter-spacing: .06em; }
+.foot-h::after { content: ""; position: absolute; left: 0; bottom: -1px; width: 1.5rem; height: 1px; background: var(--gold); }
+.site-foot .foot-col p { margin: 0; line-height: 1.8; font-variant-numeric: tabular-nums; text-wrap: pretty; }
+.foot-col a { color: inherit; text-decoration: none; }
+.foot-col a:hover { color: #fff; text-decoration: underline; text-underline-offset: .2em; }
+.foot-base { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .9rem 1.5rem; margin-top: .5rem; padding-top: 1.25rem; border-top: 1px solid rgba(255,255,255,.14); }
+.foot-op { display: block; box-sizing: border-box; height: 2.75rem; width: auto; padding: .42rem .85rem; border-radius: 6px; background: #fff; }
+.foot-base .foot-sns { margin: 0; }
+@media (max-width: 900px) { .site-foot .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); } .foot-id { grid-column: 1 / -1; } }
+@media (max-width: 560px) { .site-foot .wrap { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; } .foot-base { margin-top: 0; } }
