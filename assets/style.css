@@ -1637,61 +1637,113 @@ main .btn:focus-visible, .bd-search input:focus-visible, .form :focus-visible { 
 .plan .pl-room.on .pl-name, .plan .pl-room:focus-visible .pl-name { font-weight: 700; }
 .plan .pl-vno { font: 700 13px/1 var(--serif); fill: var(--pine); }
 html[lang="en"] .plan .pl-name { font-size: 10.5px; }
+/* 좁은 화면: 세로로 세운 1층·2층을 나란히. 두 장의 폭 비율은 viewBox 폭과 같게 (배율이 같아야 함) */
 @media (max-width: 960px) {
-  .plan-paper { padding: 1rem .5rem; display: grid; gap: 1.25rem; }
-  .plan-h { display: none; } .plan-v { display: block; max-width: 24rem; margin-inline: auto; }
-  .plan .pl-name { font-size: 13px; } html[lang="en"] .plan .pl-name { font-size: 12.5px; }
-  .plan .pl-no { font-size: 12px; } .plan .pl-area { font-size: 9.5px; } .plan .pl-title { font-size: 15px; }
+  .plan-paper { padding: 1rem max(.25rem, calc((100% - 27rem) / 2)) .5rem; display: grid; grid-template-columns: 194fr 172fr; column-gap: clamp(.3rem, 3vw, 2.25rem); align-items: start; }
+  html[lang="en"] .plan-paper { grid-template-columns: 203fr 181fr; }
+  .plan-h { display: none; } .plan-v { display: block; }
+  .plan .pl-name { font-size: 14px; } html[lang="en"] .plan .pl-name { font-size: 12.5px; }
+  .plan .pl-room > .pl-name[text-anchor="middle"] { font-size: 13px; }
+  .plan .pl-vno { font-size: 14.5px; } html[lang="en"] .plan .pl-vno { font-size: 13px; }
+  .plan .pl-no { font-size: 13px; } .plan .pl-area { font-size: 10px; } .plan .pl-title { font-size: 15px; }
   .plan .pl-out { stroke-width: 2.6; } .plan .pl-in { stroke-width: 1.5; } .plan .pl-gap { stroke-width: 3.8; }
 }
 @media (prefers-reduced-motion: reduce) { .plan .pl-room .pl-fill { transition: none; } }
 
-/* 조직도 (2026-12-29): 선은 가상 요소로 그림. 좁은 화면에서는 세 담당을 한 묶음으로 */
-.orgc { --ln: #a3ada5; --gap: 2rem; display: grid; justify-items: center; max-width: 46rem; }
-.orgc-top, .orgc-head, .orgc-side { position: relative; margin: 0; text-align: center; border-radius: 10px; text-wrap: balance; }
-.orgc .orgc-top { min-width: min(100%, 17rem); margin-bottom: var(--gap); padding: .95rem 2rem; background: var(--char); color: #fff; font: 700 1.25rem/1.4 var(--serif); letter-spacing: -.01em; }
-.orgc-top::after, .orgc-head::after, .orgc-teams > li::before { content: ""; position: absolute; left: 50%; margin-left: -.75px; height: var(--gap); border-left: 1.5px solid var(--ln); }
+/* 조직도 (2026-12-29): 도면 종이 위에 그림. 선은 가상 요소. 좁은 화면에서는 세 담당을 한 묶음으로 */
+.orgc { --ln: #a4b0a6; --hi: var(--gold); --gap: 2.125rem; --cg: 1rem; display: grid; justify-items: center; max-width: 49.5rem; padding: 2.5rem 1.75rem 2.125rem; border: 1px solid #ddd8c8; border-radius: 4px; background-color: #fcfbf7;
+  background-image: linear-gradient(rgba(39,51,43,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(39,51,43,.04) 1px, transparent 1px); background-size: 24px 24px; background-position: -1px -1px; }
+.orgc-top, .orgc-head, .orgc-side { position: relative; margin: 0; text-align: center; border-radius: 8px; text-wrap: balance; }
+/* 현판처럼 안쪽에 가는 줄을 한 번 더 */
+.orgc .orgc-top { min-width: min(100%, 17.5rem); margin-bottom: var(--gap); padding: 1.05rem 2.1rem; background: var(--char); color: #fff; font: 700 1.25rem/1.4 var(--serif); letter-spacing: -.01em; box-shadow: inset 0 0 0 4px var(--char), inset 0 0 0 5px rgba(255,255,255,.2); transition: box-shadow .25s; }
+.orgc-top::after, .orgc-head::after, .orgc-teams > li::before { content: ""; position: absolute; left: 50%; width: 1.5px; margin-left: -.75px; height: var(--gap); background: var(--ln); transform-origin: 50% 0; transition: background-color .25s, box-shadow .25s; }
 .orgc-top::after, .orgc-head::after { top: 100%; }
 .orgc-mid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; column-gap: var(--gap); width: 100%; margin-bottom: var(--gap); }
-.orgc-head { min-width: 15rem; padding: .85rem 1.75rem .95rem; background: var(--pine); color: #fff; }
-.orgc-head b { display: block; font: 700 1.375rem/1.4 var(--serif); letter-spacing: .04em; }
-.orgc-head span { display: block; margin-top: .1rem; font-size: .875rem; line-height: 1.5; opacity: .9; }
-.orgc-side { width: 100%; max-width: 12.5rem; padding: .75rem .9rem; background: #fff; border: 1.5px solid var(--pine); color: var(--pine-dark); font: 600 1rem/1.5 var(--sans); }
+/* 사무총장에서 내려온 선이 가로선과 만나는 자리 */
+.orgc-mid::after { content: ""; position: absolute; z-index: 1; left: 50%; top: calc(100% + var(--gap)); width: 7px; height: 7px; margin: -2.75px 0 0 -3.5px; border-radius: 50%; background: var(--pine); transition: background-color .25s; }
+.orgc-head { min-width: 15.5rem; padding: 1rem 1.9rem 1.1rem; background: var(--pine); color: #fff; box-shadow: inset 0 0 0 4px var(--pine), inset 0 0 0 5px rgba(255,255,255,.26), 0 10px 20px -14px rgba(47,74,53,.7); transition: box-shadow .25s; }
+.orgc-head b { display: block; font: 700 1.4375rem/1.4 var(--serif); letter-spacing: .06em; }
+.orgc-head span { display: block; margin-top: .15rem; font-size: .875rem; line-height: 1.5; opacity: .9; }
+.orgc-side { width: 100%; max-width: 12.5rem; padding: .75rem .9rem; background: #fff; border: 1px solid var(--pine); color: var(--pine-dark); font: 600 1rem/1.5 var(--sans); }
 .orgc-side span { white-space: nowrap; }
 .orgc-side:first-child { justify-self: end; }
 .orgc-side:last-child { justify-self: start; }
-.orgc-side::after { content: ""; position: absolute; top: 50%; margin-top: -.75px; width: var(--gap); border-top: 1.5px solid var(--ln); }
-.orgc-side:first-child::after { left: calc(100% + 1.5px); }
-.orgc-side:last-child::after { right: calc(100% + 1.5px); }
-.orgc-teams { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto; gap: 0 1rem; width: 100%; margin: 0; padding: var(--gap) 0 0; list-style: none; }
-.orgc-teams::before { content: ""; position: absolute; top: 0; left: calc((100% - 2rem) / 6); right: calc((100% - 2rem) / 6); border-top: 1.5px solid var(--ln); }
-.orgc-teams > li { position: relative; display: grid; grid-row: span 2; grid-template-rows: subgrid; border: 1px solid #dcd8cc; border-radius: 10px; background: #fff; }
-.orgc-teams > li::before { bottom: calc(100% + 1px); }
-.orgc h3 { display: grid; align-items: center; margin: 0; padding: .7rem .9rem; border-bottom: 1px solid #ebe8e0; border-radius: 9px 9px 0 0; background: var(--beige); color: var(--pine-dark); font: 600 1.0625rem/1.5 var(--sans); letter-spacing: -.01em; text-align: center; }
-.orgc-teams ul { margin: 0; padding: .85rem 1rem 1rem 1.05rem; list-style: none; }
-.orgc-teams ul li { position: relative; padding-left: .8rem; font-size: .9688rem; line-height: 1.8; }
-.orgc-teams ul li::before { content: ""; position: absolute; left: 0; top: .82em; width: 4px; height: 4px; border-radius: 50%; background: var(--pine); opacity: .75; }
+.orgc-side::after { content: ""; position: absolute; top: 50%; margin-top: -.75px; width: var(--gap); height: 1.5px; background: var(--ln); }
+.orgc-side:first-child::after { left: calc(100% + 1px); transform-origin: 100% 50%; }
+.orgc-side:last-child::after { right: calc(100% + 1px); transform-origin: 0 50%; }
+.orgc-teams { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto; gap: 0 var(--cg); width: 100%; margin: 0; padding: var(--gap) 0 0; list-style: none; }
+/* 가로선은 가운데에서 왼쪽·오른쪽 두 토막 */
+.orgc-teams::before, .orgc-teams::after { content: ""; position: absolute; top: 0; height: 1.5px; background: var(--ln); transition: background-color .25s, box-shadow .25s; }
+.orgc-teams::before { left: calc((100% - 2 * var(--cg)) / 6); right: 50%; transform-origin: 100% 50%; }
+.orgc-teams::after { left: 50%; right: calc((100% - 2 * var(--cg)) / 6); transform-origin: 0 50%; }
+.orgc-teams > li { position: relative; display: grid; grid-row: span 2; grid-template-rows: subgrid; border: 1px solid #d9d5c8; border-radius: 8px; background: #fff; transition: transform .3s var(--ease), box-shadow .3s, border-color .25s; }
+.orgc-teams > li::before { bottom: calc(100% + 1px); transition: background-color .25s, box-shadow .25s, height .3s var(--ease); }
+.orgc h3 { display: grid; align-items: center; margin: 0; padding: .8rem .9rem; border-bottom: 1px solid #e6e2d6; border-radius: 7px 7px 0 0; background: var(--beige); color: var(--pine-dark); font: 700 1.0938rem/1.5 var(--serif); letter-spacing: -.01em; text-align: center; transition: background-color .25s, color .25s, border-color .25s; }
+/* 선이 칸에 닿는 자리 */
+.orgc h3::before { content: ""; position: absolute; left: 50%; top: -1px; box-sizing: border-box; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border: 1.5px solid var(--ln); border-radius: 50%; background: #fff; transition: background-color .25s, border-color .25s; }
+.orgc-teams ul { margin: 0; padding: .45rem 1.1rem .6rem; list-style: none; }
+.orgc-teams ul li { padding: .5rem .1rem; font-size: .9688rem; line-height: 1.55; }
+.orgc-teams ul li + li { border-top: 1px dotted #d3cebf; }
+/* 담당 칸에 올리면 법인에서 그 담당까지 이어지는 길을 짚음 */
+@media (hover: hover) and (min-width: 641px) {
+  .orgc-teams > li:hover { transform: translateY(-3px); border-color: var(--pine); box-shadow: 0 12px 22px -16px rgba(31,31,31,.5); }
+  .orgc-teams > li:hover::before { height: calc(var(--gap) - 3px); }
+  .orgc-teams > li:hover h3 { background: var(--pine); color: #fff; border-bottom-color: var(--pine); }
+  .orgc-teams > li:hover h3::before { border-color: var(--hi); background: var(--hi); }
+  .orgc-teams > li:hover::before, .orgc:has(.orgc-teams > li:hover) .orgc-top::after, .orgc:has(.orgc-teams > li:hover) .orgc-head::after,
+  .orgc-teams:has(> li:first-child:hover)::before, .orgc-teams:has(> li:last-child:hover)::after { background: var(--hi); box-shadow: 0 0 0 .5px var(--hi); }
+  .orgc:has(.orgc-teams > li:hover) .orgc-mid::after { background: var(--hi); }
+  .orgc:has(.orgc-teams > li:hover) .orgc-top { box-shadow: inset 0 0 0 4px var(--char), inset 0 0 0 5px rgba(224,168,62,.75); }
+  .orgc:has(.orgc-teams > li:hover) .orgc-head { box-shadow: inset 0 0 0 4px var(--pine), inset 0 0 0 5px rgba(224,168,62,.85), 0 10px 20px -14px rgba(47,74,53,.7); }
+}
+/* 화면에 들어오면 위에서부터 차례로 (site.js가 anim → in 을 붙였다가 끝나면 뗌) */
+.orgc.anim .orgc-top, .orgc.anim .orgc-head, .orgc.anim .orgc-side, .orgc.anim .orgc-teams > li { opacity: 0; }
+.orgc.anim .orgc-top { transform: translateY(-8px); }
+.orgc.anim .orgc-head { transform: scale(.96); }
+.orgc.anim .orgc-side:first-child { transform: translateX(12px); }
+.orgc.anim .orgc-side:last-child { transform: translateX(-12px); }
+.orgc.anim .orgc-teams > li { transform: translateY(12px); }
+.orgc.anim .orgc-top::after, .orgc.anim .orgc-head::after, .orgc.anim .orgc-teams > li::before { transform: scaleY(0); }
+.orgc.anim .orgc-side::after, .orgc.anim .orgc-teams::before, .orgc.anim .orgc-teams::after { transform: scaleX(0); }
+.orgc.anim .orgc-mid::after { transform: scale(0); }
+.orgc.anim.in .orgc-top, .orgc.anim.in .orgc-head, .orgc.anim.in .orgc-side, .orgc.anim.in .orgc-teams > li { opacity: 1; transform: none; transition: opacity .5s var(--ease) var(--d, 0s), transform .6s var(--ease) var(--d, 0s); }
+.orgc.anim.in .orgc-top::after, .orgc.anim.in .orgc-head::after, .orgc.anim.in .orgc-teams > li::before, .orgc.anim.in .orgc-side::after, .orgc.anim.in .orgc-teams::before, .orgc.anim.in .orgc-teams::after, .orgc.anim.in .orgc-mid::after { transform: none; transition: transform .34s var(--ease) var(--d, 0s); }
+.orgc.anim.in .orgc-top::after { --d: .24s; }
+.orgc.anim.in .orgc-head { --d: .4s; }
+.orgc.anim.in .orgc-side, .orgc.anim.in .orgc-side::after { --d: .68s; }
+.orgc.anim.in .orgc-head::after { --d: .7s; }
+.orgc.anim.in .orgc-mid::after, .orgc.anim.in .orgc-teams::before, .orgc.anim.in .orgc-teams::after { --d: .94s; }
+.orgc.anim.in .orgc-teams::before, .orgc.anim.in .orgc-teams::after { transition-duration: .42s; }
+.orgc.anim.in .orgc-teams > li, .orgc.anim.in .orgc-teams > li::before { --d: 1.2s; }
+.orgc.anim.in .orgc-teams > li:nth-child(2), .orgc.anim.in .orgc-teams > li:nth-child(2)::before { --d: 1.3s; }
+.orgc.anim.in .orgc-teams > li:nth-child(3), .orgc.anim.in .orgc-teams > li:nth-child(3)::before { --d: 1.4s; }
 @media (max-width: 640px) {
-  .orgc { --gap: 1.5rem; }
+  .orgc { --gap: 1.5rem; padding: 0; border: 0; border-radius: 0; background: none; }
   .orgc .orgc-top { width: 100%; font-size: 1.125rem; }
   .orgc-mid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 1.25rem; row-gap: 1.1rem; align-items: stretch; }
-  .orgc-mid::after { content: ""; position: absolute; left: 50%; margin-left: -.75px; top: 1rem; bottom: calc(-1 * var(--gap)); border-left: 1.5px solid var(--ln); }
+  .orgc-mid::after { z-index: 0; top: 1rem; bottom: calc(-1 * var(--gap)); width: 1.5px; height: auto; margin: 0 0 0 -.75px; border-radius: 0; background: var(--ln); transform-origin: 50% 0; }
   .orgc-head { grid-column: 1 / -1; grid-row: 1; z-index: 1; }
   .orgc-head::after { display: none; }
   .orgc-side { display: grid; align-items: center; max-width: none; padding: .65rem .5rem; font-size: .9375rem; z-index: 1; }
   .orgc-side::after { width: .625rem; }
-  .orgc-teams { display: block; padding: 0; border: 1px solid #dcd8cc; border-radius: 10px; overflow: hidden; background: #fff; }
-  .orgc-teams::before, .orgc-teams > li::before { display: none; }
+  .orgc-teams { display: block; padding: 0; border: 1px solid #d9d5c8; border-radius: 8px; overflow: hidden; background: #fff; }
+  .orgc-teams::before, .orgc-teams::after, .orgc-teams > li::before, .orgc h3::before { display: none; }
   .orgc-teams > li { display: block; border: 0; border-radius: 0; }
-  .orgc-teams > li + li { border-top: 1px solid #dcd8cc; }
-  .orgc h3 { display: block; border-radius: 0; padding-left: 1.05rem; text-align: left; }
+  .orgc-teams > li + li { border-top: 1px solid #d9d5c8; }
+  .orgc h3 { display: block; border-radius: 0; padding-left: 1.2rem; text-align: left; }
+  .orgc.anim .orgc-mid::after { transform: scaleY(0); }
+  .orgc.anim.in .orgc-mid::after { --d: .5s; transition-duration: .7s; }
+  .orgc.anim .orgc-teams { opacity: 0; transform: translateY(12px); }
+  .orgc.anim.in .orgc-teams { opacity: 1; transform: none; transition: opacity .5s var(--ease) 1s, transform .6s var(--ease) 1s; }
+  .orgc.anim .orgc-teams > li, .orgc.anim.in .orgc-teams > li { opacity: 1; transform: none; transition: none; }
 }
 /* 왼쪽 단이 좁아지는 폭에서는 제목을 위로 올리고 조직도를 넓게 */
 @media (min-width: 901px) and (max-width: 1160px) {
   .wrap.split.orgc-doc { grid-template-columns: minmax(0, 1fr); row-gap: 2.75rem; }
   main > .section > .wrap.split.orgc-doc > h2 { position: relative; top: auto; }
 }
-@media (max-width: 1160px) { .orgc { max-width: 52rem; } }
+@media (max-width: 1160px) { .orgc { max-width: 54rem; } }
+@media print { .orgc.anim * { opacity: 1 !important; transform: none !important; } }
 
 /* 운영 기관 연혁 (2026-12-29): 해마다 묶고, 달이나 기간을 앞에 */
 .chron { max-width: 50rem; }
@@ -1707,8 +1759,6 @@ html[lang="en"] .plan .pl-name { font-size: 10.5px; }
 .chron-m { font: 600 .9375rem/1.75 var(--sans); color: var(--pine); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .chron p { margin: 0; line-height: 1.75; text-wrap: pretty; }
 .chron-by { display: inline-block; color: var(--ink-soft); font-size: .9375rem; }
-.chron li.key p { font-weight: 600; color: var(--char); }
-.chron li.key .chron-by { font-weight: 400; }
 :lang(en) .chron li { grid-template-columns: 3.4rem minmax(0, 1fr); }
 @media (max-width: 820px) {
   .chron-y { display: block; padding: 0 0 1.5rem 1.5rem; }

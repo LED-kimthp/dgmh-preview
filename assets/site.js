@@ -417,3 +417,16 @@ document.querySelectorAll(".timeline").forEach((t) => { if ([...t.querySelectorA
   sec.addEventListener("focusin", (e) => { const el = e.target.closest("[data-room]"); if (el) set(el.dataset.room); });
   sec.addEventListener("click", (e) => { const el = e.target.closest("[data-room]"); if (el) set(el.dataset.room); });
 })();
+
+/* 조직도: 화면에 들어오면 위에서부터 선이 그려지고 칸이 차례로 나타남. 끝나면 표시를 떼어 평소 상태로 */
+(() => {
+  const oc = document.querySelector(".orgc");
+  if (!oc || matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  oc.classList.add("anim");
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    io.disconnect(); oc.classList.add("in");
+    setTimeout(() => oc.classList.remove("anim", "in"), 2600);
+  }), { rootMargin: "0px 0px -10% 0px", threshold: 0.2 });
+  io.observe(oc);
+})();
