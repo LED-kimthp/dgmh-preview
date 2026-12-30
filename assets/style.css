@@ -1659,8 +1659,8 @@ main .btn:focus-visible, .bd-search input:focus-visible, .form :focus-visible { 
 html[lang="en"] .plan .pl-name { font-size: 10.5px; }
 /* 좁은 화면: 세로로 세운 1층·2층을 나란히. 두 장의 폭 비율은 viewBox 폭과 같게 (배율이 같아야 함) */
 @media (max-width: 960px) {
-  .plan-paper { padding: 1rem max(.25rem, calc((100% - 27rem) / 2)) .5rem; display: grid; grid-template-columns: 194fr 172fr; column-gap: clamp(.3rem, 3vw, 2.25rem); align-items: start; }
-  html[lang="en"] .plan-paper { grid-template-columns: 203fr 181fr; }
+  .plan-paper { padding: 1rem max(.25rem, calc((100% - 27rem) / 2)) .5rem; display: grid; grid-template-columns: 201fr 178fr; column-gap: clamp(.3rem, 3vw, 2.25rem); align-items: start; }
+  html[lang="en"] .plan-paper { grid-template-columns: 210fr 187fr; }
   .plan-h { display: none; } .plan-v { display: block; }
   .plan .pl-name { font-size: 14px; } html[lang="en"] .plan .pl-name { font-size: 12.5px; }
   .plan .pl-room > .pl-name[text-anchor="middle"] { font-size: 13px; }
