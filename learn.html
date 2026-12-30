@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&amp;family=IBM+Plex+Sans+KR:wght@400;500;600;700&amp;display=swap">
-<link rel="stylesheet" href="assets/style.css?v=1229m">
+<link rel="stylesheet" href="assets/style.css?v=1230c">
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
@@ -40,12 +40,163 @@
     <div class="wrap">
       <p class="pill">배우기·체험</p>
       <h1>기·예능 교육 안내</h1>
-      <p class="lede">국가·대구광역시 무형유산 20종목의 보유자와 전승교육사가 교육실에서 기·예능 교육을 진행합니다. 정규 교육은 종목별 보유자·전승교육사에게 직접 문의하시기 바랍니다. 단체 체험은 온라인 신청서로 접수합니다.</p>
-      <div class="actions"><a class="btn btn-line" href="#list-h">종목별 교육 보기</a><a class="btn btn-line" href="#apply">단체 체험 신청</a></div>
+      <p class="lede">국가·대구광역시 무형유산 보유자와 전승교육사가 교육실에서 기·예능 교육을 진행합니다. 정규 교육은 18종목이 요일별로 열리며, 수강 신청은 종목별 보유자·전승교육사에게 직접 문의하시기 바랍니다. 단체 체험은 신청서로 접수합니다.</p>
+      <div class="actions"><a class="btn btn-line" href="#timetable">교육 시간표</a><a class="btn btn-line" href="#list-h">종목별 교육</a><a class="btn btn-line" href="#apply">단체 체험 신청</a></div>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="how-h">
+  <!-- EDU:TT -->
+  <section class="section tt" id="timetable" aria-labelledby="tt-h">
+    <div class="wrap">
+      <div class="tt-hd">
+        <h2 id="tt-h">교육 시간표</h2>
+        <p class="tt-basis">18종목 주 55회 · 2026 교육 프로그램 기준 · <a href="board/eduschedule/1350.html">팜플렛 원본</a></p>
+      </div>
+      <div class="tt-box" data-tt>
+        <div class="tt-side">
+          <div class="tt-cal" data-tt-cal hidden></div>
+          <div class="tt-tools" data-tt-tools hidden>
+            <label class="tt-sel"><span>종목</span><select data-tt-item><option value="">전체 종목</option><option value="somokjang">소목장</option><option value="daegojang">대고장</option><option value="dancheongjang">단청장</option><option value="mopiljang">모필장</option><option value="changhojang">창호장</option><option value="gosan-nongak">고산농악</option><option value="gongsan-nongyo">공산농요</option><option value="nalmoe-bukchum">날뫼북춤</option><option value="habin-deulsori">달성하빈들소리</option><option value="uksu-nongak">욱수농악</option><option value="cheonwang-megi">천왕메기</option><option value="gagok">가곡</option><option value="dongbu-minyo">동부민요</option><option value="salpurichum">살풀이춤</option><option value="sugeonchum">수건춤</option><option value="yeongje-sijo">영제시조</option><option value="simcheongga">판소리 심청가</option><option value="heungboga">판소리 흥보가</option></select></label>
+            <label class="tt-chk"><input type="checkbox" data-tt-free><span>무료 수업</span></label>
+          </div>
+        </div>
+        <div class="tt-main">
+          <h3 class="tt-date" data-tt-date hidden></h3>
+          <p class="tt-sub" data-tt-sub hidden></p>
+          <p class="tt-msg" data-tt-msg hidden></p>
+        <div class="tt-wd" data-wd="1">
+          <h3 class="tt-wd-h">월요일</h3>
+          <ol class="tt-list">
+            <li class="tt-row" data-s="nalmoe-bukchum" data-free="1"><a href="heritage/nalmoe-bukchum.html#learn"><span class="tt-t"><b>10:00</b><small>50분</small></span><span class="tt-n"><b>날뫼북춤</b><small>초급반</small></span><span class="tt-m">전승교육사 주정화<small>103호</small></span><span class="tt-f"><span class="fee free">무료</span></span></a></li>
+            <li class="tt-row" data-s="nalmoe-bukchum" data-free="1"><a href="heritage/nalmoe-bukchum.html#learn"><span class="tt-t"><b>11:00</b><small>50분</small></span><span class="tt-n"><b>날뫼북춤</b><small>초급반</small></span><span class="tt-m">보유자 윤종곤<small>103호</small></span><span class="tt-f"><span class="fee free">무료</span></span></a></li>
+            <li class="tt-row" data-s="gagok" data-free="0"><a href="heritage/gagok.html#learn"><span class="tt-t"><b>13:00</b><small>50분</small></span><span class="tt-n"><b>가곡</b><small>중급반</small></span><span class="tt-m">보유자 우장희<small>202호</small></span><span class="tt-f"><span class="fee">유료</span></span></a></li>
+            <li class="tt-row" data-s="gagok" data-free="0"><a href="heritage/gagok.html#learn"><span class="tt-t"><b>15:00</b><small>50분</small></span><span class="tt-n"><b>가곡</b><small>중급반</small></span><span class="tt-m">보유자 우장희<small>202호</small></span><span class="tt-f"><span class="fee">유료</span></span></a></li>
+            <li class="tt-row" data-s="heungboga" data-free="1"><a href="heritage/heungboga.html#learn"><span class="tt-t"><b>17:00</b><small>50분</small></span><span class="tt-n"><b>판소리 흥보가</b><small>초급반 ②</small></span><span class="tt-m">전승교육사 정정미<small>203호</small></span><span class="tt-f"><span class="fee free">무료</span></span></a></li>
+            <li class="tt-row" data-s="habin-deulsori" data-free="1"><a href="heritage/habin-deulsori.html#learn"><span class="tt-t"><b>18:00</b><small>50분</small></span><span class="tt-n"><b>달성하빈들소리</b><small>초급반</small></span><span class="tt-m">전승교육사 이상우<small>103호</small></span><span class="tt-f"><span class="fee free">무료</span></span></a></li>
+            <li class="tt-row" data-s="heungboga" data-free="0"><a href="heritage/heungboga.html#learn"><span class="tt-t"><b>18:00</b><small>50분</small></span><span class="tt-n"><b>판소리 흥보가</b><small>중급반</small></span><span class="tt-m">전승교육사 정정미<small>203호</small></span><span class="tt-f"><span class="fee">유료</span></span></a></li>
+          </ol>
+        </div>
+        <div class="tt-wd" data-wd="2">
+          <h3 class="tt-wd-h">화요일</h3>
+          <ol class="tt-list">
+            <li class="tt-row" data-s="uksu-nongak" data-free="0"><a href="heritage/uksu-nongak.html#learn"><span class="tt-t"><b>09:30</b><small>1시간</small></span><span class="tt-n"><b>욱수농악</b><small>중급반</small></span><span class="tt-m">보유자 손석철<small>103호</small></span><span class="tt-f"><span class="fee">유료</span></span></a></li>
+            <li class="tt-row" data-s="salpurichum" data-free="0"><a href="heritage/salpurichum.html#learn"><span class="tt-t"><b>10:00</b><small>50분</small></span><span class="tt-n"><b>살풀이춤</b><small>문하생반</small></span><span class="tt-m">전승교육사 변승희<small>203호</small></span><span class="tt-f"><span class="fee">유료</span></span></a></li>
+            <li class="tt-row" data-s="somokjang" data-free="1"><a href="heritage/somokjang.html#learn"><span class="tt-t"><b>10:00</b><small>2시간</small></span><span class="tt-n"><b>소목장</b><small>초급반</small></span><span class="tt-m">보유자 엄태조<small>104호</small></span><span class="tt-f"><span class="fee free">무료</span></span></a></li>
+            <li class="tt-row" data-s="uksu-nongak" data-free="1"><a href="heritage/uksu-nongak.html#learn"><span class="tt-t"><b>10:30</b><small>50분</small></span><span class="tt-n"><b>욱수농악</b><small>초급반</small></span><span class="tt-m">보유자 손석철<small>103호</small></span><span class="tt-f"><span class="fee free">무료</span></span></a></li>
+            <li class="tt-row" data-s="salpurichum" data-free="1"><a href="heritage/salpurichum.html#learn"><span class="tt-t"><b>13:00</b><small>2시간</small></span><span class="tt-n"><b>살풀이춤</b><small>초급반</small></span><span class="tt-m">전승교육사 변승희<small>203호</small></span><span class="tt-f"><span class="fee free">무료</span></span></a></li>
+            <li class="tt-row" data-s="uksu-nongak" data-free="1"><a href="heritage/uksu-nongak.html#learn"><span class="tt-t"><b>13:00</b></span><span class="tt-n"><b>욱수농악</b><small>초급반</small></span><span class="tt-m">보유자 손석철<small>103호</small></span><span class="tt-f"><span class="fee free">무료</span></span></a></li>
+            <li class="tt-row" data-s="yeongje-sijo" data-free="1"><a href="heritage/yeongje-sijo.html#learn"><span class="tt-t"><b>14:00</b><small>50분</small></span><span class="tt-n"><b>영제시조</b><small>초급반</small></span><span class="tt-m">보유자 박선애<small>202호</small></span><span class="tt-f"><span class="fee free">무료</span></span></a></li>
+            <li class="tt-row" data-s="salpurichum" data-free="0"><a href="heritage/salpurichum.html#learn"><span class="tt-t"><b>15:00</b><small>2시간</small></span><span class="tt-n"><b>살풀이춤</b><small>이수자반</small></span><span class="tt-m">전승교육사 변승희<small>203호</small></span><span class="tt-f"><span class="fee">유료</span></span></a></li>
+            <li class="tt-row" data-s="yeongje-sijo" data-free="0"><a href="heritage/yeongje-sijo.html#learn"><span class="tt-t"><b>15:00</b><small>50분</small></span><span class="tt-n"><b>영제시조</b><small>중급반</small></span><span class="tt-m">보유자 박선애<small>202호</small></span><span class="tt-f"><span class="fee">유료</span></span></a></li>
+            <li class="tt-row" data-s="gagok" data-free="0"><a href="heritage/gagok.html#learn"><span class="tt-t"><b>17:00</b><small>2시간</small></span><span class="tt-n"><b>가곡</b><small>기초심화</small></span><span class="tt-m">보유자 우장희<small>203호</small></span><span class="tt-f"></span></a></li>
+            <li class="tt-row" data-s="nalmoe-bukchum" data-free="1"><a href="heritage/nalmoe-bukchum.html#learn"><span class="tt-t"><b>17:00</b><small>50분</small></span><span class="tt-n"><b>날뫼북춤</b><small>초급반</small></span><span class="tt-m">전승교육사 나문구<small>103호</small></span><span class="tt-f"><span class="fee free">무료</span></span></a></li>
+            <li class="tt-row" data-s="simcheongga" data-free="0"><a href="heritage/simcheongga.html#learn"><span class="tt-t"><b>17:00</b><small>50분</small></span><span class="tt-n"><b>판소리 심청가</b><small>중급반</small></span><span class="tt-m">보유자 주운숙<small>202호</small></span><span class="tt-f"></span></a></li>
+            <li class="tt-row" data-s="simcheongga" data-free="1"><a href="heritage/simcheongga.html#learn"><span class="tt-t"><b>18:00</b><small>50분</small></span><span class="tt-n"><b>판소리 심청가</b><small>초급반</small></span><span class="tt-m">보유자 주운숙<small>202호</small></span><span class="tt-f"><span class="fee free">무료</span></span></a></li>
+          </ol>
+        </div>
+        <div class="tt-wd" data-wd="3">
+          <h3 class="tt-wd-h">수요일</h3>
+          <ol class="tt-list">
+            <li class="tt-row" data-s="uksu-nongak" data-free="1"><a href="heritage/uksu-nongak.html#learn"><span class="tt-t"><b>10:00</b><small>50분</small></span><span class="tt-n"><b>욱수농악</b><small>초급반</small></span><span class="tt-m">전승교육사 오문섭<small>103호</small></span><span class="tt-f"><span class="fee free">무료</span></span></a></li>
+            <li class="tt-row" data-s="dancheongjang" data-free="1"><a href="heritage/dancheongjang.html#learn"><span class="tt-t"><b>14:00</b><small>2시간</small></span><span class="tt-n"><b>단청장</b><small>초급반</small></span><span class="tt-m">보유자 전연호<small>106호</small></span><span class="tt-f"><span class="fee free">무료</span></span></a></li>
+            <li class="tt-row" data-s="gagok" data-free="1"><a href="heritage/gagok.html#learn"><span class="tt-t"><b>15:00</b><small>50분</small></span><span class="tt-n"><b>가곡</b><small>초급반</small></span><span class="tt-m">보유자 우장희<small>203호</small></span><span class="tt-f"><span class="fee free">무료</span></span></a></li>
+            <li class="tt-row" data-s="gagok" data-free="0"><a href="heritage/gagok.html#learn"><span class="tt-t"><b>18:00</b></span><span class="tt-n"><b>가곡</b><small>중급반</small></span><span class="tt-m">보유자 우장희<small>202호</small></span><span class="tt-f"><span class="fee">유료</span></span></a></li>
+          </ol>
+        </div>
+        <div class="tt-wd" data-wd="4">
+          <h3 class="tt-wd-h">목요일</h3>
+          <ol class="tt-list">
+            <li class="tt-row" data-s="cheonwang-megi" data-free="1"><a href="heritage/cheonwang-megi.html#learn"><span class="tt-t"><b>10:00</b><small>2시간</small></span><span class="tt-n"><b>천왕메기</b><small>초급반</small></span><span class="tt-m">보유자 김수기<small>103호</small></span><span class="tt-f"><span class="fee free">무료</span></span></a></li>
+            <li class="tt-row" data-s="gongsan-nongyo" data-free="0"><a href="heritage/gongsan-nongyo.html#learn"><span class="tt-t"><b>10:30</b><small>2시간</small></span><span class="tt-n"><b>공산농요</b><small>문하생반</small></span><span class="tt-m">전승교육사 김창환<small>203호</small></span><span class="tt-f"><span class="fee">유료</span></span></a></li>
+            <li class="tt-row" data-s="gongsan-nongyo" data-free="1"><a href="heritage/gongsan-nongyo.html#learn"><span class="tt-t"><b>12:30</b><small>50분</small></span><span class="tt-n"><b>공산농요</b><small>초급반</small></span><span class="tt-m">전승교육사 김창환<small>203호</small></span><span class="tt-f"><span class="fee free">무료</span></span></a></li>
+            <li class="tt-row" data-s="daegojang" data-free="1"><a href="heritage/daegojang.html#learn"><span class="tt-t"><b>14:00</b><small>2시간</small></span><span class="tt-n"><b>대고장</b><small>초급반</small></span><span class="tt-m">보유자·전승교육사 김종문·김기웅·권태숙<small>201호</small></span><span class="tt-f"><span class="fee free">무료</span></span></a></li>
+            <li class="tt-row" data-s="mopiljang" data-free="1"><a href="heritage/mopiljang.html#learn"><span class="tt-t"><b>14:00</b><small>2시간</small></span><span class="tt-n"><b>모필장</b><small>초급반</small></span><span class="tt-m">보유자·전승교육사 이인훈·이석현<small>105호</small></span><span class="tt-f"><span class="fee free">무료</span></span></a></li>
+            <li class="tt-row" data-s="gongsan-nongyo" data-free="1"><a href="heritage/gongsan-nongyo.html#learn"><span class="tt-t"><b>16:00</b><small>50분</small></span><span class="tt-n"><b>공산농요</b><small>초급반</small></span><span class="tt-m">전승교육사 정종철<small>202호</small></span><span class="tt-f"><span class="fee free">무료</span></span></a></li>
+            <li class="tt-row" data-s="sugeonchum" data-free="0"><a href="heritage/sugeonchum.html#learn"><span class="tt-t"><b>17:00</b><small>50분</small></span><span class="tt-n"><b>수건춤</b><small>어린이반</small></span><span class="tt-m">전승교육사 최화진<small>203호</small></span><span class="tt-f"><span class="fee">유료</span></span></a></li>
+            <li class="tt-row" data-s="heungboga" data-free="1"><a href="heritage/heungboga.html#learn"><span class="tt-t"><b>17:00</b><small>50분</small></span><span class="tt-n"><b>판소리 흥보가</b><small>초급반 ①</small></span><span class="tt-m">전승교육사 성정모<small>202호</small></span><span class="tt-f"><span class="fee free">무료</span></span></a></li>
+            <li class="tt-row" data-s="habin-deulsori" data-free="1"><a href="heritage/habin-deulsori.html#learn"><span class="tt-t"><b>18:00</b><small>50분</small></span><span class="tt-n"><b>달성하빈들소리</b><small>초급반</small></span><span class="tt-m">보유자 손봉회<small>103호</small></span><span class="tt-f"><span class="fee free">무료</span></span></a></li>
+            <li class="tt-row" data-s="sugeonchum" data-free="1"><a href="heritage/sugeonchum.html#learn"><span class="tt-t"><b>18:00</b><small>50분</small></span><span class="tt-n"><b>수건춤</b><small>초급반</small></span><span class="tt-m">전승교육사 최화진<small>203호</small></span><span class="tt-f"><span class="fee free">무료</span></span></a></li>
+            <li class="tt-row" data-s="gongsan-nongyo" data-free="1"><a href="heritage/gongsan-nongyo.html#learn"><span class="tt-t"><b>19:00</b><small>50분</small></span><span class="tt-n"><b>공산농요</b><small>초급반</small></span><span class="tt-m">보유자 송문창<small>202호</small></span><span class="tt-f"><span class="fee free">무료</span></span></a></li>
+            <li class="tt-row" data-s="sugeonchum" data-free="0"><a href="heritage/sugeonchum.html#learn"><span class="tt-t"><b>19:00</b><small>50분</small></span><span class="tt-n"><b>수건춤</b><small>중급반</small></span><span class="tt-m">전승교육사 최화진<small>203호</small></span><span class="tt-f"><span class="fee">유료</span></span></a></li>
+          </ol>
+        </div>
+        <div class="tt-wd" data-wd="5">
+          <h3 class="tt-wd-h">금요일</h3>
+          <ol class="tt-list">
+            <li class="tt-row" data-s="gosan-nongak" data-free="1"><a href="heritage/gosan-nongak.html#learn"><span class="tt-t"><b>13:00</b><small>50분</small></span><span class="tt-n"><b>고산농악</b><small>초급반</small></span><span class="tt-m">보유자 황선우<small>103호</small></span><span class="tt-f"><span class="fee free">무료</span></span></a></li>
+            <li class="tt-row" data-s="yeongje-sijo" data-free="1"><a href="heritage/yeongje-sijo.html#learn"><span class="tt-t"><b>15:00</b><small>50분</small></span><span class="tt-n"><b>영제시조</b><small>초급반</small></span><span class="tt-m">전승교육사 김향교<small>202호</small></span><span class="tt-f"><span class="fee free">무료</span></span></a></li>
+            <li class="tt-row" data-s="yeongje-sijo" data-free="0"><a href="heritage/yeongje-sijo.html#learn"><span class="tt-t"><b>16:00</b><small>50분</small></span><span class="tt-n"><b>영제시조</b><small>중급반</small></span><span class="tt-m">전승교육사 김향교<small>202호</small></span><span class="tt-f"><span class="fee">유료</span></span></a></li>
+            <li class="tt-row" data-s="salpurichum" data-free="1"><a href="heritage/salpurichum.html#learn"><span class="tt-t"><b>17:00</b><small>50분</small></span><span class="tt-n"><b>살풀이춤</b><small>초급반</small></span><span class="tt-m">전승교육사 조은희<small>203호</small></span><span class="tt-f"><span class="fee free">무료</span></span></a></li>
+            <li class="tt-row" data-s="yeongje-sijo" data-free="0"><a href="heritage/yeongje-sijo.html#learn"><span class="tt-t"><b>17:00</b><small>50분</small></span><span class="tt-n"><b>영제시조</b><small>고급반</small></span><span class="tt-m">전승교육사 김향교<small>202호</small></span><span class="tt-f"><span class="fee">유료</span></span></a></li>
+            <li class="tt-row" data-s="cheonwang-megi" data-free="1"><a href="heritage/cheonwang-megi.html#learn"><span class="tt-t"><b>17:00</b><small>2시간</small></span><span class="tt-n"><b>천왕메기</b><small>초급반</small></span><span class="tt-m">전승교육사 박정덕<small>103호</small></span><span class="tt-f"><span class="fee free">무료</span></span></a></li>
+            <li class="tt-row" data-s="salpurichum" data-free="0"><a href="heritage/salpurichum.html#learn"><span class="tt-t"><b>18:00</b><small>2시간</small></span><span class="tt-n"><b>살풀이춤</b><small>고급반</small></span><span class="tt-m">전승교육사 조은희<small>203호</small></span><span class="tt-f"><span class="fee">유료</span></span></a></li>
+          </ol>
+        </div>
+        <div class="tt-wd" data-wd="6">
+          <h3 class="tt-wd-h">토요일</h3>
+          <ol class="tt-list">
+            <li class="tt-row" data-s="dongbu-minyo" data-free="0"><a href="heritage/dongbu-minyo.html#learn"><span class="tt-t"><b>09:00</b><small>50분</small></span><span class="tt-n"><b>동부민요</b><small>중급반</small></span><span class="tt-m">보유자 박수관<small>203호</small></span><span class="tt-f"><span class="fee">유료</span></span></a></li>
+            <li class="tt-row" data-s="dongbu-minyo" data-free="1"><a href="heritage/dongbu-minyo.html#learn"><span class="tt-t"><b>10:00</b><small>50분</small></span><span class="tt-n"><b>동부민요</b><small>초급반</small></span><span class="tt-m">보유자 박수관<small>203호</small></span><span class="tt-f"><span class="fee free">무료</span></span></a></li>
+            <li class="tt-row" data-s="sugeonchum" data-free="0"><a href="heritage/sugeonchum.html#learn"><span class="tt-t"><b>13:00</b><small>50분</small></span><span class="tt-n"><b>수건춤</b><small>어린이반</small></span><span class="tt-m">보유자 백년욱<small>203호</small></span><span class="tt-f"><span class="fee">유료</span></span></a></li>
+            <li class="tt-row" data-s="sugeonchum" data-free="1"><a href="heritage/sugeonchum.html#learn"><span class="tt-t"><b>14:00</b><small>50분</small></span><span class="tt-n"><b>수건춤</b><small>초급반</small></span><span class="tt-m">보유자 백년욱<small>203호</small></span><span class="tt-f"><span class="fee free">무료</span></span></a></li>
+            <li class="tt-row" data-s="changhojang" data-free="1"><a href="heritage/changhojang.html#learn"><span class="tt-t"><b>14:00</b><small>2시간</small></span><span class="tt-n"><b>창호장</b><small>초급반</small></span><span class="tt-m">보유자 이종한<small>104호</small></span><span class="tt-f"><span class="fee free">무료</span></span></a></li>
+            <li class="tt-row" data-s="sugeonchum" data-free="0"><a href="heritage/sugeonchum.html#learn"><span class="tt-t"><b>15:00</b><small>50분</small></span><span class="tt-n"><b>수건춤</b><small>중급반</small></span><span class="tt-m">보유자 백년욱<small>203호</small></span><span class="tt-f"><span class="fee">유료</span></span></a></li>
+            <li class="tt-row" data-s="sugeonchum" data-free="0"><a href="heritage/sugeonchum.html#learn"><span class="tt-t"><b>16:00</b><small>4시간</small></span><span class="tt-n"><b>수건춤</b><small>문하생반</small></span><span class="tt-m">보유자 백년욱<small>203호</small></span><span class="tt-f"><span class="fee">유료</span></span></a></li>
+          </ol>
+        </div>
+        <div class="tt-wd" data-wd="7">
+          <h3 class="tt-wd-h">일요일</h3>
+          <ol class="tt-list">
+            <li class="tt-row" data-s="gagok" data-free="0" data-nth="3"><a href="heritage/gagok.html#learn"><span class="tt-t"><b>10:00</b><small>5시간</small></span><span class="tt-n"><b>가곡</b><small>문하생반</small><small class="tt-nth">매월 셋째 주</small></span><span class="tt-m">보유자 우장희<small>202호</small></span><span class="tt-f"><span class="fee">유료</span></span></a></li>
+            <li class="tt-row" data-s="gongsan-nongyo" data-free="0"><a href="heritage/gongsan-nongyo.html#learn"><span class="tt-t"><b>10:30</b><small>2시간</small></span><span class="tt-n"><b>공산농요</b><small>중급반</small></span><span class="tt-m">전승교육사 김창환<small>203호</small></span><span class="tt-f"><span class="fee">유료</span></span></a></li>
+            <li class="tt-row" data-s="gongsan-nongyo" data-free="0"><a href="heritage/gongsan-nongyo.html#learn"><span class="tt-t"><b>12:30</b><small>2시간</small></span><span class="tt-n"><b>공산농요</b><small>고급반</small></span><span class="tt-m">전승교육사 김창환<small>203호</small></span><span class="tt-f"><span class="fee">유료</span></span></a></li>
+            <li class="tt-row" data-s="yeongje-sijo" data-free="1"><a href="heritage/yeongje-sijo.html#learn"><span class="tt-t"><b>15:00</b><small>50분</small></span><span class="tt-n"><b>영제시조</b><small>초급반</small></span><span class="tt-m">전승교육사 김향교<small>202호</small></span><span class="tt-f"><span class="fee free">무료</span></span></a></li>
+            <li class="tt-row" data-s="yeongje-sijo" data-free="0"><a href="heritage/yeongje-sijo.html#learn"><span class="tt-t"><b>16:00</b><small>50분</small></span><span class="tt-n"><b>영제시조</b><small>문하생반</small></span><span class="tt-m">전승교육사 김향교<small>202호</small></span><span class="tt-f"></span></a></li>
+          </ol>
+        </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="list-h">
+    <div class="wrap">
+      <div class="tt-hd">
+        <h2 id="list-h">종목별 교육</h2>
+        <p class="em-legend"><span class="ec free">10:00</span>수강료 무료<span class="ec">10:00</span>유료·문의<i>시작 시각 기준</i></p>
+      </div>
+      <table class="em">
+        <caption class="sr-only">종목별 정규 교육 요일과 시작 시각</caption>
+        <thead><tr><th scope="col">종목</th><th scope="col">월</th><th scope="col">화</th><th scope="col">수</th><th scope="col">목</th><th scope="col">금</th><th scope="col">토</th><th scope="col">일</th></tr></thead>
+        <tbody>
+          <tr class="em-k"><th colspan="8" scope="colgroup">기능종목 <span>5</span></th></tr>
+          <tr><th scope="row"><a href="heritage/somokjang.html#learn"><img class="em-ph" src="assets/img/her-cut/somokjang.webp?v=3" alt="" width="360" height="360" loading="lazy"><b>소목장</b><small>보유자 엄태조</small></a></th><td></td><td data-d="화"><span class="ec free" title="초급반 · 무료">10:00<span class="sr-only"> 초급반 · 무료</span></span></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><th scope="row"><a href="heritage/daegojang.html#learn"><img class="em-ph" src="assets/img/her/daegojang.jpg" alt="" width="360" height="360" loading="lazy"><b>대고장</b><small>보유자 김종문</small></a></th><td></td><td></td><td></td><td data-d="목"><span class="ec free" title="초급반 · 무료">14:00<span class="sr-only"> 초급반 · 무료</span></span></td><td></td><td></td><td></td></tr>
+          <tr><th scope="row"><a href="heritage/dancheongjang.html#learn"><img class="em-ph" src="assets/img/her-cut/dancheongjang.webp?v=3" alt="" width="360" height="360" loading="lazy"><b>단청장</b><small>보유자 전연호</small></a></th><td></td><td></td><td data-d="수"><span class="ec free" title="초급반 · 무료">14:00<span class="sr-only"> 초급반 · 무료</span></span></td><td></td><td></td><td></td><td></td></tr>
+          <tr><th scope="row"><a href="heritage/mopiljang.html#learn"><img class="em-ph" src="assets/img/her-cut/mopiljang.webp?v=3" alt="" width="360" height="360" loading="lazy"><b>모필장</b><small>보유자 이인훈</small></a></th><td></td><td></td><td></td><td data-d="목"><span class="ec free" title="초급반 · 무료">14:00<span class="sr-only"> 초급반 · 무료</span></span></td><td></td><td></td><td></td></tr>
+          <tr><th scope="row"><a href="heritage/changhojang.html#learn"><img class="em-ph" src="assets/img/her-cut/changhojang.webp?v=3" alt="" width="360" height="360" loading="lazy"><b>창호장</b><small>보유자 이종한</small></a></th><td></td><td></td><td></td><td></td><td></td><td data-d="토"><span class="ec free" title="초급반 · 무료">14:00<span class="sr-only"> 초급반 · 무료</span></span></td><td></td></tr>
+          <tr class="em-k"><th colspan="8" scope="colgroup">예능 단체종목 <span>6</span></th></tr>
+          <tr><th scope="row"><a href="heritage/gosan-nongak.html#learn"><img class="em-ph" src="assets/img/her-cut/gosan-nongak.webp?v=3" alt="" width="360" height="360" loading="lazy"><b>고산농악</b><small>보유자 황선우</small></a></th><td></td><td></td><td></td><td></td><td data-d="금"><span class="ec free" title="초급반 · 무료">13:00<span class="sr-only"> 초급반 · 무료</span></span></td><td></td><td></td></tr>
+          <tr><th scope="row"><a href="heritage/gongsan-nongyo.html#learn"><img class="em-ph" src="assets/img/her-cut/gongsan-nongyo.webp?v=3" alt="" width="360" height="360" loading="lazy"><b>공산농요</b><small>보유자 송문창</small></a></th><td></td><td></td><td></td><td data-d="목"><span class="ec" title="문하생반 · 유료">10:30<span class="sr-only"> 문하생반 · 유료</span></span><span class="ec free" title="초급반 · 무료">12:30<span class="sr-only"> 초급반 · 무료</span></span><span class="ec free" title="초급반 · 무료">16:00<span class="sr-only"> 초급반 · 무료</span></span><span class="ec free" title="초급반 · 무료">19:00<span class="sr-only"> 초급반 · 무료</span></span></td><td></td><td></td><td data-d="일"><span class="ec" title="중급반 · 유료">10:30<span class="sr-only"> 중급반 · 유료</span></span><span class="ec" title="고급반 · 유료">12:30<span class="sr-only"> 고급반 · 유료</span></span></td></tr>
+          <tr><th scope="row"><a href="heritage/nalmoe-bukchum.html#learn"><img class="em-ph" src="assets/img/her-cut/nalmoe-bukchum.webp?v=3" alt="" width="360" height="360" loading="lazy"><b>날뫼북춤</b><small>보유자 윤종곤</small></a></th><td data-d="월"><span class="ec free" title="초급반 · 무료">10:00<span class="sr-only"> 초급반 · 무료</span></span><span class="ec free" title="초급반 · 무료">11:00<span class="sr-only"> 초급반 · 무료</span></span></td><td data-d="화"><span class="ec free" title="초급반 · 무료">17:00<span class="sr-only"> 초급반 · 무료</span></span></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><th scope="row"><a href="heritage/habin-deulsori.html#learn"><img class="em-ph" src="assets/img/her-cut/habin-deulsori.webp?v=3" alt="" width="360" height="360" loading="lazy"><b>달성하빈들소리</b><small>보유자 손봉회</small></a></th><td data-d="월"><span class="ec free" title="초급반 · 무료">18:00<span class="sr-only"> 초급반 · 무료</span></span></td><td></td><td></td><td data-d="목"><span class="ec free" title="초급반 · 무료">18:00<span class="sr-only"> 초급반 · 무료</span></span></td><td></td><td></td><td></td></tr>
+          <tr><th scope="row"><a href="heritage/uksu-nongak.html#learn"><img class="em-ph" src="assets/img/her-cut/uksu-nongak.webp?v=3" alt="" width="360" height="360" loading="lazy"><b>욱수농악</b><small>보유자 손석철</small></a></th><td></td><td data-d="화"><span class="ec" title="중급반 · 유료">09:30<span class="sr-only"> 중급반 · 유료</span></span><span class="ec free" title="초급반 · 무료">10:30<span class="sr-only"> 초급반 · 무료</span></span><span class="ec free" title="초급반 · 무료">13:00<span class="sr-only"> 초급반 · 무료</span></span></td><td data-d="수"><span class="ec free" title="초급반 · 무료">10:00<span class="sr-only"> 초급반 · 무료</span></span></td><td></td><td></td><td></td><td></td></tr>
+          <tr><th scope="row"><a href="heritage/cheonwang-megi.html#learn"><img class="em-ph" src="assets/img/her-cut/cheonwang-megi.webp?v=3" alt="" width="360" height="360" loading="lazy"><b>천왕메기</b><small>보유자 김수기</small></a></th><td></td><td></td><td></td><td data-d="목"><span class="ec free" title="초급반 · 무료">10:00<span class="sr-only"> 초급반 · 무료</span></span></td><td data-d="금"><span class="ec free" title="초급반 · 무료">17:00<span class="sr-only"> 초급반 · 무료</span></span></td><td></td><td></td></tr>
+          <tr class="em-k"><th colspan="8" scope="colgroup">예능 개인종목 <span>7</span></th></tr>
+          <tr><th scope="row"><a href="heritage/gagok.html#learn"><img class="em-ph" src="assets/img/her-cut/gagok.webp?v=3" alt="" width="360" height="360" loading="lazy"><b>가곡</b><small>보유자 우장희</small></a></th><td data-d="월"><span class="ec" title="중급반 · 유료">13:00<span class="sr-only"> 중급반 · 유료</span></span><span class="ec" title="중급반 · 유료">15:00<span class="sr-only"> 중급반 · 유료</span></span></td><td data-d="화"><span class="ec" title="기초심화">17:00<span class="sr-only"> 기초심화</span></span></td><td data-d="수"><span class="ec free" title="초급반 · 무료">15:00<span class="sr-only"> 초급반 · 무료</span></span><span class="ec" title="중급반 · 유료">18:00<span class="sr-only"> 중급반 · 유료</span></span></td><td></td><td></td><td></td><td data-d="일"><span class="ec" title="문하생반 · 유료 · 매월 셋째 주"><small>셋째 주</small>10:00<span class="sr-only"> 문하생반 · 유료 · 매월 셋째 주</span></span></td></tr>
+          <tr><th scope="row"><a href="heritage/dongbu-minyo.html#learn"><img class="em-ph" src="assets/img/her-cut/dongbu-minyo.webp?v=3" alt="" width="360" height="360" loading="lazy"><b>동부민요</b><small>보유자 박수관</small></a></th><td></td><td></td><td></td><td></td><td></td><td data-d="토"><span class="ec" title="중급반 · 유료">09:00<span class="sr-only"> 중급반 · 유료</span></span><span class="ec free" title="초급반 · 무료">10:00<span class="sr-only"> 초급반 · 무료</span></span></td><td></td></tr>
+          <tr><th scope="row"><a href="heritage/salpurichum.html#learn"><img class="em-ph" src="assets/img/her/salpurichum-1.jpg" alt="" width="360" height="360" loading="lazy"><b>살풀이춤</b><small>전승교육사 조은희</small></a></th><td></td><td data-d="화"><span class="ec" title="문하생반 · 유료">10:00<span class="sr-only"> 문하생반 · 유료</span></span><span class="ec free" title="초급반 · 무료">13:00<span class="sr-only"> 초급반 · 무료</span></span><span class="ec" title="이수자반 · 유료">15:00<span class="sr-only"> 이수자반 · 유료</span></span></td><td></td><td></td><td data-d="금"><span class="ec free" title="초급반 · 무료">17:00<span class="sr-only"> 초급반 · 무료</span></span><span class="ec" title="고급반 · 유료">18:00<span class="sr-only"> 고급반 · 유료</span></span></td><td></td><td></td></tr>
+          <tr><th scope="row"><a href="heritage/sugeonchum.html#learn"><img class="em-ph" src="assets/img/her-cut/sugeonchum.webp?v=3" alt="" width="360" height="360" loading="lazy"><b>수건춤</b><small>보유자 백년욱</small></a></th><td></td><td></td><td></td><td data-d="목"><span class="ec" title="어린이반 · 유료">17:00<span class="sr-only"> 어린이반 · 유료</span></span><span class="ec free" title="초급반 · 무료">18:00<span class="sr-only"> 초급반 · 무료</span></span><span class="ec" title="중급반 · 유료">19:00<span class="sr-only"> 중급반 · 유료</span></span></td><td></td><td data-d="토"><span class="ec" title="어린이반 · 유료">13:00<span class="sr-only"> 어린이반 · 유료</span></span><span class="ec free" title="초급반 · 무료">14:00<span class="sr-only"> 초급반 · 무료</span></span><span class="ec" title="중급반 · 유료">15:00<span class="sr-only"> 중급반 · 유료</span></span><span class="ec" title="문하생반 · 유료">16:00<span class="sr-only"> 문하생반 · 유료</span></span></td><td></td></tr>
+          <tr><th scope="row"><a href="heritage/yeongje-sijo.html#learn"><img class="em-ph" src="assets/img/her-cut/yeongje-sijo.webp?v=3" alt="" width="360" height="360" loading="lazy"><b>영제시조</b><small>보유자 박선애</small></a></th><td></td><td data-d="화"><span class="ec free" title="초급반 · 무료">14:00<span class="sr-only"> 초급반 · 무료</span></span><span class="ec" title="중급반 · 유료">15:00<span class="sr-only"> 중급반 · 유료</span></span></td><td></td><td></td><td data-d="금"><span class="ec free" title="초급반 · 무료">15:00<span class="sr-only"> 초급반 · 무료</span></span><span class="ec" title="중급반 · 유료">16:00<span class="sr-only"> 중급반 · 유료</span></span><span class="ec" title="고급반 · 유료">17:00<span class="sr-only"> 고급반 · 유료</span></span></td><td></td><td data-d="일"><span class="ec free" title="초급반 · 무료">15:00<span class="sr-only"> 초급반 · 무료</span></span><span class="ec" title="문하생반">16:00<span class="sr-only"> 문하생반</span></span></td></tr>
+          <tr><th scope="row"><a href="heritage/simcheongga.html#learn"><img class="em-ph" src="assets/img/her-cut/simcheongga.webp?v=3" alt="" width="360" height="360" loading="lazy"><b>판소리 심청가</b><small>보유자 주운숙</small></a></th><td></td><td data-d="화"><span class="ec" title="중급반">17:00<span class="sr-only"> 중급반</span></span><span class="ec free" title="초급반 · 무료">18:00<span class="sr-only"> 초급반 · 무료</span></span></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><th scope="row"><a href="heritage/heungboga.html#learn"><img class="em-ph" src="assets/img/her/heungboga-1.jpg" alt="" width="360" height="360" loading="lazy"><b>판소리 흥보가</b><small>전승교육사 성정모</small></a></th><td data-d="월"><span class="ec free" title="초급반 ② · 무료">17:00<span class="sr-only"> 초급반 ② · 무료</span></span><span class="ec" title="중급반 · 유료">18:00<span class="sr-only"> 중급반 · 유료</span></span></td><td></td><td></td><td data-d="목"><span class="ec free" title="초급반 ① · 무료">17:00<span class="sr-only"> 초급반 ① · 무료</span></span></td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <!-- /EDU:TT -->
+
+  <section class="section" id="how" aria-labelledby="how-h">
     <div class="wrap">
       <h2 id="how-h">교육 과정</h2>
       <div class="paths paths-3">
@@ -90,21 +241,6 @@
           <div><dt>문하생반·이수자반</dt><dd>보유자 문하 전승 과정</dd></div>
         </dl>
         <p class="src">※ 2026 대구광역시 무형유산 전수교육관 기·예능 교육 프로그램 기준이며, 종목별로 개설 반이 다릅니다.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="list-h">
-    <div class="wrap">
-      <h2 id="list-h">종목별 교육</h2>
-      <div class="edu-table" role="table" aria-label="종목별 정규 교육">
-        <div class="edu-row edu-head" role="row"><span role="columnheader">종목</span><span role="columnheader">반·시간</span><span role="columnheader">교육 장소</span><span role="columnheader">신청·문의</span></div>
-        <div class="edu-row" role="row">
-          <span role="cell"><img class="edu-ph" src="assets/img/her/gosan-nongak.jpg" alt="" width="360" height="360" loading="lazy"><a href="heritage/gosan-nongak.html#learn"><b>고산농악</b></a><small>보유자 황선우</small></span>
-          <span role="cell">초급반 · 매주 금요일 13:00 (50분) · 무료</span>
-          <span role="cell">기획전시 공연실 103호</span>
-          <span role="cell"><a class="btn btn-sm" href="tel:01035174688">010-3517-4688</a></span>
-        </div>
       </div>
     </div>
   </section>
@@ -212,5 +348,7 @@
   </div>
 </footer>
 <script src="assets/site.js?v=1222c"></script>
+<script src="assets/edu-data.js?v=1230c"></script>
+<script src="assets/edu.js?v=1230c"></script>
 </body>
 </html>

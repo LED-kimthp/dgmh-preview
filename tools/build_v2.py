@@ -189,6 +189,7 @@ def build(T):
         its = [it for it in ITEMS if it[5] == kd]
         w('        <div class="grp" data-k="%s">\n          <div class="grp-h"><h3>%s</h3><small lang="%s">%s</small><span>%s</span></div>\n          <ul>' % (kd, T['kinds'][kd][0], 'en' if ko else 'ko', T['kinds'][kd][1], T['unit'] % len(its)))
         for slug, kn, rn, gl, lv, _, ims, who, page in its:
+            page = 'heritage/%s.html' % slug if (ko or page) else None   # 국문은 20종목 모두 종목 쪽이 있음
             nm = kn if ko else rn
             alt = T['who'][who] % nm
             th = ''.join('<img src="%s%s" alt="%s" width="%d" height="360" loading="lazy" decoding="async">' % (img, s, alt if i == 0 else '', 360 // len(ims)) for i, s in enumerate(ims))

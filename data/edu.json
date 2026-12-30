@@ -1,0 +1,1154 @@
+{
+ "basis": "2026 대구광역시 무형유산 전수교육관 기·예능 교육 프로그램",
+ "source": "board/eduschedule/1350.html",
+ "first": "2027-01",
+ "last": "2027-12",
+ "closed": {
+  "2027-01-01": "휴관",
+  "2027-02-06": "설날 연휴",
+  "2027-02-07": "설날 연휴",
+  "2027-02-08": "설날 연휴",
+  "2027-09-14": "추석 연휴",
+  "2027-09-15": "추석 연휴",
+  "2027-09-16": "추석 연휴"
+ },
+ "rooms": {
+  "103": "기획전시 공연실",
+  "104": "기능교육실",
+  "105": "기능교육실",
+  "106": "기능교육실",
+  "201": "기능교육실",
+  "202": "예능1실",
+  "203": "예능2실"
+ },
+ "kinds": {
+  "gi": "기능종목",
+  "yg": "예능 단체종목",
+  "yi": "예능 개인종목"
+ },
+ "office": "053-341-7755",
+ "programs": [
+  {
+   "slug": "jogakjang",
+   "name": "조각장",
+   "kind": "gi",
+   "des": "국가무형유산",
+   "contacts": [],
+   "classes": []
+  },
+  {
+   "slug": "somokjang",
+   "name": "소목장",
+   "kind": "gi",
+   "des": "국가무형유산",
+   "room": "104",
+   "contacts": [
+    {
+     "role": "보유자",
+     "name": "엄태조",
+     "tel": "010-8580-4454"
+    }
+   ],
+   "classes": [
+    {
+     "level": "초급반",
+     "fee": "무료",
+     "target": "학생 및 일반인",
+     "content": "전통 목가구 제작 과정 배우기",
+     "sessions": [
+      {
+       "day": 2,
+       "start": "10:00",
+       "min": 120,
+       "teacher": "엄태조",
+       "role": "보유자",
+       "room": "104"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "daegojang",
+   "name": "대고장",
+   "kind": "gi",
+   "des": "대구광역시 무형유산",
+   "room": "201",
+   "contacts": [
+    {
+     "role": "보유자",
+     "name": "김종문",
+     "tel": "010-3518-2850"
+    },
+    {
+     "role": "전승교육사",
+     "name": "김기웅",
+     "tel": "010-2507-8805"
+    },
+    {
+     "role": "전승교육사",
+     "name": "권태숙",
+     "tel": "010-6545-8702"
+    }
+   ],
+   "classes": [
+    {
+     "level": "초급반",
+     "fee": "무료",
+     "target": "학생 및 일반인",
+     "content": "북 만들기",
+     "sessions": [
+      {
+       "day": 4,
+       "start": "14:00",
+       "min": 120,
+       "teacher": "김종문·김기웅·권태숙",
+       "role": "보유자·전승교육사",
+       "room": "201"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "dancheongjang",
+   "name": "단청장",
+   "kind": "gi",
+   "des": "대구광역시 무형유산",
+   "room": "106",
+   "contacts": [
+    {
+     "role": "보유자",
+     "name": "전연호",
+     "tel": "010-5498-0888"
+    }
+   ],
+   "classes": [
+    {
+     "level": "초급반",
+     "fee": "무료",
+     "target": "학생 및 일반인",
+     "content": "단청 문양 및 불화 그리기",
+     "sessions": [
+      {
+       "day": 3,
+       "start": "14:00",
+       "min": 120,
+       "teacher": "전연호",
+       "role": "보유자",
+       "room": "106"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "mopiljang",
+   "name": "모필장",
+   "kind": "gi",
+   "des": "대구광역시 무형유산",
+   "room": "105",
+   "contacts": [
+    {
+     "role": "보유자",
+     "name": "이인훈",
+     "tel": "010-3519-2515"
+    },
+    {
+     "role": "전승교육사",
+     "name": "이석현",
+     "tel": "010-6433-6699"
+    }
+   ],
+   "classes": [
+    {
+     "level": "초급반",
+     "fee": "무료",
+     "target": "학생 및 일반인",
+     "content": "전통 붓 만들기",
+     "sessions": [
+      {
+       "day": 4,
+       "start": "14:00",
+       "min": 120,
+       "teacher": "이인훈·이석현",
+       "role": "보유자·전승교육사",
+       "room": "105"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "changhojang",
+   "name": "창호장",
+   "kind": "gi",
+   "des": "대구광역시 무형유산",
+   "room": "104",
+   "contacts": [
+    {
+     "role": "보유자",
+     "name": "이종한",
+     "tel": "010-3526-3615"
+    }
+   ],
+   "classes": [
+    {
+     "level": "초급반",
+     "fee": "무료",
+     "target": "학생 및 일반인",
+     "content": "전통 창호 배우기",
+     "sessions": [
+      {
+       "day": 6,
+       "start": "14:00",
+       "min": 120,
+       "teacher": "이종한",
+       "role": "보유자",
+       "room": "104"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "hahyangju",
+   "name": "하향주",
+   "kind": "gi",
+   "des": "대구광역시 무형유산",
+   "contacts": [],
+   "classes": []
+  },
+  {
+   "slug": "gosan-nongak",
+   "name": "고산농악",
+   "kind": "yg",
+   "des": "대구광역시 무형유산",
+   "room": "103",
+   "contacts": [
+    {
+     "role": "보유자",
+     "name": "황선우",
+     "tel": "010-3517-4688"
+    }
+   ],
+   "classes": [
+    {
+     "level": "초급반",
+     "fee": "무료",
+     "target": "학생 및 일반인",
+     "content": "고산농악 기본 가락 및 전 과정 놀이",
+     "sessions": [
+      {
+       "day": 5,
+       "start": "13:00",
+       "min": 50,
+       "teacher": "황선우",
+       "role": "보유자",
+       "room": "103"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "gongsan-nongyo",
+   "name": "공산농요",
+   "kind": "yg",
+   "des": "대구광역시 무형유산",
+   "room": "202",
+   "contacts": [
+    {
+     "role": "보유자",
+     "name": "송문창",
+     "tel": "010-3665-3227"
+    },
+    {
+     "role": "전승교육사",
+     "name": "김창환",
+     "tel": "010-8593-5556"
+    },
+    {
+     "role": "전승교육사",
+     "name": "정종철",
+     "tel": "010-5514-3141"
+    }
+   ],
+   "classes": [
+    {
+     "level": "초급반",
+     "fee": "무료",
+     "target": "학생 및 일반인",
+     "content": "한국의 농요 및 공산농요",
+     "sessions": [
+      {
+       "day": 4,
+       "start": "12:30",
+       "min": 50,
+       "teacher": "김창환",
+       "role": "전승교육사",
+       "room": "203"
+      },
+      {
+       "day": 4,
+       "start": "16:00",
+       "min": 50,
+       "teacher": "정종철",
+       "role": "전승교육사",
+       "room": "202"
+      },
+      {
+       "day": 4,
+       "start": "19:00",
+       "min": 50,
+       "teacher": "송문창",
+       "role": "보유자",
+       "room": "202"
+      }
+     ]
+    },
+    {
+     "level": "중급반",
+     "fee": "유료",
+     "target": "학생 및 일반인",
+     "content": "공산농요, 지신밟기, 가락장구",
+     "sessions": [
+      {
+       "day": 7,
+       "start": "10:30",
+       "min": 120,
+       "teacher": "김창환",
+       "role": "전승교육사",
+       "room": "203"
+      }
+     ]
+    },
+    {
+     "level": "고급반",
+     "fee": "유료",
+     "target": "학생 및 일반인",
+     "content": "공산농요, 지신밟기, 가락장구",
+     "sessions": [
+      {
+       "day": 7,
+       "start": "12:30",
+       "min": 120,
+       "teacher": "김창환",
+       "role": "전승교육사",
+       "room": "203"
+      }
+     ]
+    },
+    {
+     "level": "문하생반",
+     "fee": "유료",
+     "target": "학생 및 일반인",
+     "content": "공산농요, 지신밟기, 가락장구",
+     "sessions": [
+      {
+       "day": 4,
+       "start": "10:30",
+       "min": 120,
+       "teacher": "김창환",
+       "role": "전승교육사",
+       "room": "203"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "nalmoe-bukchum",
+   "name": "날뫼북춤",
+   "kind": "yg",
+   "des": "대구광역시 무형유산",
+   "room": "103",
+   "contacts": [
+    {
+     "role": "보유자",
+     "name": "윤종곤",
+     "tel": "010-7266-0262"
+    },
+    {
+     "role": "전승교육사",
+     "name": "나문구",
+     "tel": "010-3822-3594"
+    },
+    {
+     "role": "전승교육사",
+     "name": "주정화",
+     "tel": "010-4511-0166"
+    }
+   ],
+   "classes": [
+    {
+     "level": "초급반",
+     "fee": "무료",
+     "target": "학생 및 일반인",
+     "content": "날뫼북춤 기본 가락 및 전 과정 놀이",
+     "sessions": [
+      {
+       "day": 1,
+       "start": "10:00",
+       "min": 50,
+       "teacher": "주정화",
+       "role": "전승교육사",
+       "room": "103"
+      },
+      {
+       "day": 1,
+       "start": "11:00",
+       "min": 50,
+       "teacher": "윤종곤",
+       "role": "보유자",
+       "room": "103"
+      },
+      {
+       "day": 2,
+       "start": "17:00",
+       "min": 50,
+       "teacher": "나문구",
+       "role": "전승교육사",
+       "room": "103"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "habin-deulsori",
+   "name": "달성하빈들소리",
+   "kind": "yg",
+   "des": "대구광역시 무형유산",
+   "room": "103",
+   "contacts": [
+    {
+     "role": "보유자",
+     "name": "손봉회",
+     "tel": "010-8589-4667"
+    },
+    {
+     "role": "전승교육사",
+     "name": "이상우",
+     "tel": "010-3536-8282"
+    }
+   ],
+   "classes": [
+    {
+     "level": "초급반",
+     "fee": "무료",
+     "target": "학생 및 일반인",
+     "content": "달성하빈들소리 연행 과정",
+     "sessions": [
+      {
+       "day": 1,
+       "start": "18:00",
+       "min": 50,
+       "teacher": "이상우",
+       "role": "전승교육사",
+       "room": "103"
+      },
+      {
+       "day": 4,
+       "start": "18:00",
+       "min": 50,
+       "teacher": "손봉회",
+       "role": "보유자",
+       "room": "103"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "uksu-nongak",
+   "name": "욱수농악",
+   "kind": "yg",
+   "des": "대구광역시 무형유산",
+   "room": "103",
+   "contacts": [
+    {
+     "role": "보유자",
+     "name": "손석철",
+     "tel": "010-4705-3816"
+    },
+    {
+     "role": "전승교육사",
+     "name": "오문섭",
+     "tel": "010-3813-5137"
+    }
+   ],
+   "classes": [
+    {
+     "level": "초급반",
+     "fee": "무료",
+     "target": "학생 및 일반인",
+     "content": "욱수농악 기초 가락 배우기(장고, 꽹과리)",
+     "sessions": [
+      {
+       "day": 2,
+       "start": "10:30",
+       "min": 50,
+       "teacher": "손석철",
+       "role": "보유자",
+       "room": "103"
+      },
+      {
+       "day": 2,
+       "start": "13:00",
+       "min": null,
+       "teacher": "손석철",
+       "role": "보유자",
+       "room": "103"
+      },
+      {
+       "day": 3,
+       "start": "10:00",
+       "min": 50,
+       "teacher": "오문섭",
+       "role": "전승교육사",
+       "room": "103"
+      }
+     ]
+    },
+    {
+     "level": "중급반",
+     "fee": "유료",
+     "target": "학생 및 일반인",
+     "content": "욱수농악, 설장구",
+     "sessions": [
+      {
+       "day": 2,
+       "start": "09:30",
+       "min": 60,
+       "teacher": "손석철",
+       "role": "보유자",
+       "room": "103"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "cheonwang-megi",
+   "name": "천왕메기",
+   "kind": "yg",
+   "des": "대구광역시 무형유산",
+   "room": "103",
+   "contacts": [
+    {
+     "role": "보유자",
+     "name": "김수기",
+     "tel": "010-3506-3536"
+    },
+    {
+     "role": "전승교육사",
+     "name": "박정덕",
+     "tel": "010-3826-6551"
+    }
+   ],
+   "classes": [
+    {
+     "level": "초급반",
+     "fee": "무료",
+     "target": "학생 및 일반인",
+     "content": "천왕메기 선소리 및 기본 장단 배우기",
+     "sessions": [
+      {
+       "day": 4,
+       "start": "10:00",
+       "min": 120,
+       "teacher": "김수기",
+       "role": "보유자",
+       "room": "103"
+      },
+      {
+       "day": 5,
+       "start": "17:00",
+       "min": 120,
+       "teacher": "박정덕",
+       "role": "전승교육사",
+       "room": "103"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "gagok",
+   "name": "가곡",
+   "kind": "yi",
+   "des": "대구광역시 무형유산",
+   "room": "203",
+   "contacts": [
+    {
+     "role": "보유자",
+     "name": "우장희",
+     "tel": "010-3803-6667"
+    }
+   ],
+   "classes": [
+    {
+     "level": "초급반",
+     "fee": "무료",
+     "target": "학생 및 일반인",
+     "content": "발성법, 악보 보는 법, 기초 이론, 가곡 2곡",
+     "sessions": [
+      {
+       "day": 3,
+       "start": "15:00",
+       "min": 50,
+       "teacher": "우장희",
+       "role": "보유자",
+       "room": "203"
+      }
+     ]
+    },
+    {
+     "level": "중급반",
+     "fee": "유료",
+     "target": "학생 및 일반인",
+     "content": "이론, 가곡 5곡",
+     "sessions": [
+      {
+       "day": 1,
+       "start": "13:00",
+       "min": 50,
+       "teacher": "우장희",
+       "role": "보유자",
+       "room": "202"
+      },
+      {
+       "day": 1,
+       "start": "15:00",
+       "min": 50,
+       "teacher": "우장희",
+       "role": "보유자",
+       "room": "202"
+      },
+      {
+       "day": 3,
+       "start": "18:00",
+       "min": null,
+       "teacher": "우장희",
+       "role": "보유자",
+       "room": "202"
+      }
+     ]
+    },
+    {
+     "level": "문하생반",
+     "fee": "유료",
+     "target": "문하생",
+     "content": "이론, 가곡 8곡",
+     "sessions": [
+      {
+       "day": 7,
+       "start": "10:00",
+       "min": 300,
+       "teacher": "우장희",
+       "role": "보유자",
+       "room": "202",
+       "nth": 3
+      }
+     ]
+    },
+    {
+     "level": "기초심화",
+     "fee": "",
+     "target": "",
+     "content": "",
+     "src": "grid",
+     "sessions": [
+      {
+       "day": 2,
+       "start": "17:00",
+       "min": 120,
+       "teacher": "우장희",
+       "role": "보유자",
+       "room": "203"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "dongbu-minyo",
+   "name": "동부민요",
+   "kind": "yi",
+   "des": "대구광역시 무형유산",
+   "room": "203",
+   "contacts": [
+    {
+     "role": "보유자",
+     "name": "박수관",
+     "tel": "010-5100-8100"
+    }
+   ],
+   "classes": [
+    {
+     "level": "초급반",
+     "fee": "무료",
+     "target": "학생 및 일반인",
+     "content": "동부민요 개요 및 메나리 선율 교육",
+     "sessions": [
+      {
+       "day": 6,
+       "start": "10:00",
+       "min": 50,
+       "teacher": "박수관",
+       "role": "보유자",
+       "room": "203"
+      }
+     ]
+    },
+    {
+     "level": "중급반",
+     "fee": "유료",
+     "target": "학생 및 일반인",
+     "content": "동부민요 창법과 실기 교육",
+     "sessions": [
+      {
+       "day": 6,
+       "start": "09:00",
+       "min": 50,
+       "teacher": "박수관",
+       "role": "보유자",
+       "room": "203"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "salpurichum",
+   "name": "살풀이춤",
+   "kind": "yi",
+   "des": "대구광역시 무형유산",
+   "room": "203",
+   "contacts": [
+    {
+     "role": "전승교육사",
+     "name": "조은희",
+     "tel": "010-2776-8920"
+    },
+    {
+     "role": "전승교육사",
+     "name": "변승희",
+     "tel": "010-8311-0178"
+    }
+   ],
+   "classes": [
+    {
+     "level": "초급반",
+     "fee": "무료",
+     "target": "학생 및 일반인",
+     "content": "발디딤, 팔 동작 연습을 시작으로 기본무로 도입, 순서 익히기, 동선 연습, 시선 연습",
+     "sessions": [
+      {
+       "day": 2,
+       "start": "13:00",
+       "min": 120,
+       "teacher": "변승희",
+       "role": "전승교육사",
+       "room": "203"
+      },
+      {
+       "day": 5,
+       "start": "17:00",
+       "min": 50,
+       "teacher": "조은희",
+       "role": "전승교육사",
+       "room": "203"
+      }
+     ]
+    },
+    {
+     "level": "고급반",
+     "fee": "유료",
+     "target": "학생 및 일반인",
+     "content": "감정 표현과 호흡법",
+     "sessions": [
+      {
+       "day": 5,
+       "start": "18:00",
+       "min": 120,
+       "teacher": "조은희",
+       "role": "전승교육사",
+       "room": "203"
+      }
+     ]
+    },
+    {
+     "level": "문하생반",
+     "fee": "유료",
+     "target": "학생 및 일반인",
+     "content": "감정 표현과 호흡법",
+     "sessions": [
+      {
+       "day": 2,
+       "start": "10:00",
+       "min": 50,
+       "teacher": "변승희",
+       "role": "전승교육사",
+       "room": "203"
+      }
+     ]
+    },
+    {
+     "level": "이수자반",
+     "fee": "유료",
+     "target": "학생 및 일반인",
+     "content": "살풀이 전수",
+     "sessions": [
+      {
+       "day": 2,
+       "start": "15:00",
+       "min": 120,
+       "teacher": "변승희",
+       "role": "전승교육사",
+       "room": "203"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "sugeonchum",
+   "name": "수건춤",
+   "kind": "yi",
+   "des": "대구광역시 무형유산",
+   "room": "203",
+   "contacts": [
+    {
+     "role": "보유자",
+     "name": "백년욱",
+     "tel": "010-3179-3324"
+    },
+    {
+     "role": "전승교육사",
+     "name": "최화진",
+     "tel": "010-7707-3783"
+    }
+   ],
+   "classes": [
+    {
+     "level": "어린이반",
+     "fee": "유료",
+     "target": "학생 및 일반인",
+     "content": "어린이 수건춤과 함께 한국무용 기본자세와 동작을 배우고 익히는 단계",
+     "sessions": [
+      {
+       "day": 4,
+       "start": "17:00",
+       "min": 50,
+       "teacher": "최화진",
+       "role": "전승교육사",
+       "room": "203"
+      },
+      {
+       "day": 6,
+       "start": "13:00",
+       "min": 50,
+       "teacher": "백년욱",
+       "role": "보유자",
+       "room": "203"
+      }
+     ]
+    },
+    {
+     "level": "초급반",
+     "fee": "무료",
+     "target": "학생 및 일반인",
+     "content": "수건춤을 배우기 전 민요에 맞추어 구성된 한국춤 기본 동작과 수건춤 기초를 배우고 익히는 단계",
+     "sessions": [
+      {
+       "day": 4,
+       "start": "18:00",
+       "min": 50,
+       "teacher": "최화진",
+       "role": "전승교육사",
+       "room": "203"
+      },
+      {
+       "day": 6,
+       "start": "14:00",
+       "min": 50,
+       "teacher": "백년욱",
+       "role": "보유자",
+       "room": "203"
+      }
+     ]
+    },
+    {
+     "level": "중급반",
+     "fee": "유료",
+     "target": "학생 및 일반인",
+     "content": "수건춤 및 다양한 한국 전통춤 작품을 배워 한국춤의 흥과 멋을 알아 가는 단계",
+     "sessions": [
+      {
+       "day": 4,
+       "start": "19:00",
+       "min": 50,
+       "teacher": "최화진",
+       "role": "전승교육사",
+       "room": "203"
+      },
+      {
+       "day": 6,
+       "start": "15:00",
+       "min": 50,
+       "teacher": "백년욱",
+       "role": "보유자",
+       "room": "203"
+      }
+     ]
+    },
+    {
+     "level": "문하생반",
+     "fee": "유료",
+     "target": "문하생",
+     "content": "수건춤 전수",
+     "sessions": [
+      {
+       "day": 6,
+       "start": "16:00",
+       "min": 240,
+       "teacher": "백년욱",
+       "role": "보유자",
+       "room": "203"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "yeongje-sijo",
+   "name": "영제시조",
+   "kind": "yi",
+   "des": "대구광역시 무형유산",
+   "room": "202",
+   "contacts": [
+    {
+     "role": "보유자",
+     "name": "박선애",
+     "tel": "010-2538-2866"
+    },
+    {
+     "role": "전승교육사",
+     "name": "김향교",
+     "tel": "010-5390-5262"
+    }
+   ],
+   "classes": [
+    {
+     "level": "초급반",
+     "fee": "무료",
+     "target": "학생 및 일반인",
+     "content": "영제시조의 이론과 실습 / 평시조, 반사설시조, 사설시조",
+     "sessions": [
+      {
+       "day": 2,
+       "start": "14:00",
+       "min": 50,
+       "teacher": "박선애",
+       "role": "보유자",
+       "room": "202"
+      },
+      {
+       "day": 5,
+       "start": "15:00",
+       "min": 50,
+       "teacher": "김향교",
+       "role": "전승교육사",
+       "room": "202"
+      },
+      {
+       "day": 7,
+       "start": "15:00",
+       "min": 50,
+       "teacher": "김향교",
+       "role": "전승교육사",
+       "room": "202"
+      }
+     ]
+    },
+    {
+     "level": "중급반",
+     "fee": "유료",
+     "target": "학생 및 일반인",
+     "content": "영제시조의 이론과 실습 / 평시조, 반사설시조, 사설시조",
+     "sessions": [
+      {
+       "day": 2,
+       "start": "15:00",
+       "min": 50,
+       "teacher": "박선애",
+       "role": "보유자",
+       "room": "202"
+      },
+      {
+       "day": 5,
+       "start": "16:00",
+       "min": 50,
+       "teacher": "김향교",
+       "role": "전승교육사",
+       "room": "202"
+      }
+     ]
+    },
+    {
+     "level": "고급반",
+     "fee": "유료",
+     "target": "학생 및 일반인",
+     "content": "영제시조의 이론과 실습 / 평시조, 반사설시조, 사설시조, 지름시조",
+     "sessions": [
+      {
+       "day": 5,
+       "start": "17:00",
+       "min": 50,
+       "teacher": "김향교",
+       "role": "전승교육사",
+       "room": "202"
+      }
+     ]
+    },
+    {
+     "level": "문하생반",
+     "fee": "",
+     "target": "",
+     "content": "",
+     "src": "grid",
+     "sessions": [
+      {
+       "day": 7,
+       "start": "16:00",
+       "min": 50,
+       "teacher": "김향교",
+       "role": "전승교육사",
+       "room": "202"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "simcheongga",
+   "name": "판소리 심청가",
+   "kind": "yi",
+   "des": "대구광역시 무형유산",
+   "room": "202",
+   "contacts": [
+    {
+     "role": "보유자",
+     "name": "주운숙",
+     "tel": "010-5404-1682"
+    }
+   ],
+   "classes": [
+    {
+     "level": "초급반",
+     "fee": "무료",
+     "target": "학생 및 일반인",
+     "content": "기초적인 이해, 발성 및 호흡, 구성 요소(소리, 아니리, 발림)",
+     "sessions": [
+      {
+       "day": 2,
+       "start": "18:00",
+       "min": 50,
+       "teacher": "주운숙",
+       "role": "보유자",
+       "room": "202"
+      }
+     ]
+    },
+    {
+     "level": "중급반",
+     "fee": "",
+     "target": "",
+     "content": "",
+     "src": "grid",
+     "sessions": [
+      {
+       "day": 2,
+       "start": "17:00",
+       "min": 50,
+       "teacher": "주운숙",
+       "role": "보유자",
+       "room": "202"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "heungboga",
+   "name": "판소리 흥보가",
+   "kind": "yi",
+   "des": "대구광역시 무형유산",
+   "room": "202",
+   "contacts": [
+    {
+     "role": "전승교육사",
+     "name": "성정모",
+     "tel": "010-4492-4484"
+    },
+    {
+     "role": "전승교육사",
+     "name": "정정미",
+     "tel": "010-5687-0034"
+    }
+   ],
+   "classes": [
+    {
+     "level": "초급반 ①",
+     "fee": "무료",
+     "target": "학생 및 일반인",
+     "content": "판소리 흥보가, 판소리 고법",
+     "sessions": [
+      {
+       "day": 4,
+       "start": "17:00",
+       "min": 50,
+       "teacher": "성정모",
+       "role": "전승교육사",
+       "room": "202"
+      }
+     ]
+    },
+    {
+     "level": "초급반 ②",
+     "fee": "무료",
+     "target": "학생 및 일반인",
+     "content": "전통 판소리의 기본 익히기(흥보가, 국악가요, 민요)",
+     "sessions": [
+      {
+       "day": 1,
+       "start": "17:00",
+       "min": 50,
+       "teacher": "정정미",
+       "role": "전승교육사",
+       "room": "203"
+      }
+     ]
+    },
+    {
+     "level": "중급반",
+     "fee": "유료",
+     "target": "학생 및 일반인",
+     "content": "전통 판소리의 기본 익히기(흥보가, 국악가요, 민요)",
+     "sessions": [
+      {
+       "day": 1,
+       "start": "18:00",
+       "min": 50,
+       "teacher": "정정미",
+       "role": "전승교육사",
+       "room": "203"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

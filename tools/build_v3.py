@@ -74,6 +74,7 @@ def build(T):
         w('          <button type="button" class="k-%s" data-f="%s" aria-pressed="false"><i></i>%s<small>%d</small></button>' % (k, k, T['kinds'][k][0], sum(1 for it in ITEMS if it[5] == k)))
     w('        </div>\n      </div>\n      <ul class="tiles">')
     for slug, kn, ro, gl, lv, kind, ims, who, page in ITEMS:
+        page = 'heritage/%s.html' % slug if (ko or page) else None   # 국문은 20종목 모두 종목 쪽이 있음
         nm = kn if ko else ro
         sub = ro if ko else '%s, <span lang="ko">%s</span>' % (gl, kn)
         cut = ims[0].startswith('her-cut/')
